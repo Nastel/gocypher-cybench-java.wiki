@@ -1,7 +1,7 @@
 Welcome to the gocypher-cybench-java wiki!
 
 
-# Quick start for JAVA Developers who uses Eclipse
+# Quick start with Eclipse
 
 ## Prerequisite's
 Must download and install:
@@ -9,10 +9,10 @@ Must download and install:
 * Eclipse (for JAVA, JEE developers) **version 2020-09 or above**.
 * CyBench Eclipse plugin via https://github.com/K2NIO/gocypher-cybench-eclipse/releases (must restart Eclipse after plugin installation).
 
-## Create JAVA project and benchmark your code
+## Create a Java project and benchmark your code
 
 * Open Eclipse and switch it to new empty workspace
-* Create an new JAVA Project and name it "_Benchmarks Demo_" (double check that it uses JAVA 1.8 or above).
+* Create an new Java Project and name it "_Benchmarks Demo_" (double check that it uses JAVA 1.8 or above).
 * Right click mouse on the project name in the "Project Explorer" and select "_Add CyBench Nature_" in the context menu.
 
 ### Create a JAVA class which contains any implementation:
@@ -46,7 +46,5 @@ bh.consume(s);`
 * Once benchmark execution will finish then report will be generated and displayed in "_CyBench Report Viewer_" window at the bottom of the window.
 * Score usually represents number of operations per second so in our case number for strings concatenations per second.
 * All workspace reports can be explored using "_CyBench Explorer_" view which can be opened via _Eclipse menu -> Window -> Show View -> Other -> CyBench tools -> CyBench Explorer_ 
-
-
 
 
