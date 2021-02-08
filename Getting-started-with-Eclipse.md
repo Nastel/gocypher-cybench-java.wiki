@@ -15,7 +15,7 @@ Must download and install:
 * Create an new Java Project and name it "_Benchmarks Demo_" (double check that it uses JAVA 1.8 or above).
 * Right click mouse on the project name in the "Project Explorer" and select "_Add CyBench Nature_" in the context menu.
 
-### Create a JAVA class which contains any implementation:
+### Create a Java class which contains any implementation:
 
 * Right click mouse button on the project and select "_New_" -> "_Class_"
 * Enter package name: `com.benchmarks.demo`
