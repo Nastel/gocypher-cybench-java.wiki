@@ -1,1 +1,1 @@
-Welcome to the gocypher-cybench-java wiki!
+Welcome to the CyBench wiki!
