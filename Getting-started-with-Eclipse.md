@@ -22,10 +22,11 @@ Must download and install:
 * Enter class name: `StringUtils `
 * Create a public method which concatenates two strings
 
-`	
-public static String concatStrings (String s1, String s2){			
-return s1.concat(s2);
-}`
+```	
+public static String concatStrings (String s1, String s2){
+	return s1.concat(s2);
+}
+```
 * Right mouse click on "_StringUtils.java_" file in the "Project Explorer" and select "_CyBench Generate_" in the context menu.
 * Select method "_concatStrings_" in the dialog and click "_OK_"
 * Benchmark stub class (`StringUtilsBenchmarks`) for implementation class `StringUtils` will be generated in the benchmarks source folder "s_rc-benchmarks_" and the same package as code class.
@@ -35,14 +36,16 @@ return s1.concat(s2);
 * Open class `StringUtilsBenchmarks` located in "_src-benchmarks_" folder.
 * Update method `concatStringsBenchmark` implementation by adding rows which calls our source code
 
-`    String s = StringUtils.concatStrings("Demo", "Benchmark") ;
-bh.consume(s);`
+```
+    String s = StringUtils.concatStrings("Demo", "Benchmark") ;
+    bh.consume(s);
+```
 
 ### Launch the benchmark and measure String concatenation performance
 
 * Right click mouse button on the benchmark implementation class file "_StringUtilsBenchmarks.java_" in the "_Project Explorer_" 
 * Select "_Run As_" -> "_Run on Cybench_" in the context menu
-* The benchmark will start, see Console view
+* The benchmark will start, see _Console view_
 * Once benchmark execution will finish then report will be generated and displayed in "_CyBench Report Viewer_" window at the bottom of the window.
 * Score usually represents number of operations per second so in our case number for strings concatenations per second.
 * All workspace reports can be explored using "_CyBench Explorer_" view which can be opened via _Eclipse menu -> Window -> Show View -> Other -> CyBench tools -> CyBench Explorer_ 
