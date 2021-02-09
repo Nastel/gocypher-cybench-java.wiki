@@ -3,7 +3,7 @@ Welcome to the CyBench wiki!
 CyBench is a code benchmark platform and consists of the following components:
 
 * [CyBench Explorer](https://app.cybench.io/) -- Dashboard for displaying, sharing and analyzing CyBench benchmarks.
-* [CyBench Launcher](https://github.com/K2NIO/gocypher-cybench-java) -- code micro-benchmarking harness designed to run JMH benchmarks.
+* [CyBench Launcher](https://github.com/K2NIO/gocypher-cybench-java) -- Code micro-benchmarking harness designed to run JMH benchmarks.
 * [CyBench Code Benchmarks](https://github.com/K2NIO/gocypher-cybench-java-core) -- JMH default performance benchmarks for Java environment.
 * [CyBench Eclipse Plugin](https://github.com/K2NIO/gocypher-cybench-eclipse) -- integration into Eclipse environment to help build, run benchmarks.
 * [CyBench IntelliJ Plugin](https://github.com/K2NIO/gocypher-cybench-intellij) -- integration into IntelliJ environment to help build, run benchmarks.
