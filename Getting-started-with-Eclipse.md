@@ -22,7 +22,7 @@ Must download and install:
 * Enter class name: `StringUtils `
 * Create a public method which concatenates two strings
 
-```	
+```java	
 public static String concatStrings (String s1, String s2){
 	return s1.concat(s2);
 }
@@ -36,7 +36,7 @@ public static String concatStrings (String s1, String s2){
 * Open class `StringUtilsBenchmarks` located in "_src-benchmarks_" folder.
 * Update method `concatStringsBenchmark` implementation by adding rows which calls our source code
 
-```
+```java
     String s = StringUtils.concatStrings("Demo", "Benchmark") ;
     bh.consume(s);
 ```
