@@ -16,5 +16,5 @@ Each benchmarks is packaged into a separate zip file and includes `CyBench Launc
 Upon execution, `CyBench Launcher` runs all configured JMH benchmarks and sends benchmark reports to [CyBench Explorer](https://app.cybench.io/cybench/),
 where benchmarks are stored and analyzed. Use it to view, analyze, compare and share your benchmarks. All communications are encrypted via HTTPS.
 
-`CyBench Launcher` can also execute your user defined [JMH](https://github.com/openjdk/jmh) benchmarks. See [docs](https://github.com/K2NIO/gocypher-cybench-java/blob/master/README.md) for more info.
+`CyBench Launcher` can also execute your user defined [JMH](https://github.com/openjdk/jmh) benchmarks. See [docs](https://github.com/K2NIO/gocypher-cybench-java/blob/master/README.md) for details.
 
