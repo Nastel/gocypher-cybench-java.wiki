@@ -29,7 +29,7 @@ public static String concatStrings (String s1, String s2){
 ```
 * Right mouse click on "_StringUtils.java_" file in the "Project Explorer" and select "_CyBench Generate_" in the context menu.
 * Select method "_concatStrings_" in the dialog and click "_OK_"
-* Benchmark stub class (`StringUtilsBenchmarks`) for implementation class `StringUtils` will be generated in the benchmarks source folder "s_rc-benchmarks_" and the same package as code class.
+* Benchmark stub class (`StringUtilsBenchmarks`) for implementation class `StringUtils` will be generated in the benchmarks source folder _"src-benchmarks"_ and the same package as code class.
 	* all CyBench generated benchmark stub classes has prefix "_Benchmarks_";
 	* all CyBench generated benchmark stub methods has prefix "_Benchmark_";
 	* benchmark stub class and methods also contains possible annotations for benchmark settings and metadata.	
