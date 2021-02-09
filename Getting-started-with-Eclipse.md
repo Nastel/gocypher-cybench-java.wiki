@@ -1,7 +1,7 @@
 Welcome to the gocypher-cybench-java wiki!
 
 
-# Quick start with Eclipse
+# Quick start with Eclipse JAVA Project
 
 ## Prerequisite's
 Must download and install:
