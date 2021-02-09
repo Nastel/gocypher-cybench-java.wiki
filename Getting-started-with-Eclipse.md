@@ -49,5 +49,6 @@ public static String concatStrings (String s1, String s2){
 * Once benchmark execution will finish then report will be generated and displayed in "_CyBench Report Viewer_" window at the bottom of the window.
 * Score usually represents number of operations per second so in our case number for strings concatenations per second.
 * All workspace reports can be explored using "_CyBench Explorer_" view which can be opened via _Eclipse menu -> Window -> Show View -> Other -> CyBench tools -> CyBench Explorer_ 
+* CyBench report is stored in JSON format in folder _"reports"_ which is located under root folder of project.
 
 
