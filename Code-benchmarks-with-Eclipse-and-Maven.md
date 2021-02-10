@@ -1,4 +1,4 @@
-# Quick start to hook up benchmarks into the project build process using Maven
+# Code benchmarks with Eclipse and Maven
 
 ## Prerequisites
 Must download and install:
