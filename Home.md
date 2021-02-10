@@ -30,4 +30,4 @@ where benchmarks are stored and analyzed. Use it to view, analyze, compare and s
 
 ### Benchmarks in software build process
 
-* [Running benchmarks in Maven](https://github.com/K2NIO/gocypher-cybench-java/wiki/Code-benchmarks-with-Eclipse-and-Maven)
+* [Code benchmarks in Eclipse and Maven](https://github.com/K2NIO/gocypher-cybench-java/wiki/Code-benchmarks-with-Eclipse-and-Maven)
