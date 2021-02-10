@@ -51,4 +51,80 @@ public static String concatStrings (String s1, String s2){
 * All workspace reports can be explored using "_CyBench Explorer_" view which can be opened via _Eclipse menu -> Window -> Show View -> Other -> CyBench tools -> CyBench Explorer_ 
 * CyBench report is stored in JSON format in folder _"reports"_ which is located under root folder of project.
 
+### Here is what the whole thing will look like
 
+Implementation class (file _"StringUtils.java"_ located in the folder _"src"_):
+
+```java
+
+package com.benchmarks.demo;
+
+public class StringUtils {
+	
+	public static String concatStrings (String s1, String s2){
+		return s1.concat(s2) ;
+	}
+}
+
+```
+Benchmark class (file _"StringUtils.java"_ located in the folder _"src-benchmarks"_):
+
+```java
+
+package com.benchmarks.demo;
+
+import java.util.concurrent.TimeUnit;
+import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.annotations.BenchmarkMode;
+import org.openjdk.jmh.annotations.Fork;
+import org.openjdk.jmh.annotations.Level;
+import org.openjdk.jmh.annotations.Measurement;
+import org.openjdk.jmh.annotations.Mode;
+import org.openjdk.jmh.annotations.OutputTimeUnit;
+import org.openjdk.jmh.annotations.Scope;
+import org.openjdk.jmh.annotations.Setup;
+import org.openjdk.jmh.annotations.State;
+import org.openjdk.jmh.annotations.TearDown;
+import org.openjdk.jmh.annotations.Threads;
+import org.openjdk.jmh.annotations.Warmup;
+import org.openjdk.jmh.infra.Blackhole;
+
+@State(Scope.Benchmark)
+public class StringUtilsBenchmarks {
+	
+
+    @Setup(Level.Trial)
+    public void setUp() {
+        
+    }
+
+    @Setup(Level.Iteration)
+    public void setUpIteration() {
+        
+    }
+
+    @Benchmark
+    @BenchmarkMode(Mode.Throughput)
+    @OutputTimeUnit(TimeUnit.SECONDS)
+    @Fork(1)
+    @Threads(1)
+    @Measurement(iterations = 2, time = 5, timeUnit = TimeUnit.SECONDS)
+    @Warmup(iterations = 1, time = 5, timeUnit = TimeUnit.SECONDS)
+    public void concatStringsBenchmark(Blackhole bh) {
+        String s = StringUtils.concatStrings("Demo", "Benchmark") ;
+        bh.consume(s);
+    }
+
+    @TearDown(Level.Trial)
+    public void cleanUp() {
+        
+    }
+
+    @TearDown(Level.Iteration)
+    public void cleanUpIteration() {
+        
+    }
+
+}
+
+```
