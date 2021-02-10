@@ -3,7 +3,7 @@
 ## Prerequisites
 Must download and install:
 * JDK (**version 1.8 or above**).
-* Eclipse (for JAVA, JEE developers) **version 2020-09 or above**.
+* Eclipse (for Java, JEE developers) **version 2020-09 or above**.
 * CyBench Eclipse plugin via https://github.com/K2NIO/gocypher-cybench-eclipse/releases (must restart Eclipse after plugin installation).
 * CyBench Maven plugin into local Maven repository via https://github.com/K2NIO/gocypher-cybench-maven/releases, installation instructions are [here](https://github.com/K2NIO/gocypher-cybench-maven).
 
@@ -22,7 +22,7 @@ Open Eclipse and switch it to new empty workspace.
 	* Name: `Maven Benchmark Demo`
 	* Other fields leave default
 	* Click button _"Finish"_ .
-* The Eclipse will generate all required Maven JAVA project artifacts (folders, packages, files).
+* The Eclipse will generate all required Maven Java project artifacts (folders, packages, files).
 * Using project explorer navigate to newly created project and open file `pom.xml`
 * Using tabs (at the bottom of the main window) navigate to section _"pom.xml"_. This will open raw XML content.
 * Configure project to use JAVA 1.8 (or above) by adding these lines just above project close tag  (`</project>`):
@@ -45,7 +45,7 @@ Open Eclipse and switch it to new empty workspace.
 and save the file.
 * Right click mouse button on the project _"demo-benchmark"_, in the context menu select _"Maven -> Update Project"_.
 * Verify that project _"demo-benchmark"_ is checked in the dialog window and click button _"OK"_.
-* This will apply JAVA compiler settings which we added to the _"pom.xml"_ file.
+* This will apply Java compiler settings which we added to the _"pom.xml"_ file.
 
 ### Add CyBench Nature
 
@@ -116,8 +116,8 @@ and save the file.
     </plugin>
 ```
 * After updating file _"pom.xml"_ execute project update by right clicking mouse button on the project _"demo-benchmark"_ -> from the context menu select "Maven" -> "Update Project..."
-* Plugin will be executed when project build wusing Maven tool will be launched, its execution phase is "integration-test" it means that it shall be launched just after unit tests.
-* For the sake of simplicity several CyBench plugin parameters are configured i.e. reports storing location in the file system and benchmark settings which allows to shorten execution dureation.
+* Plugin will be executed when project build using Maven tool will be launched, its execution phase is "integration-test" it means that it shall be launched just after unit tests.
+* For the sake of simplicity several CyBench plugin parameters are configured i.e. reports storing location in the file system and benchmark settings which allows to shorten execution duration.
 
 ### Launch project build using Maven and benchmark the code during build process
 
