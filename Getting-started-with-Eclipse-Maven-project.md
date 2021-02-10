@@ -1,6 +1,6 @@
 # Quick start with Eclipse Maven Project
 
-## Prerequisite's
+## Prerequisites
 Must download and install:
 * JDK (**version 1.8 or above**).
 * Eclipse (for JAVA, JEE developers) **version 2020-09 or above**.
