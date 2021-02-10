@@ -1,6 +1,7 @@
 Welcome to the CyBench wiki!
 
-CyBench is a code benchmark platform and consists of the following components:
+CyBench is a code benchmark platform for developer and performance engineers. 
+Quickly create, run and analyze code & API performance benchmarks based on [JMH](https://github.com/openjdk/jmh).
 
 * [CyBench Explorer](https://app.cybench.io/) -- Dashboard for displaying, sharing and analyzing CyBench benchmarks.
 * [CyBench Launcher](https://github.com/K2NIO/gocypher-cybench-java) -- Code micro-benchmarking harness designed to run JMH benchmarks.
