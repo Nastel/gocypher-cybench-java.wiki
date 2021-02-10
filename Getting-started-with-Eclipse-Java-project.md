@@ -1,12 +1,12 @@
 Welcome to the gocypher-cybench-java wiki!
 
 
-# Quick start with Eclipse JAVA Project
+# Quick start with Eclipse Java Project
 
 ## Prerequisites
 Must download and install:
 * JDK (**version 1.8 or above**).
-* Eclipse (for JAVA, JEE developers) **version 2020-09 or above**.
+* Eclipse (for Java, JEE developers) **version 2020-09 or above**.
 * CyBench Eclipse plugin via https://github.com/K2NIO/gocypher-cybench-eclipse/releases (must restart Eclipse after plugin installation).
 
 ## Create a Java project and benchmark your code
