@@ -3,7 +3,7 @@ Welcome to the gocypher-cybench-java wiki!
 
 # Quick start with Eclipse JAVA Project
 
-## Prerequisite's
+## Prerequisites
 Must download and install:
 * JDK (**version 1.8 or above**).
 * Eclipse (for JAVA, JEE developers) **version 2020-09 or above**.
