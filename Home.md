@@ -22,8 +22,8 @@ where benchmarks are stored and analyzed. Use it to view, analyze, compare and s
 
 ### Benchmark development using CyBench tools
 
-* [Benchmark development using Eclipse JAVA project] (https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Java-project)
-* [Benchmark development using Eclipse Maven project] (https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Maven-project)
+* [Benchmark development for Eclipse JAVA project](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Java-project)
+* [Benchmark development for Eclipse Maven project](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Maven-project)
 
 ### Benchmarks in software build process
 TBD.
