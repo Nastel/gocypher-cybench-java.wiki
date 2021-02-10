@@ -1,6 +1,6 @@
 # Quick start to hook up benchmarks into the project build process using Maven
 
-## Prerequisite's
+## Prerequisites
 Must download and install:
 * JDK (**version 1.8 or above**).
 * Eclipse (for JAVA, JEE developers) **version 2020-09 or above**.
