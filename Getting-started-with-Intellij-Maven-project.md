@@ -54,8 +54,8 @@ Must download and install:
 
 * Open class `StringUtils`.
 * Right mouse click on the class name in the code and select _"Generate"->"CyBench benchmark" in the context menu.
-* Diloag window opnes which contains "CyBench" benchmarks stub generation options, leave defaults and click button _"OK"_.
-* Destination directory selection dialog window opens, selec option `...\src\test\java\com\benchmarks\demo` and click button "OK".
+* Dialog window opens which contains "CyBench" benchmarks stub generation options, leave defaults and click button _"OK"_.
+* Destination directory selection dialog window opens, select option `...\src\test\java\com\benchmarks\demo` and click button "OK".
 * If error message box appears "Libraries not found. Add?", choose "OK".
 
 * Benchmark stub class (StringUtilsBenchmark) for implementation class StringUtils will be generated in the default Maven source folder for tests  _"src/test/java"_ and the same package as code class:
@@ -86,7 +86,7 @@ Must download and install:
 </dependencies>
 ```
 
-**Note** - if generated class `StringUtilsBenchmark` does not contain any implementation then repeat benchamrk stub generation process once gain.
+**Note** - if generated class `StringUtilsBenchmark` does not contain any implementation then repeat benchmark stub generation process once gain.
 
 ### Write benchmark for your implementation
 
