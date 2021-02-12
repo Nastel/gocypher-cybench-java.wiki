@@ -53,13 +53,29 @@ Must download and install:
 * Add the dependencies for JMH into your `build.gradle` file dependencies section:
 
 ```Json
-    implementation group: 'org.openjdk.jmh', name: 'jmh-core', version: '1.26'    annotationProcessor  group: 'org.openjdk.jmh', name:'jmh-generator-annprocess', version:'1.26'
+    implementation group: 'org.openjdk.jmh', name: 'jmh-core', version: '1.26'
+    annotationProcessor  group: 'org.openjdk.jmh', name:'jmh-generator-annprocess', version:'1.26'
 ```
 
 * The `build.gradle` file after changes should look like this:
 
 ```java
-plugins {    id 'java'}group 'com.benchmark.core'version '1.0-SNAPSHOT'repositories {    mavenCentral()}dependencies {    implementation group: 'org.openjdk.jmh', name: 'jmh-core', version: '1.26'    annotationProcessor  group: 'org.openjdk.jmh', name:'jmh-generator-annprocess', version:'1.26'    testCompile group: 'junit', name: 'junit', version: '4.12'}
+plugins {
+    id 'java'
+}
+
+group 'com.benchmark.core'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation group: 'org.openjdk.jmh', name: 'jmh-core', version: '1.26'
+    annotationProcessor  group: 'org.openjdk.jmh', name:'jmh-generator-annprocess', version:'1.26'
+    testCompile group: 'junit', name: 'junit', version: '4.12'
+}
 
 ```
 
@@ -76,7 +92,31 @@ plugins {    id 'java'}group 'com.benchmark.core'version '1.0-SNAPSHOT're
 * The class after changes should look like this:
 
 ```java
-package com.benchmarks.demo;import com.gocypher.cybench.core.annotation.BenchmarkTag;import org.openjdk.jmh.annotations.*;import org.openjdk.jmh.infra.Blackhole;import java.util.concurrent.TimeUnit;public class StringUtilsBenchmark {    @Setup    public void setup() {    }    @TearDown    public void teardown() {    }    @OutputTimeUnit(TimeUnit.SECONDS)    @BenchmarkMode(Mode.Throughput)    @Benchmark    public void concatStringsBenchmark(Blackhole bh) {        String s = StringUtils.concatStrings("Demo", "Benchmark") ;        bh.consume(s);    }}
+package com.benchmarks.demo;
+
+import com.gocypher.cybench.core.annotation.BenchmarkTag;
+import org.openjdk.jmh.annotations.*;
+import org.openjdk.jmh.infra.Blackhole;
+
+import java.util.concurrent.TimeUnit;
+
+@State(Scope.Benchmark)
+public class StringUtilsBenchmark {
+    @Setup
+    public void setup() {
+    }
+    @TearDown
+    public void teardown() {
+    }
+
+    @OutputTimeUnit(TimeUnit.SECONDS)
+    @BenchmarkMode(Mode.Throughput)
+    @Benchmark
+    public void concatStringsBenchmark(Blackhole bh) {
+        String s = StringUtils.concatStrings("Demo", "Benchmark") ;
+        bh.consume(s);
+    }
+}
 ```
 
 ### Launch the benchmark and measure String concatenation performance
