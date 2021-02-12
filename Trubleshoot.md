@@ -17,9 +17,11 @@ Quick workaround:
 
 If Maven project contains modules and benchmark uses classes from  another module then benchmark execution could fail with class not found error. 
 
+
 Quick workaround: 
 
 * select module project in the project explorer and open properties
 * select _"Java Build Path"_  in side navigation menu
 * open _"Libraries"_ tab
 * to the project classpath add either used module `jar` file or  used module `target/classes` folder.
+![Maven module project classpath](images/troubleshoot/troubleshoot_maven_module_classpath.PNG)
