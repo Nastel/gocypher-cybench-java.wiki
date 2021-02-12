@@ -37,4 +37,4 @@ where benchmarks are stored and analyzed. Use it to view, analyze, compare and s
 ## Troubleshoot
 
 A quick guide which helps quickly resolve known issues found in CyBench tools until fixes are released.
-[Click here](https://github.com/K2NIO/gocypher-cybench-java/wiki/Troubleshoot)
+[Click here](https://github.com/K2NIO/gocypher-cybench-java/wiki/Troubleshoot).
