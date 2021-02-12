@@ -1,5 +1,3 @@
-# Trooublehoot
-
 ## Eclipse Mars Plugin
 
 ### CyBench nature set
