@@ -54,8 +54,8 @@ Must download and install:
 
 * Open class `StringUtils`.
 * Right mouse click on the class name in the code and select _"Generate"->"CyBench benchmark" in the context menu.
-* Dialog window opens which contains "CyBench" benchmarks stub generation options, leave defaults and click button _"OK"_.
-* Destination directory selection dialog window opens, select option `...\src\test\java\com\benchmarks\demo` and click button "OK".
+* Diloag window opnes which contains "CyBench" benchmarks stub generation options, leave defaults and click button _"OK"_.
+* Destination directory selection dialog window opens, selec option `...\src\test\java\com\benchmarks\demo` and click button "OK".
 * If error message box appears "Libraries not found. Add?", choose "OK".
 
 * Benchmark stub class (StringUtilsBenchmark) for implementation class StringUtils will be generated in the default Maven source folder for tests  _"src/test/java"_ and the same package as code class:
@@ -71,11 +71,6 @@ Must download and install:
         <groupId>org.openjdk.jmh</groupId>
         <artifactId>jmh-core</artifactId>
         <version>1.26</version>
-    </dependency>
-    <dependency>
-        <groupId>com.gocypher.cybench.client</groupId>
-        <artifactId>gocypher-cybench-runner</artifactId>
-        <version>1.0.0</version>
     </dependency>
     <dependency>
         <groupId>org.openjdk.jmh</groupId>
@@ -100,14 +95,15 @@ Must download and install:
 
 ### Launch the benchmark and measure String concatenation performance
 
-* Right click mouse ion the class name  (or click on the gutter button which is displayed on the left side of the class decalration and marked with CyBench icon).
+* Right click mouse ion the class name  (or click on the gutter button which is displayed on the left side of the class declaration and marked with CyBench icon).
 * Select Run 'StringUtilsBenchmark' (for the quick launch).
 * The benchmark will start, see run window named "StringUtilsBenchmark" for messages at the bottom of the screen.
-
 * Once benchmark execution will finish then report will be generated and displayed in "_CyBench Report_" viewer window at the bottom of the screen (marked with "CyBench icon").
 * Score usually represents number of operations per second so in our case number for strings concatenations per second.
-* All workspace reports can be explored using "_CyBench Explorer_" view which can be opened via  right side navigation bar by clicking on _"CyBench Explorer_ item (this opens "CyBench Explorer" widget). 
+* All workspace reports can be explored using _"CyBench Explorer"_ view which can be opened via  right side navigation bar by clicking on _"CyBench Explorer"_ item (this opens "CyBench Explorer" widget). 
 * CyBench report is stored in JSON format in folder _"reports"_ which is located under root folder of the project.
+
+** Note  - if _"CyBench Explorer"_ widget does not show reports ,use open button (located in the toolbar of the widget) and select reports folder in the project.
 
 ### Here is what the whole thing will look like
 
@@ -164,7 +160,7 @@ Maven Project object model (file _"pom.xml"_ locate in the project root folder):
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <name>Maven Benchmark Demo</name>
+
     <groupId>com.benchmark.core</groupId>
     <artifactId>demo-benchmark</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -175,18 +171,12 @@ Maven Project object model (file _"pom.xml"_ locate in the project root folder):
             <version>1.26</version>
         </dependency>
         <dependency>
-            <groupId>com.gocypher.cybench.client</groupId>
-            <artifactId>gocypher-cybench-runner</artifactId>
-            <version>1.0.0</version>
-        </dependency>
-        <dependency>
             <groupId>org.openjdk.jmh</groupId>
             <artifactId>jmh-generator-annprocess</artifactId>
             <version>1.26</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
-
     <build>
         <plugins>
             <plugin>
