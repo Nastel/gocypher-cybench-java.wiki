@@ -38,7 +38,7 @@ Must download and install:
 ### Generate benchmark stub class for your implementation
 
 * Open class `StringUtils`.
-* Right mouse click on the class name in the code and select _"Generate"->"CyBench benchmark" in the context menu.
+* Right mouse click on the class name in the code and select _"Generate"->"CyBench benchmark"_ in the context menu.
 * Dialog window opens which contains "CyBench" benchmarks stub generation options, leave defaults and click button _"OK"_.
 
 * If error message box appears "Libraries not found. Add?", choose "OK".
