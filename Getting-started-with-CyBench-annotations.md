@@ -7,6 +7,8 @@ Metadata defined in the CyBench is displayed in the report details UI:
 * CyBench Web application - "Report details" page
 * Eclipse/Intellij plugins - "Report details view" -> tab "Benchmark Details".
 
+![Metadata view in CyBench Web application.](images/annotations/cybench_annotations_webssite_example.PNG)
+
 ## Prerequisites
 
 * Download CyBench Maven plugin package and extract it to any directory (see https://github.com/K2NIO/gocypher-cybench-maven).
