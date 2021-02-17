@@ -1,6 +1,11 @@
 # Quick Start with CyBench @annotations
 
-CyBench framework provides annotations which allows more detailed description of the benchmark, i.e. its main functions, project metadata, library metadata, parameters descriptions such as data size or key strenthg,or etc. Annotations which contains metadata serves for better comparison and understanding of what benchmark is measuring.
+CyBench framework provides annotations which allows more detailed description of the benchmark, i.e. its main functions, project metadata, library metadata, parameters descriptions such as data size or key strength, or etc. Annotations which contains metadata serves for better comparison and understanding of what benchmark is measuring.
+
+Metadata defined in the CyBench is displayed in the report details UI:
+
+* CyBench Web application - "Report details" page
+* Eclipse/Intellij plugins - "Report details view" -> tab "Benchmark Details".
 
 ## Prerequisites
 
