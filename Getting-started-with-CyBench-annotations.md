@@ -79,3 +79,41 @@ Some JMH annotations:
 * **@Warmup(iterations = 1, time = 1, timeUnit = TimeUnit.SECONDS)** - defines warmup phase settings: count of iterations, duration of continuous calls per iteration and time units, i.e. according to example: benchmark implementation method will be called continuously  for 1 seconds and process repeated 1 time (placed above class or method).
 
 For more JMH usage details see this [JMH tutorial](http://tutorials.jenkov.com/java-performance/jmh.html).
+
+## Here is what the whole thing will look like
+
+* JAVA class example which contains CyBench annotations:
+
+```java
+import com.gocypher.cybench.core.annotation.BenchmarkMetaData;
+import com.gocypher.cybench.core.annotation.BenchmarkTag;
+import org.openjdk.jmh.annotations.*;
+import org.openjdk.jmh.infra.Blackhole;
+
+@State(Scope.Benchmark)
+@BenchmarkMetaData(key="isLibraryBenchmark", value="true")
+@BenchmarkMetaData(key="context", value="JSON_parsers")
+@BenchmarkMetaData(key="domain", value="java")
+@BenchmarkMetaData(key="version", value="1.0.0")
+@BenchmarkMetaData(key="description", value="Serialization/deserialization of object/JSON (in memory)")
+
+public class JsonLibraryBenchmark {
+
+    @Benchmark
+    @BenchmarkTag(tag = "813b142a-e8c9-4e6e-b3fb-ad3512517e7b")
+    @BenchmarkMetaData(key="api", value="jackson")
+    @BenchmarkMetaData(key="libVendor", value="com.fasterxml.jackson")
+    @BenchmarkMetaData(key="libUrl", value="https://github.com/FasterXML/jackson")
+    @BenchmarkMetaData(key="libVersion", value="2.11.2")
+    @BenchmarkMetaData(key="libDescription", value="Core Jackson processing abstractions (aka Streaming API), implementation for JSON")
+    @BenchmarkMetaData(key="dataSize", value="440203")
+    @BenchmarkMetaData(key="actionName", value="deserialize")
+    @BenchmarkMetaData(key="libSymbolicName", value="com.fasterxml.jackson.core.jackson")
+    @BenchmarkMetaData(key="libDescription", value="Jackson is most popular java based library to serialize or map java objects to JSON and vice versa.")
+    @BenchmarkMetaData(key="title", value="Deserialization of JSON")
+    public Object jacksonWithBigJSON(BigJson json, JacksonDeserialize impl, Blackhole bh) {
+        //JSON deserialization using Jackson
+    }
+	
+}
+```
