@@ -30,7 +30,7 @@ where benchmarks are stored and analyzed. Use it to view, analyze, compare and s
 * [Benchmark development for IntelliJ Java project](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Intellij-Java-project)
 * [Benchmark development for IntelliJ Maven project](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Intellij-Maven-project)
 * [Benchmark development for IntelliJ Gradle project](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Intellij-Gradle-project)
-
+* [CyBench and JMH annotations](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-CyBench-annotations)
 ### Benchmarks in software build process
 
 * [Code benchmarks in Eclipse and Maven](https://github.com/K2NIO/gocypher-cybench-java/wiki/Code-benchmarks-with-Eclipse-and-Maven)
