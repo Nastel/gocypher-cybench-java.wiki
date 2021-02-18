@@ -3,9 +3,9 @@
 ## Prerequisites
 Must download and install:
 * JDK (**version 1.8 or above**).
-* Eclipse (for JAVA, JEE developers) **version 2020-09 or above**.
+* Eclipse (for Java, JEE developers) **version 2020-09 or above**.
 * CyBench Eclipse plugin via https://github.com/K2NIO/gocypher-cybench-eclipse/releases (must restart Eclipse after plugin installation).
-* Create Maven or JAVA project using Eclipse and prepare it for usage with CyBench (i.e. generate and launch benchmark tests), 
+* Create Maven or Java project using Eclipse and prepare it for usage with CyBench (i.e. generate and launch benchmark tests), 
 	* [Eclipse Java project tutorial](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Java-project)
 	* [Eclipse Maven project tutorial](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Maven-project)
 
@@ -52,7 +52,7 @@ Widget opens either at the right side or at the bottom of the screen, but you ca
 * "CyBench Explorer" scans all projects in the workspace and displays expand icon near each folder which contains "CyBench" report. If benchmark report name contains report metadata according to convention then each "CyBench Explorer" report record contains report name, score and execution timestamp.
 
 * If benchmarks are launched using CyBench plugin then "CyBench Explorer" is reloaded automatically after benchmark process is finished.
-* There is possibility to relaod either workspace or selected file system by clicking on "Refresh" button which is located at the toolbar of "Cybench Explorer".
+* There is possibility to reload either workspace or selected file system by clicking on "Refresh" button which is located at the toolbar of "Cybench Explorer".
 
 ![CyBench Explorer widget](images/cybench_eclipse_ui/cybench_explorer.png)
 
