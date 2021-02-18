@@ -39,7 +39,7 @@ Another way to launch benchmarks is to define "Run Configuration":
 	* **Send Report To CyBench** - if the flag is checked then report will be sent to CyBench external repository. Such reports are available for analysis in the website "https://app.cybench.io".
 	* **Include Hardware Properties** - if the flag is checked then benchmark launch environment properties will be collected (CPU, Disks, JVM and etc.).
 
-![Example CyBench run configuration window](cybench_ui_run_cfg_window.PNG)
+![Example CyBench run configuration window](images/cybench_eclipse_ui/cybench_ui_run_cfg_window.PNG)
 
 ## Explore benchmarks using "CyBench Explorer"
 
@@ -54,7 +54,7 @@ Widget opens either at the right side or at the bottom of the screen, but you ca
 * If benchmarks are launched using CyBench plugin then "CyBench Explorer" is reloaded automatically after benchmark process is finished.
 * There is possibility to relaod either workspace or selected file system by clicking on "Refresh" button which is located at the toolbar of "Cybench Explorer".
 
-![CyBench Explorer widget](cybench_explorer.png)
+![CyBench Explorer widget](images/cybench_eclipse_ui/cybench_explorer.png)
 
 ### Explore benchmark reports stored outside workspace
 
@@ -63,7 +63,6 @@ Widget opens either at the right side or at the bottom of the screen, but you ca
 * Navigate to the folder where reports are stored and select it.
 * "Cybench Explorer" panel loads reports found in the selected folder.
 * To switch back to the workspace view click on a drop down button at the "CyBench Explorer" toolbar and select either "Open Workspace" or "Open File System" option.
-
 
 
 ## Analyze benchmark report using "Cybench Reports" widget
@@ -97,7 +96,7 @@ Another way to open report is:
 * Open any Web Browser, paste URL into address field and hit Enter.
 
 
-![CyBench Reports widget](cybench_ui_report_details_widget.PNG)
+![CyBench Reports widget](images/cybench_eclipse_ui/cybench_ui_report_details_widget.PNG)
 
 
 
