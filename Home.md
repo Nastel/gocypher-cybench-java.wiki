@@ -1,5 +1,11 @@
-Welcome to the CyBench wiki!
+# Welcome to the CyBench wiki!
 
+### Required Skills
+* Java Developers
+* Performance Engineers with hand-on Java
+* Familiarity with Java Micro-benchmarking Harness [JMH](https://github.com/openjdk/jmh).
+
+## Introduction
 CyBench is a code benchmark platform for developers and performance engineers. 
 Quickly create, run and analyze code & API performance benchmarks based on [JMH](https://github.com/openjdk/jmh).
 
