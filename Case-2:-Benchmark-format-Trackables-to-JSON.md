@@ -1,5 +1,3 @@
-# Case 2: Benchmark format Trackables to JSON
-
 ## API 
 
 Benchmarked framework TNT4J (which is available in https://github.com/Nastel/TNT4J). TNT4J is about tracking and tracing applications, activities, transactions, behavior and performance via an easy to use API that behaves much like a logging framework.
