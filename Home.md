@@ -5,6 +5,8 @@
 * Java Performance Engineers
 * Familiarity with Java Micro-benchmarking Harness [JMH](https://github.com/openjdk/jmh).
 
+Quick Getting Started Video: https://vimeo.com/518634063
+
 ## Introduction
 CyBench is a code benchmark platform for developers and performance engineers. 
 Quickly create, run and analyze code & API performance benchmarks based on [JMH](https://github.com/openjdk/jmh).
