@@ -98,4 +98,4 @@ Detailed benchmark reports (threads, GC, CPU and more) are available here: https
 
 ## Conclusion
 
-In this case we saw how code benchmarks are able to expose critical performance bottlenecks very early in the development. We used results of this benchmark to revisit TNT4J implementation before shipping slow code.
+In this case we saw how code benchmarks are able to expose critical performance bottlenecks very early in the development. We used results of this benchmark to revisit TNT4J implementation before shipping slow code and void significant impact on user experience.
