@@ -8,7 +8,7 @@ TNT4J is constantly updated by adding new functions and improving existing featu
 We are using CyBench to benchmark both TNT4J versions in order to see if code updates improve performance and not negatively affect JVM GC.
 
 
-## Benchmark implementation
+## Benchmark Implementation
 
 This benchmark implementation is based on JMH framework. Benchmark launch, results aggregation, storing and comparison is based on CyBench tools. Benchmark code is the same for both version of TNT4J. We created one object of class responsible for storing events (messages) and configure stream events to several files (in our case 5) in the file system and call storing methods in the benchmark method in order to measure writing throughput. So we open the stream to 5 files once during setup phase, continuously call log and write during benchmark execution, close all open resources during tear down phase. 
 
@@ -83,7 +83,7 @@ public class BroadcastingEventSinkFactoryBenchmarks {
 }
 
 ```
-## Benchmark results
+## Benchmark Results
 
 Now let’s compare benchmark results for both TNT4J versions, see table below:
 
