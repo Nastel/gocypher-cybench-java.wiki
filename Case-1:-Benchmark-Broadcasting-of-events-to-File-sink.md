@@ -1,6 +1,6 @@
 ## Benchmarking TNT4J API 
 
-We benchmarked TNT4J framework (which is available in https://github.com/Nastel/TNT4J). TNT4J is a logging framework for tracking and tracing applications, activities, transactions, behavior and performance via a Java API.
+We benchmarked TNT4J framework (which is available in https://github.com/Nastel/TNT4J). TNT4J is a logging framework for tracking and tracing applications, activities, transactions, behavior and performance via a Java API. This benchmark shows how later version of TNT4J library introduces a significant performance overhead and how a code benchmark can help you avoid shipping slow code. 
 
 ## Benchmark Case
 
