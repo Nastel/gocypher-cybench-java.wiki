@@ -14,7 +14,7 @@ This benchmark implementation is based on JMH framework. Benchmark launch, resul
 
 Benchmark settings:
 * 1 JVM (Java1.8) for benchmark execution
-* 1 Thread
+* 1 Thread, 2 iterations
 * JVM Heap settings -Xmx4gb and -Xms4gb
 * TNT4J 2.13 Event implementation stores message in a serial way (single threaded)
 * TNT4J 2.15 Event implementation stores message in a parallel way (multi threaded threaded)
