@@ -92,7 +92,7 @@ Now let’s compare benchmark results for both TNT4J versions, see table below:
 | **2.13** | 12,025.25 | ops/s | 2 | 2 ms | 13 |
 | **2.15** | 1,183.30  | ops/s | 1184 | 459 ms | 138,053 |
 
-The benchmark results exposes 10x degradation in performance between version 2.15 and 2.13. This performance slowdown seems to be caused by too many threads opened during code execution in version 2.15, where each message opens a new thread. TNT4J 2.15 version is significantly slower than version 2.13. 
+The benchmark results exposes 10x degradation in throughput and significant GC overhead between version 2.15 and 2.13. This performance slowdown seems to be caused by introduction of multiple threads in version 2.15. TNT4J 2.15 version is significantly slower than version 2.13 in throughput and GC. 
 
 Detailed benchmark reports (threads, GC, CPU and more) are available here: https://app.cybench.io/cybench/benchmark/view/ccab7585-1836-4c99-a81a-9e074d2f824d?tagType=benchmarkTag
 
