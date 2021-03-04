@@ -4,7 +4,7 @@ We benchmarked TNT4J framework (which is available in https://github.com/Nastel/
 
 ## Benchmark Case
 
-TNT4J is constantly updated by adding new functions and improving existing features. There is capability which allows to broadcast events (messages) to various destinations using multiple event sinks. For this benchmark we will take function which broadcasts and stores events (messages) to multiple files on the file system. In the TNT4J version 2.13 event delivery to multiple destinations (or storing to file system) was serial, since TNT4J 2.15 this functionality was updated to support parallel event delivery.
+TNT4J is constantly updated by adding new functions and improving existing features. One such capability allows to broadcast events (messages) to various destinations using multiple event sinks. For this benchmark we will take function which broadcasts and stores events (messages) to multiple files on the file system. In the TNT4J version 2.13 event delivery to multiple destinations (or storing to file system) was serial, since TNT4J 2.15 this functionality was updated to support parallel event delivery.
 We are using CyBench to benchmark both TNT4J versions in order to see if code updates improve performance and not negatively affect JVM GC.
 
 
