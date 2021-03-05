@@ -67,9 +67,9 @@ public class BroadcastingEventSinkFactoryBenchmarks {
 		try {
 			bces.log(OpLevel.WARNING, "Log WARN text");
 			bces.write(message);
-		}catch (Exception e){
+		} catch (Exception e) {
 			e.printStackTrace();
-			System.err.println("Error on write "+e.getMessage());
+			System.err.println("Error on write "+ e.getMessage());
 		}
 	}
 	@TearDown (Level.Trial)
