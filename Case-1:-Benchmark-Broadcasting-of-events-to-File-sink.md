@@ -13,9 +13,9 @@ We are using CyBench to benchmark both TNT4J versions in order to see if code up
 This benchmark implementation is based on JMH framework. Benchmark launch, results aggregation, storing and comparison is based on CyBench tools. Benchmark code is the same for both version of TNT4J. We created one object of class responsible for storing events (messages) and configure stream events to several files (in our case 5) in the file system and call storing methods in the benchmark method in order to measure writing throughput. So we open the stream to 5 files once during setup phase, continuously call log and write during benchmark execution, close all open resources during tear down phase. 
 
 Benchmark settings:
-* 1 JVM (Java1.8) for benchmark execution
+* 1 JVM (Java 1.8) for benchmark execution
 * 1 Thread, 2 iterations
-* JVM Heap settings -Xmx4gb and -Xms4gb
+* JVM heap settings -Xmx4gb and -Xms4gb
 * TNT4J 2.13 Event implementation stores message in a serial way (single threaded)
 * TNT4J 2.15 Event implementation stores message in a parallel way (multi threaded threaded)
 
@@ -55,9 +55,9 @@ public class BroadcastingEventSinkFactoryBenchmarks {
 			bf.setConfiguration(cfg);
 			bces = bf.getEventSink("Broadcasting test sink") ;
 			bces.open();
-		}catch (Exception e){
+		} catch (Exception e) {
 			e.printStackTrace();
-			System.err.println("Error on write "+e.getMessage());
+			System.err.println("Error on write "+ e.getMessage());
 		}
 		
 	}
@@ -74,14 +74,13 @@ public class BroadcastingEventSinkFactoryBenchmarks {
 	}
 	@TearDown (Level.Trial)
 	public void tearDown (){
-		try{
+		try {
 			bces.close();
-		}catch (Exception e){
-			System.err.println("Error on write "+e.getMessage());
+		} catch (Exception e) {
+			System.err.println("Error on write "+ e.getMessage());
 		}
 	}
 }
-
 ```
 ## Benchmark Results
 
