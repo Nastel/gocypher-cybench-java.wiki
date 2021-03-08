@@ -36,31 +36,33 @@ import com.gocypher.cybench.core.annotation.BenchmarkTag;
 @Warmup(iterations = 1, time = 1, timeUnit = TimeUnit.SECONDS)
 public class BroadcastingEventSinkFactoryBenchmarks {
 
-	private Map<String, Object> cfg ;
-	private String message = "Write text, Write text, Write text, Write text, Write text, Write text, Write text, Write text" ;
-	private EventSink bces  ;
-	
-	@Setup (Level.Trial)
-	public void setUp (){
+	private Map<String, Object> cfg;
+	private String message = "Write text, Write text, Write text, Write text, Write text, Write text, Write text, Write text";
+	private EventSink bces;
+
+	@Setup(Level.Trial)
+	public void setUp() {
 		try {
-			cfg = new HashMap<>() ;
+			cfg = new HashMap<>();
 			int sCount = 5;
-			for (int i = 0; i < sCount; i++) {							
-				//Sink to file system				
+			for (int i = 0; i < sCount; i++) {
+				// Sink to file system
 				cfg.put("EventSinkFactory." + i, "com.jkoolcloud.tnt4j.sink.impl.FileEventSinkFactory");
-				cfg.put("EventSinkFactory." + i + ".FileName", "c:/development/tnt4j-benchmarks-2_13-ws/TNT4J/logs/activity_sink" + (i + 1) + ".log");
+				cfg.put("EventSinkFactory." + i + ".FileName",
+						"c:/development/tnt4j-benchmarks-2_13-ws/TNT4J/logs/activity_sink" + (i + 1) + ".log");
 
 			}
 			BroadcastingEventSinkFactory bf = new BroadcastingEventSinkFactory();
 			bf.setConfiguration(cfg);
-			bces = bf.getEventSink("Broadcasting test sink") ;
+			bces = bf.getEventSink("Broadcasting test sink");
 			bces.open();
 		} catch (Exception e) {
 			e.printStackTrace();
-			System.err.println("Error on write "+ e.getMessage());
+			System.err.println("Error on write " + e.getMessage());
 		}
-		
+
 	}
+
 	@Benchmark
 	@BenchmarkTag(tag = "ccab7585-1836-4c99-a81a-9e074d2f824d")
 	public void broadcastEvents(Blackhole bh) {
@@ -69,15 +71,16 @@ public class BroadcastingEventSinkFactoryBenchmarks {
 			bces.write(message);
 		} catch (Exception e) {
 			e.printStackTrace();
-			System.err.println("Error on write "+ e.getMessage());
+			System.err.println("Error on write " + e.getMessage());
 		}
 	}
-	@TearDown (Level.Trial)
-	public void tearDown (){
+
+	@TearDown(Level.Trial)
+	public void tearDown() {
 		try {
 			bces.close();
 		} catch (Exception e) {
-			System.err.println("Error on write "+ e.getMessage());
+			System.err.println("Error on write " + e.getMessage());
 		}
 	}
 }
