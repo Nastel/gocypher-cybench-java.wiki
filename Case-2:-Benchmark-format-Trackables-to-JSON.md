@@ -1,10 +1,10 @@
 ## API 
 
-Benchmarked framework TNT4J (which is available in https://github.com/Nastel/TNT4J). TNT4J is about tracking and tracing applications, activities, transactions, behavior and performance via an easy to use API that behaves much like a logging framework.
+We benchmarked TNT4J framework (which is available in https://github.com/Nastel/TNT4J). TNT4J is a logging framework for tracking and tracing applications, activities, transactions, behavior and performance via a Java API. 
 
 ## Benchmark Case
 
-TNT4J is constantly updated by adding new functions and improving new ones. In this case we will benchmark TNT4J Trackables data model format to JSON between TNT4J version 2.4 and TNTJ4 version 2.15. The case itself is very simple, TNT4J has different types of messages (Activity, Event and Snapshot) which before delivery to any destination are formatted into JSON and then sent. The problem in TNT4J version 2.4 there was memory usage and performance issues detected in production environment, so functionality was improved in order to resolve found issues. In our case we will benchmark both versions in order to be sure that improvements works and that problems were resolved.
+TNT4J is constantly updated by adding new functions and improving new ones. In this case we will benchmark TNT4J Trackables data model conversion to JSON between TNT4J version 2.4 and TNT4J version 2.15. TNT4J has different types of messages (Activity, Event and Snapshot), which are formatted to JSON before delivery to a destination event sink. We detected high memory usage in TNT4J version 2.4 during production runs and optimized it to resolve this problem in version 2.15. In this case we will benchmark both versions to verify and confirm memory optimization improvements in version 2.15.
 
 ## Benchmark implementation
 
