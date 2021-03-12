@@ -133,9 +133,9 @@ Now let’s compare benchmark results for both TNT4J versions, see table below:
 | **2.14** | 1,571.66 | ops/s | 164 | 106 ms | 2,926.69 MB/s |
 | **2.15** | 3,237.58 | ops/s | 160 | 117 ms | 1,859.15 MB/s |
 
-This benchmark shows that “JSON formatter” implementation yields over 2x increase in throughput and significant reduction in GC allocation rate (MB/s), confirming that version 2.15 is faster and has an improved GC memory footprint.
+This benchmark shows that “JSON formatter” implementation yields over 2x increase in throughput and significant reduction in GC allocation rate (MB/s), confirming that version 2.15 is faster with improved GC memory footprint.
 
-For more detailed analysis benchmarks are available in CyBench Web application https://app.cybench.io/cybench/benchmark/view/00a2a65f-ce96-4862-9689-1500ebed1302?tagType=benchmarkTag
+For more detailed analysis benchmarks are available in CyBench https://app.cybench.io/cybench/benchmark/view/00a2a65f-ce96-4862-9689-1500ebed1302?tagType=benchmarkTag
                
 ## Conclusion
 In this case we saw how code benchmarks are able to expose critical performance bottlenecks very early in the development. We used results of this benchmark to upgrade TNT4J implementation to version 2.15 for better performance and memory overhead.
