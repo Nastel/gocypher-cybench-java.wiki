@@ -8,12 +8,11 @@ TNT4J is constantly updated by adding new functions and improving new ones. In t
 
 ## Benchmark implementation
 
-Benchmark implementation is based on JMH framework. Benchmark launch, results aggregation,  storing and comparison is based on CyBench tools. For both version of TNT4J benchmark code is the same. During the benchmark setup phase each of Trackable  (Activity, Event, Snapshot) data model object is instantiated which as much properties as it is possible that the object size is bigger (so we will add more than 100 properties to each object).  During benchmark execution phase these 3 objects are continuously converted to JSON by call appropriate formatting functions implemented by TNT4J framework and such conversion throughput is measured.
+This benchmark implementation is based on JMH framework. Benchmark launch, results aggregation,  storing and comparison is based on CyBench tools. Benchmark code is the same for both version of TNT4J. During the benchmark setup phase each of Trackable  (Activity, Event, Snapshot) data model object is instantiated with properties to generate a large object size (so we will add more than 100 properties to each object).  During benchmark execution phase these 3 objects are continuously converted to JSON by calling appropriate formatting functions implemented by TNT4J framework and such conversion throughput, memory, CPU are measured.
 
 Benchmark settings:
-* 1 JVM (JAVA 1.8) for benchmark execution
-* 1 Thread
-* There are made 2 iterations which 5 seconds continuously calls write to file method
+* 1 JVM (Java 1.8) for benchmark execution
+* 1 Thread, 2 iterations
 * TNT4J 2.4 Trackable format to JSON with memory and performance issues
 * TNT4J 2.15 Trackable format to JSON with updated implementation that fixed issues
 
@@ -134,10 +133,9 @@ Now let’s compare benchmark results for both TNT4J versions, see table below:
 | **2.4** | 1,571.66 | ops/s | 164 | 106 ms | 2,926.69 MB/s |
 | **2.15** | 3,237.58 | ops/s | 160 | 117 ms | 1,859.15 MB/s |
 
-So according to benchmark results it is visible that after “JSON formatter” implementation improvements its throughput increased twice and also GC allocation rate also slowed down. 
+This benchmark shows that “JSON formatter” implementation yields over 2x increase in throughput and significant reduction in GC allocation rate (MB/s), confirming that version 2.15 is faster and has an improved GC memory footprint.
 
 For more detailed analysis benchmarks are available in CyBench Web application https://app.cybench.io/cybench/benchmark/view/00a2a65f-ce96-4862-9689-1500ebed1302?tagType=benchmarkTag
                
 ## Conclusion
-
-In this case we saw how benchmark helped to measure the code performance and ensure that improvements really work and that the code which is supposed to be better is really better.
+In this case we saw how code benchmarks are able to expose critical performance bottlenecks very early in the development. We used results of this benchmark to upgrade TNT4J implementation to version 2.15 for better performance and memory overhead.
