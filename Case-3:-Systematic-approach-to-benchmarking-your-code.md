@@ -64,7 +64,8 @@ That's it. Just run it. For developing I am using Cybench plugin for Intellij. R
 
 Doh! 
 
- 
+[![](images/result1.png)](result)
+
 
 
 Seems all the glory moved to the box named trash. Our tnt4j lib has a score twice as low as the concurent.
