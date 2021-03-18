@@ -40,7 +40,7 @@ If you have not yet used the plugin you can follow the [Getting started with Int
 Now that that's settled we can try to send a benchmark to our private repository. 
 
 1. It's quite easy all you need to do is copy the bench token from the [app.cybench.io](https://app.cybench.io/cybench/)
-2. Then open your benchmark inside IntelliJ and click the cybench icon inside the benchmark class. 
+2. Then open your benchmark inside IntelliJ and click the CyBench icon inside the benchmark class. 
 
 ![intelliJClick](images/token_usage/intelliJClick.png)
 
@@ -61,7 +61,7 @@ If you have not yet used the plugin you can follow the [Getting started with Ecl
 
 Now let's try to configure the run so that it sends the benchmark to a private repository. 
 
-**Note:** Both eclipse plugin versions have the same UI and the same functionality so do not worry if you do not have the latest Eclipe version.
+**Note:** Both eclipse plugin versions have the same UI and the same functionality so do not worry if you do not have the latest Eclipse version.
 
 1. First thing you need to do is copy the bench token from your workspace in [app.cybench.io](https://app.cybench.io/cybench/)
 2. Open your benchmark inside an Eclipse application and go to run configuration. 
@@ -101,7 +101,7 @@ If you have not yet used the plugin you can follow the [Getting started with Gra
 
 Now let's try to configure the run so that it sends the benchmark to a private repository. 
 
-1. All you need to do is to open any gradle project that has benchmarks ( for example the one that is given in the example above ).
+1. All you need to do is to open any Gradle project that has benchmarks ( for example the one that is given in the example above ).
 2. Update the *build.gradle* file by adding a new property to the CyBench plugin configuration.
 ```bash
 	cybenchJMH{
