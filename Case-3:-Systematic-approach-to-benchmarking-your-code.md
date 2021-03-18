@@ -67,10 +67,54 @@ Doh!
 [![](images/result1.png)](result)
 
 
+Seems all the glory moved to the box named trash. Our tnt4j lib has a score twice as low as the concurrent.
 
-Seems all the glory moved to the box named trash. Our tnt4j lib has a score twice as low as the concurent.
+Keep calm and make it faster. Concentrate, concentrate... For the TNT4J it's actually a few lines involved, should be too hard. I have just wrote a test, to figure our what's involved:
 
-To be continued..
+```java
+    @Test
+    void tnt4jLog() throws InterruptedException {
+       TraceBenchmarks.logger=  TraceBenchmarks.setupTNT4Jtracer();
+       TraceBenchmarks.tnt4jLog();
+    }
+```
+
+Afterwards I ran the code in debug and set the debug breakpoint to the JUL output's  line in my JULEventSink:
+
+```java
+		logger.log(level, msg, t);
+```
+
+And after a run I know the stack, in other words every class involved in this performance issue:
+
+```
+_reportItem:209, TrackerImpl (com.jkoolcloud.tnt4j.tracker)
+tnt:469, TrackerImpl (com.jkoolcloud.tnt4j.tracker)
+tnt:854, TrackingLogger (com.jkoolcloud.tnt4j)
+tnt4jLog:64, TraceBenchmarks (com.gocypher.cybench.client)
+tnt4jLog:14, TraceBenchmarksTest (com.gocypher.cybench.client)
+<.. jUnit lines>
+```
+
+Not so much after all. 
+
+
+Now I have commented the OT benchmark and set the baseline for TNT4J score. And the baseline score is - 10.
+
+My approach was to comment out the lines I these methods and see what score I get in a run. I have set up for a quick run where:
+
+| Property | Value  |
+|----------|--------|
+| Measurement time         | 1 |
+| Measurement iterations   | 1 |
+| Warmup time              | 1 |
+| Warmup itterations       | 1 |
+| Include hw properties    | false  |
+| Send report to Cybench   | false  |
+
+Happily my Cybench Intellij plug-in takes care of saving and keeping track of my performance.
+
+[![](images/explorerView.png)](explorerView)
 
 
 
@@ -78,4 +122,3 @@ To be continued..
 
 
 
-We have recently find out that our TNT4J 
