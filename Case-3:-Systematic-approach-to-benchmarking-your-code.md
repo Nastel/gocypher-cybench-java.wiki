@@ -116,6 +116,56 @@ Happily my Cybench Intellij plug-in takes care of saving and keeping track of my
 
 [![](images/explorerView.PNG)](explorerView)
 
+Let me comment this picture a bit - each line represents benchmark run, I have ran benchmark every time I changed something in code, usually that's a line I have commented out, there is some code features as statistics collection, state check's etc. that I could easily comment out, and see how my code performs. Commenting these lines out I have find out that it didn't impact my benchmark a lot. My score is ~10 all the time. And there is some benchmark runs where I get score >100, these I've got where I actually commented out the logging output itself, but it still helped me to narrow down the cause. 
+
+And a few lines from below where I have scored 14 - Eureka! I have found a line causing and issue with big impact. Lets look at a code
+
+
+```
+	@Override
+	protected void writeLine(OpLevel sev, LogEntry entry, Throwable t) {
+		_checkState();
+
+		//Level level = getLevel(sev);
+		if (!logger.isLoggable(Level.INFO)) {
+			return;
+		}
+
+		String msg = entry.getString();
+		incrementBytesSent(msg.length());
+		logger.log(level, msg, t);
+	}
+```
+
+So I have commented out the level check and got a high score of 14. Let you show a code for getLevel() method: 
+
+```java 
+	private Level getLevel(OpLevel sev) {
+		switch (sev) {
+		case INFO:
+			return Level.INFO;
+		case DEBUG:
+			return Level.FINE;
+		case TRACE:
+			return Level.FINER;
+		case NOTICE:
+		case WARNING:
+			return Level.WARNING;
+		case ERROR:
+		case CRITICAL:
+		case FAILURE:
+		case FATAL:
+		case HALT:
+			return Level.SEVERE;
+		case NONE:
+			return Level.OFF;
+		default:
+			return Level.INFO;
+		}
+	}
+```
+So it doesn't do much, just mapping our own severity (Oplevel) to JUL's Level. But it's clearly causing an issue. Just Google it up "Switch statement java performance"
+
 To be continued...
 
 
