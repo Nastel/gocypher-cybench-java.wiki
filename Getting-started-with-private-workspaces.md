@@ -5,12 +5,19 @@ First thing that you will need is a workspace and a bench token, in order to get
 
 1. Go to the [app.cybench.io](https://app.cybench.io/cybench/)
 2. Click login using GitHub, GitHub will ask you to provide the login information 
+
 ![login](images/token_usage/login.png)
+
 3. Go to the user page 
+
 ![userPage](images/token_usage/userPage.png)
+
 4. Create a workspace with your chosen unique name.
+
 ![createWorkspace](images/token_usage/createWorkspace.png)
+
 5. Find the token that has *Bench* rights and copy it. 
+
 ![copyToken](images/token_usage/copyToken.png)
 
 
@@ -33,11 +40,17 @@ Now that that's settled we can try to send a benchmark to our private repository
 
 1. It's quite easy all you need to do is copy the bench token from the [app.cybench.io](https://app.cybench.io/cybench/)
 2. Then open your benchmark inside IntelliJ and click the cybench icon inside the benchmark class. 
+
 ![intelliJClick](images/token_usage/intelliJClick.png)
+
 3. Select the create option. 
+
 ![intelliJCreate](images/token_usage/intelliJCreate.png)
+
 4. And input your token into *Bench Access Token* field. 
+
 ![intellijConfiguration](images/token_usage/intellijConfiguration.png)
+
 5. Check the "Send Report to CyBench" and click the *Apply* button.
 6. Run the newly created configuration.
 
@@ -51,11 +64,17 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 
 1. First thing you need to do is copy the bench token from your workspace in [app.cybench.io](https://app.cybench.io/cybench/)
 2. Open your benchmark inside an Eclipse application and go to run configuration. 
+
 ![eclipseClick](images/token_usage/eclipseClick.png)
+
 3. Double click the CyBench icon inside the list of configuration selection. 
+
 ![eclipseCreate](images/token_usage/eclipseCreate.png)
+
 4. Input your token into the *Bench Access Token* field. 
+
 ![eclipseConfiguration](images/token_usage/eclipseConfiguration.png)
+
 5. Check that the "Run Project" selected is correct, that the "Send Report to CyBench" is checked and then click the *Apply* - > *Run*.
 
 
@@ -105,5 +124,6 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 
 * After preforming one of the above steps the benchmarks from the selected project will be executed and the report will be sent to your private repository.
 * In order to see the results you have to go back to [app.cybench.io](https://app.cybench.io/cybench/) page and select the workspace that you created. 
+
 ![results](images/token_usage/results.png) 
 
