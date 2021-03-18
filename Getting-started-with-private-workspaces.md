@@ -21,6 +21,7 @@ First thing that you will need is a workspace and a bench token, in order to get
 ![copyToken](images/token_usage/copyToken.png)
 
 
+## Choose usage option
 Now that you already have a workspace created, and tokens generated you can use them to send reports to your private workspace that will be only visible to you or others that you give access to.
 
 The next step would be to make or take some benchmarks and try it out with with one of the available options:
