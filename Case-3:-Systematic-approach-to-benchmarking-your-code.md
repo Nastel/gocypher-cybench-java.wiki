@@ -114,7 +114,7 @@ My approach was to comment out the lines I these methods and see what score I ge
 
 Happily my Cybench Intellij plug-in takes care of saving and keeping track of my performance.
 
-[![](images/explorerView.png)](explorerView)
+[![](images/explorerView.PNG)](explorerView)
 
 
 
