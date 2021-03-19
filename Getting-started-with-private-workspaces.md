@@ -48,11 +48,10 @@ Now that that's settled we can try to send a benchmark to our private repository
 
 ![intelliJCreate](images/token_usage/intelliJCreate.png)
 
-4. And input your token into *Bench Access Token* field. 
+4. And input your token into *Bench Access Token* field. Select check-box "Send Report to CyBench", check if *Working directory* is correct and then click the *Apply* button.
 
 ![intellijConfiguration](images/token_usage/intellijConfiguration.png)
 
-5. Check the "Send Report to CyBench" and click the *Apply* button.
 6. Run the newly created configuration.
 
 ### Using Bench token with Eclipse
@@ -72,11 +71,11 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 
 ![eclipseCreate](images/token_usage/eclipseCreate.png)
 
-4. Input your token into the *Bench Access Token* field. 
+4. Input your token into the *Bench Access Token* field. Check that the "Run Project" selected is correct, that the "Send Report to CyBench" is checked.
 
 ![eclipseConfiguration](images/token_usage/eclipseConfiguration.png)
 
-5. Check that the "Run Project" selected is correct, that the "Send Report to CyBench" is checked and then click the *Apply* - > *Run*.
+5. Click the *Apply* - > *Run*.
 
 
 ### Using Bench token with Maven
