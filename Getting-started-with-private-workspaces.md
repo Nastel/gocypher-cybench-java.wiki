@@ -1,4 +1,4 @@
-# Quick start for private workspace
+# Getting started with private workspaces
 
 ### Creating your first workspace
 First thing that you will need is a workspace and a bench token, in order to get one follow the steps below! 
