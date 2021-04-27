@@ -64,4 +64,4 @@ To setup Maven, you need to:
 <..>
 ```
 
-4. Add java property `-D generateBenchmarkFromTest=true`
+4. Add java property `-DgenerateBenchmarkFromTest=true`
