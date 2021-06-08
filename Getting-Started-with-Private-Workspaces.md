@@ -1,7 +1,7 @@
 # Getting started with private workspaces
 
-### Creating your first workspace
-First thing that you will need is a your private workspace and a bench token, in order to get one follow the steps below! 
+### Creating your first Workspace
+First, you will need your private workspace and a bench token. To get one follow the steps below! 
 Bench tokens are API tokens with write permission to your workspace (keep them secret and only share with team members who will submit benchmarks to your workspace).
 
 1. Go to the [app.cybench.io](https://app.cybench.io/cybench/)
@@ -112,7 +112,7 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 3. Run **gradle build** that will trigger the CyBench plugin to run the benchmarks, and if *shouldSendReportToCyBench* property is set to true it will run the benchmarks and send the report to your private workspace.
 
 
-### Using Bench token with CyBench launcher
+### Using Bench token with CyBench Launcher
 
 1. Download any of the prepared benchmarks .zip packages with integrated CyBench launcher from the [CyBench launcher release page](https://github.com/K2NIO/gocypher-cybench-java/releases) .
 2. Extract the package into the directory of your choice.
@@ -120,8 +120,7 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 4. Put your bench token into *benchAccessToken* property  `benchAccessToken=aaaa-cccc-bench-token-sample`
 5. Navigate back from the configuration directory and run *cybench.bat* it will run the benchmarks and send the report to your private workspace.
 
-
-## The results
+## Benchmark Results
 
 * After preforming one of the above steps the benchmarks from the selected project will be executed and the report will be sent to your private repository.
 * In order to see the results you have to go back to [app.cybench.io](https://app.cybench.io/cybench/) page and select the workspace that you created. 
