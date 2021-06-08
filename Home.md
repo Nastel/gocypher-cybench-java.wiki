@@ -21,7 +21,7 @@ CyBench platform consists of the following components.
 * [CyBench Maven Plugin](https://github.com/K2NIO/gocypher-cybench-maven) -- integration into Maven. Run benchmarks from Maven build scripts.
 * [CyBench Gradle Plugin](https://github.com/K2NIO/gocypher-cybench-gradle) -- integration into Gradle. Run benchmarks from Gradle build scripts.
 
-All default benchmarks can be downloaded [here](https://github.com/K2NIO/gocypher-cybench-java/releases), under `Assets`. 
+All default benchmarks can be downloaded [here](https://github.com/K2NIO/cybench-java-benchmarks/releases), under `Assets`. 
 Each benchmarks is packaged into a separate zip file and includes `CyBench Launcher`.
 
 Upon execution, `CyBench Launcher` runs all configured JMH benchmarks and sends benchmark reports to [CyBench Explorer](https://app.cybench.io/cybench/),
