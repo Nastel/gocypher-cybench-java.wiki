@@ -25,7 +25,7 @@ All default benchmarks can be downloaded [here](https://github.com/K2NIO/cybench
 Each benchmarks is packaged into a separate zip file and includes `CyBench Launcher`.
 
 Upon execution, `CyBench Launcher` runs all configured JMH benchmarks and sends benchmark reports to [CyBench Explorer](https://app.cybench.io/cybench/),
-where benchmarks are stored and analyzed. Use it to view, analyze, compare and share your benchmarks. All communications are encrypted via HTTPS. 
+where benchmarks are stored and analyzed. Use it to view, analyze, compare and share your benchmarks. All benchmark reports (.cyb files) and communications are encrypted (reports (.cyb files) are sent via HTTPS). 
 
 By default all benchmark submissions are stored in a public workspace, where all benchmarks are visible to everyone. Private benchmarks (only visible to owner and team members) require setup of your own workspace (see tutorial [here](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-Started-with-Private-Workspaces) on how to create your own workspace and publish private benchmarks)
 
