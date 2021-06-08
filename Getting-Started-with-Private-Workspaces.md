@@ -1,10 +1,11 @@
 # Getting started with private workspaces
 
 ### Creating your first workspace
-First thing that you will need is a workspace and a bench token, in order to get one follow the steps below! 
+First thing that you will need is a your private workspace and a bench token, in order to get one follow the steps below! 
+Bench tokens are API tokens with write permission to your workspace (keep them secret and only share with team members who will submit benchmarks to your workspace).
 
 1. Go to the [app.cybench.io](https://app.cybench.io/cybench/)
-2. Click login using GitHub, GitHub will ask you to provide the login information 
+2. Click login using GitHub, GitHub will ask you to provide the login credentials
 
 ![login](images/token_usage/login.png)
 
