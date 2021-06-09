@@ -1,4 +1,5 @@
-# Getting started with private workspaces
+# Getting Started with Private Workspaces
+By default all benchmark submissions are stored in a public workspace, where all benchmarks are visible to everyone. Private workspaces contain benchmarks which are only visible to workspace owner and permissioned team members.
 
 ### Creating your first Workspace
 First, you will need your private workspace and a bench token. To get one follow the steps below! 
@@ -22,7 +23,7 @@ Bench tokens are API tokens with write permission to your workspace (keep them s
 ![copyToken](images/token_usage/copyToken.png)
 
 
-## Choose usage option
+## Integration Options
 Now that you already have a workspace created, and tokens generated you can use them to send reports to your private workspace that will be only visible to you or others that you give access to.
 
 The next step would be to make or take some benchmarks and try it out with with one of the available options:
@@ -79,7 +80,7 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 5. Click the *Apply* - > *Run*.
 
 
-### Using Bench token with Maven
+### Using bench token with Maven
 
 If you have not yet used the plugin you can follow the [Getting started with Maven](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Intellij-Maven-project) guide to get to know it better before continuing. 
 
@@ -112,7 +113,7 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 3. Run **gradle build** that will trigger the CyBench plugin to run the benchmarks, and if *shouldSendReportToCyBench* property is set to true it will run the benchmarks and send the report to your private workspace.
 
 
-### Using Bench token with CyBench Launcher
+### Using bench token with CyBench Launcher
 
 1. Download any of the prepared benchmarks .zip packages with integrated CyBench launcher from the [CyBench launcher release page](https://github.com/K2NIO/gocypher-cybench-java/releases) .
 2. Extract the package into the directory of your choice.
