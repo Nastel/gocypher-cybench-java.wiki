@@ -91,10 +91,10 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 1. All you need to do is to open any maven project that has benchmarks ( for example the one that is given in the example above ).
 2. Update the *pom.xml* file by adding a new property to the CyBench plugin configuration.
 ```xml
-			<configuration>
-					<shouldSendReportToCyBench>true</shouldSendReportToCyBench>
-					<benchAccessToken>aaaa-cccc-bench-token-sample</benchAccessToken>
-			</configuration>
+		<configuration>
+			<shouldSendReportToCyBench>true</shouldSendReportToCyBench>
+			<benchAccessToken>aaaa-cccc-bench-token-sample</benchAccessToken>
+		</configuration>
 ```
 3. Run **maven clean verify** that will trigger the CyBench plugin to run the benchmarks, and if *shouldSendReportToCyBench* property is set to true it will run the benchmarks and send the report to your private workspace.
 
@@ -107,9 +107,9 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 1. All you need to do is to open any Gradle project that has benchmarks ( for example the one that is given in the example above ).
 2. Update the *build.gradle* file by adding a new property to the CyBench plugin configuration.
 ```bash
-	cybenchJMH{
-			shouldSendReportToCyBench = true
-			benchAccessToken='aaaa-cccc-bench-token-sample'
+	cybenchJMH {
+		shouldSendReportToCyBench = true
+		benchAccessToken='aaaa-cccc-bench-token-sample'
 	}
 ```
 3. Run **gradle build** that will trigger the CyBench plugin to run the benchmarks, and if *shouldSendReportToCyBench* property is set to true it will run the benchmarks and send the report to your private workspace.
@@ -125,8 +125,8 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 
 ## Benchmark Results
 
-* After preforming one of the above steps the benchmarks from the selected project will be executed and the report will be sent to your private repository.
-* In order to see the results you have to go back to [app.cybench.io](https://app.cybench.io/cybench/) page and select the workspace that you created. 
+* After preforming one of the above steps the benchmarks from the selected project will be executed and the report will be sent to your private workspace.
+* In order to see the results you have to go back to [CyBench Explorer](https://app.cybench.io/cybench/) page and select the workspace that you created. 
 
 ![results](images/token_usage/results.png) 
 
