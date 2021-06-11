@@ -9,7 +9,7 @@ First, you will need your private workspace and a bench token (token with `Bench
 Bench tokens are API tokens with write permission to your workspace (keep them secret and only share with team members who will submit benchmarks to your workspace).
 
 1. Go to the [CyBench Explorer](https://app.cybench.io/cybench/)
-2. Click login using GitHub, GitHub will ask you to provide the login credentials
+2. Click login using GitHub, which will ask you to provide login credentials
 
 ![login](images/token_usage/login.png)
 
