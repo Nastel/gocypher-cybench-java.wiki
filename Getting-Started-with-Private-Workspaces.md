@@ -1,8 +1,8 @@
 # Getting Started with Private Workspaces
 By default all benchmark submissions are stored in a public workspace, where all benchmarks are visible to everyone. Private workspaces contain benchmarks which are only visible to workspace owner and permissioned team members. Each private workspace maintains access tokens. Each token can have `Bench` and/or `View` permissions. 
 
-* `Bench` -- allows users to submit benchmarks into a private workspace (write access)
-* `View`  -- allows other users to view benchmarks stored in a private workspace (read access)
+* `Bench` -- allows users to submit benchmarks into a private workspace (`write access`)
+* `View`  -- allows other users to view benchmarks stored in a private workspace (`read access`)
 
 ### Creating your first Workspace
 First, you will need your private workspace and a bench token. To get one follow the steps below! 
