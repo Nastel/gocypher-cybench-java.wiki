@@ -32,11 +32,10 @@ Now that you already have a workspace created, and tokens generated you can use 
 The next step would be to make or take some benchmarks and try it out with with one of the available options:
 
 * [CyBench launcher](#using-bench-token-with-cybench-launcher) - *No installation*, *No programming*, just download and run!
-* [IntelliJ plugin](#using-bench-token-with-intellij)
-* [Eclipse plugins](#using-bench-token-with-eclipse)
-* [Maven](#using-bench-token-with-maven)
-* [Gradle](#using-bench-token-with-gradle)
-
+* [IntelliJ plugin](#using-bench-token-with-intellij) - Code benchmark plugin into IntelliJ
+* [Eclipse plugins](#using-bench-token-with-eclipse) - Code benchmark plugin into Eclipse
+* [Maven](#using-bench-token-with-maven) - Code benchmark plugin into Maven 
+* [Gradle](#using-bench-token-with-gradle) - Code benchmark plugin into Gradle
 
 ### Using Bench token with IntelliJ
 
