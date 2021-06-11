@@ -43,7 +43,7 @@ If you have not yet used the plugin you can follow the [Getting started with Int
 
 Now that that's settled we can try to send a benchmark to our private repository. 
 
-1. It's quite easy all you need to do is copy the bench token from the [app.cybench.io](https://app.cybench.io/cybench/)
+1. It's quite easy all you need to do is copy the bench token from the [CyBench Explorer](https://app.cybench.io/cybench/)
 2. Then open your benchmark inside IntelliJ and click the CyBench icon inside the benchmark class. 
 
 ![intelliJClick](images/token_usage/intelliJClick.png)
@@ -66,7 +66,7 @@ Now let's try to configure the run so that it sends the benchmark to a private r
 
 **Note:** Both eclipse plugin versions have the same UI and the same functionality so do not worry if you do not have the latest Eclipse version.
 
-1. First thing you need to do is copy the bench token from your workspace in [app.cybench.io](https://app.cybench.io/cybench/)
+1. First thing you need to do is copy the bench token from your workspace in [CyBench Explorer](https://app.cybench.io/cybench/)
 2. Open your benchmark inside an Eclipse application and go to run configuration. 
 
 ![eclipseClick](images/token_usage/eclipseClick.png)
