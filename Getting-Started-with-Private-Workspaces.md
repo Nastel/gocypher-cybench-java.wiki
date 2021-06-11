@@ -5,7 +5,7 @@ By default all benchmark submissions are stored in a public workspace, where all
 * `View`  -- allows other users to view benchmarks stored in a private workspace (`read access`)
 
 ### Creating your first Workspace
-First, you will need your private workspace and a bench token. To get one follow the steps below! 
+First, you will need your private workspace and a bench token (token with `Bench` access). To get one follow the steps below! 
 Bench tokens are API tokens with write permission to your workspace (keep them secret and only share with team members who will submit benchmarks to your workspace).
 
 1. Go to the [CyBench Explorer](https://app.cybench.io/cybench/)
