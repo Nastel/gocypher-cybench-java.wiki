@@ -8,7 +8,7 @@ By default all benchmark submissions are stored in a public workspace, where all
 First, you will need your private workspace and a bench token. To get one follow the steps below! 
 Bench tokens are API tokens with write permission to your workspace (keep them secret and only share with team members who will submit benchmarks to your workspace).
 
-1. Go to the [app.cybench.io](https://app.cybench.io/cybench/)
+1. Go to the [CyBench Explorer](https://app.cybench.io/cybench/)
 2. Click login using GitHub, GitHub will ask you to provide the login credentials
 
 ![login](images/token_usage/login.png)
