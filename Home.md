@@ -2,7 +2,6 @@
 
 ### Required Skills
 * Java Developers
-* Java Performance Engineers
 * Familiarity with Java Micro-benchmarking Harness [JMH](https://github.com/openjdk/jmh).
 
 Quick [Getting Started Video](https://vimeo.com/518634063)
