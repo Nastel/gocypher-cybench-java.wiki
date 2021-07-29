@@ -236,5 +236,5 @@ benchmarks compile fails with:
 
 # Want more?
 
-* Found a bug or need a support? - register and issue at `K2NIO/gocypher-cybench-junit` [issue tracker](https://github.com/K2NIO/gocypher-cybench-junit/issues).
+* Found a bug or need a support? - register a ticket at `K2NIO/gocypher-cybench-junit` [issue tracker](https://github.com/K2NIO/gocypher-cybench-junit/issues).
 * Want more info? - see [cybench-t2b-agent](cybench-t2b-agent) [readme](cybench-t2b-agent/README.md) file for more details.
