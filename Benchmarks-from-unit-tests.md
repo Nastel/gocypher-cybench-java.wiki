@@ -5,7 +5,8 @@ Cybench T2B agent (`cybench-t2b-agent`) allows you to create benchmarks from uni
 
 # Configuring Cybench T2B agent
 
-See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent) [readme](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent#configuration).
+See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent) 
+[readme](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent#configuration).
 
 # Running Cybench T2B agent
 
@@ -232,3 +233,8 @@ benchmarks compile fails with:
   class MyTests_testUsecTimestamp_jmhTest is public, should be declared in a file named MyTests_testUsecTimestamp_jmhTest.java
   ```
   On Linux it shall be OK, since files are case sensitive.
+
+# Want more?
+
+* Found a bug or need a support? - register and issue at `K2NIO/gocypher-cybench-junit` [issue tracker](https://github.com/K2NIO/gocypher-cybench-junit/issues).
+* Want more info? - see [cybench-t2b-agent](cybench-t2b-agent) [readme](cybench-t2b-agent/README.md) file for more details.
