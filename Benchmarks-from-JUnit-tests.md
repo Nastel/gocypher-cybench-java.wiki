@@ -188,7 +188,7 @@ Snapshots repo is needed to add to your `pom.xml`. `test-2-bench` profile encaps
    </project>
    ```
    **Note:** configurable sections are marked with comments starting `<!-- ###`.
-   
+
    **Note:** to run CyBench Launcher runner you'll need configuration file [cybench-launcher.properties](config/cybench-launcher.properties).
    Put it somewhere in your project scope and set it over `t2b.bench.runner.class.args` property:
    ```xml
@@ -200,7 +200,7 @@ Snapshots repo is needed to add to your `pom.xml`. `test-2-bench` profile encaps
    ```cmd
    mvn clean validate -f pom.xml -P test-2-bench 
    ```
-   
+
    **Note:**
    * `clean` - this goal is optional, but in most cases we want to have clean build
    * `validate` - this goal is used to cover full build process lifecycle, since our default benchmark build and run phases are bound to 
@@ -218,11 +218,12 @@ package.
 Bash scripts are kind of run wizards: it will ask you for you about your environment configuration and having required variables set, it 
 will allow you to select options on what you want to do:
 * Build benchmarks from tests - it shall be run very fist time and after every rebuild of your project.
-* Run benchmarks using Cybench runner.
-* Run benchmarks using JMH runner. 
+* Run benchmarks using Cybench runner - runs generated benchmarks and posts benchmarking report into [CyBench](https://cybench.io/) 
+[repo](https://app.cybench.io/cybench/) for later comparison and evaluation of benchmark results.
+* Run benchmarks using JMH runner - optional runner, since we already have JMH dependency.
 
 In case you want to set your environment variables once and only time without prompts for every run, edit shell script file by setting your 
-environment variables values and comment out prompts. 
+environment variables values and comment out prompts.
 
 # Known Bugs
 * If test class has methods having same name just different casing, on Windows it creates file and class having different casing and 
@@ -230,4 +231,4 @@ benchmarks compile fails with:
   ```
   class MyTests_testUsecTimestamp_jmhTest is public, should be declared in a file named MyTests_testUsecTimestamp_jmhTest.java
   ```
-  On linux it shall be OK, since files are case sensitive.
+  On Linux it shall be OK, since files are case sensitive.
