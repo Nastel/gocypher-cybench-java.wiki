@@ -1,67 +1,231 @@
-Cybench can create benchmark from methods annotated with @org.junit.Test.
+Cybench T2B agent (`cybench-t2b-agent`) allows you to create benchmarks from unit tests annotated with:
+* JUnit4 - `@org.junit.Test`
+* JUnit5 - `@org.junit.jupiter.api.Test`
+* TestNG - `@org.testng.annotations.Test`
 
-To setup Maven, you need to:
+# Configuring Cybench T2B agent
 
-1. Add Cybench Maven dependencies
+See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent) [readme](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent#configuration).
+
+# Running Cybench T2B agent
+
+## Maven
+
+1. Add `test-2-bench` profile into your project Maven `pom.xml`. **Note:** since now `cybench-t2b-agent` is pre-release, Maven Central Snapshots repo is needed to add to your `pom.xml`. `test-2-bench` profile encapsulates all required agent run configuration. Profile `java9-plus` and property `t2b.module.prop` is needed only if you are building your project using Java version **9+**.
+```xml
+<project>
+    <...>
+    <properties>
+        <...>
+        <!-- ### Java 9+ OPTIONS ### -->
+        <t2b.module.prop></t2b.module.prop>
+        <...>
+    </properties>
+    <...>
+    <profiles>
+        <profile>
+            <id>java9-plus</id>
+            <activation>
+                <jdk>[9.0,)</jdk>
+            </activation>
+            <properties>
+                <!-- ### Java 9+ OPTIONS ### -->
+                <t2b.module.prop>--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED
+                    --add-opens=java.base/jdk.internal.loader=ALL-UNNAMED
+                </t2b.module.prop>
+            </properties>
+        </profile>
+        <profile>
+            <id>test-2-bench</id>
+            <!-- @@@ Maven central snapshots repository to get dependency artifacts snapshot releases @@@ -->
+            <repositories>
+                <repository>
+                    <id>oss.sonatype.org</id>
+                    <url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
+                    <releases>
+                        <enabled>false</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </repository>
+            </repositories>
+            <dependencies>
+                <!-- @@@ T2B agent app dependency @@@ -->
+                <dependency>
+                    <groupId>com.gocypher.cybench</groupId>
+                    <artifactId>cybench-t2b-agent</artifactId>
+                    <version>1.0-SNAPSHOT</version>
+                    <scope>test</scope>
+                </dependency>
+                <!-- @@@ CyBench Launcher runner dependency @@@ -->
+                <dependency>
+                    <groupId>com.gocypher.cybench.client</groupId>
+                    <artifactId>gocypher-cybench-runner</artifactId>
+                    <version>1.2-SNAPSHOT</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+            <properties>
+                <!-- ### JDK home used for javac command, shall match java version running this script to work as expected ### -->
+                <t2b.jdk.home>c:/java/jdk180</t2b.jdk.home>
+                <!-- ### Java executable to use ### -->
+                <t2b.exec.java>${java.home}/bin/java</t2b.exec.java>
+                <!-- ### Java system properties used by benchmarks builder ###-->
+                <!-- @@@ Additional Dir props to customize @@@ -->
+                <!-- -Dt2b.testDir=${project.build.testOutputDirectory}-->
+                <!-- -Dt2b.benchDir=${project.build.directory}/t2b-->
+                <t2b.sys.props>-Dt2b.buildDir=${project.build.directory} -Dt2b.jdkHome=${t2b.jdk.home}</t2b.sys.props>
+                <!-- ### Skip running built benchmarks ### -->
+                <t2b.bench.runner.skip>false</t2b.bench.runner.skip>
+                <!-- ### Config for CyBench Launcher runner ### -->
+                <t2b.bench.runner.class>com.gocypher.cybench.launcher.BenchmarkRunner</t2b.bench.runner.class>
+                <t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>
+                <!-- ### Config for JMH runner ### -->
+                <!--<t2b.bench.runner.class>org.openjdk.jmh.Main</t2b.bench.runner.class>-->
+                <!--<t2b.bench.runner.class.args>-f 1 -w 5s -wi 0 -i 1 -r 5s -t 1 -bm Throughput</t2b.bench.runner.class.args>-->
+            </properties>
+            <build>
+                <plugins>
+                    <!-- @@@ Make classpath entries as properties to ease access @@@ -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-dependency-plugin</artifactId>
+                        <version>3.1.2</version>
+                        <executions>
+                            <execution>
+                                <id>get-classpath-filenames</id>
+                                <goals>
+                                    <goal>properties</goal>
+                                </goals>
+                            </execution>
+                            <execution>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>build-classpath</goal>
+                                </goals>
+                                <configuration>
+                                    <outputProperty>t2b.compile.classpath</outputProperty>
+                                    <pathSeparator>${path.separator}</pathSeparator>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <!-- @@@ Load benchmarks run configuration made by t2b @@@ -->
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>properties-maven-plugin</artifactId>
+                        <version>1.0.0</version>
+                        <executions>
+                            <execution>
+                                <phase>integration-test</phase>
+                                <goals>
+                                    <goal>read-project-properties</goal>
+                                </goals>
+                                <configuration>
+                                    <files>
+                                        <file>.benchRunProps</file>
+                                    </files>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.0.0</version>
+                        <executions>
+                            <!-- @@@ Build benchmarks for project/module defined unit tests @@@ -->
+                            <execution>
+                                <id>build-benchmarks</id>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <!-- ### Maven phase when to build benchmarks for project/module defined unit tests ### -->
+                                <phase>pre-integration-test</phase>
+                                <configuration>
+                                    <executable>${t2b.exec.java}</executable>
+                                    <classpathScope>test</classpathScope>
+                                    <commandlineArgs>
+                                        ${t2b.module.prop}
+                                        -javaagent:${com.gocypher.cybench:cybench-t2b-agent:jar}
+                                        -cp ${t2b.compile.classpath}
+                                        ${t2b.sys.props}
+                                        com.gocypher.cybench.Test2Benchmark
+                                    </commandlineArgs>
+                                </configuration>
+                            </execution>
+                            <!-- @@@ Run built benchmarks @@@ -->
+                            <execution>
+                                <id>run-benchmarks</id>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <!-- ### Maven phase when to run built benchmarks ### -->
+                                <phase>integration-test</phase>
+                                <configuration>
+                                    <skip>${t2b.bench.runner.skip}</skip>
+                                    <executable>${t2b.exec.java}</executable>
+                                    <classpathScope>test</classpathScope>
+                                    <commandlineArgs>
+                                        ${t2b.module.prop}
+                                        -cp ${RUN_CLASS_PATH}
+                                        ${t2b.bench.runner.class}
+                                        ${t2b.bench.runner.class.args}
+                                    </commandlineArgs>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <...>
+    </profiles>
+    <...>
+</project>
 ```
-<..>
-        <dependency>
-            <groupId>com.gocypher.cybench.client</groupId>
-            <artifactId>gocypher-cybench-annotations</artifactId>
-            <version>1.1-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>com.gocypher.cybench.client</groupId>
-            <artifactId>gocypher-cybench-core</artifactId>
-            <version>1.1-SNAPSHOT</version>
-        </dependency>
-<..>
+**Note:** configurable sections are marked with comments starting `<!-- ###`.
+
+**Note:** to run CyBench Launcher runner you'll need configuration file [cybench-launcher.properties](config/cybench-launcher.properties).
+Put it somewhere in your project scope and set it over `t2b.bench.runner.class.args` property:
+```xml
+<t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>
 ```
 
-2. Setup compiler to run AnnotationProcessors selected
-```
-<..>
-        <pluginManagement>
-            <plugins>
-                <plugin>
-                    <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.8.0</version>
-                    <configuration>
+1. Run your Maven script with `test-2-bench` profile enabled:
 
-                        <annotationProcessors>
-                            <annotationProcessor>org.openjdk.jmh.generators.BenchmarkProcessor</annotationProcessor>
-                            <annotationProcessor>com.gocypher.cybench.core.annotation.TestToBenchmarkProcessor</annotationProcessor>
-                        </annotationProcessors>
-                    </configuration>
-
-                </plugin>
-<..>
+```cmd
+mvn clean validate -f pom.xml -P test-2-bench 
 ```
 
-3. Setup Maven to append test sources to compile:
+**Note:**
+* `clean` - this goal is optional, but in most cases we want to have clean build
+* `validate` - this goal is used to cover full build process lifecycle, since our default benchmark build and run phases are bound to 
+  `pre-integration-test` and `integration-test`. But you may change accordingly to adopt your project build lifecycle, but **note** those 
+  phases must go after `test-compile` phase, since we are dealing with the product of this phase.
+* `-f pom.xml` - you can replace it with any path and file name to match your environment
 
-```
-<..>
-        <plugins>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <version>3.2.0</version>
-                <executions>
-                    <execution>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>add-source</goal>
-                        </goals>
-                        <configuration>
-                            <sources>
-                                <source>src/test/java</source>
-                            </sources>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-<..>
-```
+## OS shell scripts
 
-4. Add java property `-DgenerateBenchmarkFromTest=true`
+Cybench T2B agent release package contains shell scripts you can use to run it. Scripts are located in `bin` directory of the release 
+package.
+
+`runit.bat` is for Windows, while `runit.sh` for *nix family OS.
+
+Bash scripts are kind of run wizards: it will ask you for you about your environment configuration and having required variables set, it 
+will allow you to select options on what you want to do:
+* Build benchmarks from tests - it shall be run very fist time and after every rebuild of your project.
+* Run benchmarks using Cybench runner.
+* Run benchmarks using JMH runner. 
+
+In case you want to set your environment variables once and only time without prompts for every run, edit shell script file by setting your 
+environment variables values and comment out prompts. 
+
+# Known Bugs
+* If test class has methods having same name just different casing, on Windows it creates file and class having different casing and 
+benchmarks compile fails with:
+  ```
+  class MyTests_testUsecTimestamp_jmhTest is public, should be declared in a file named MyTests_testUsecTimestamp_jmhTest.java
+  ```
+  On linux it shall be OK, since files are case sensitive.
