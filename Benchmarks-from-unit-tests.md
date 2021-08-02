@@ -12,9 +12,10 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
 
 ## Maven
 
-1. Add `test-2-bench` profile into your project Maven `pom.xml`. **Note:** since now `cybench-t2b-agent` is pre-release, Maven Central 
-Snapshots repo is needed to add to your `pom.xml`. `test-2-bench` profile encapsulates all required agent run configuration. Profile 
-`java9-plus` and property `t2b.module.prop` is needed only if you are building your project using Java version **9+**.
+1. Add `test-2-bench` profile into your project Maven `pom.xml`. **Note:** since now `cybench-t2b-agent` is pre-release,
+Maven Central Snapshots repo is needed to add to your `pom.xml`. `test-2-bench` profile encapsulates all required agent 
+run configuration. Profile `java9-plus` and property `t2b.module.prop` is needed only if you are building your project 
+using Java version **9+**.
    ```xml
    <project>
        <...>
@@ -204,31 +205,133 @@ Snapshots repo is needed to add to your `pom.xml`. `test-2-bench` profile encaps
 
    **Note:**
    * `clean` - this goal is optional, but in most cases we want to have clean build
-   * `validate` - this goal is used to cover full build process lifecycle, since our default benchmark build and run phases are bound to 
-     `pre-integration-test` and `integration-test`. But you may change accordingly to adopt your project build lifecycle, but **note** those 
-     phases must go after `test-compile` phase, since we are dealing with the product of this phase.
+   * `validate` - this goal is used to cover full build process lifecycle, since our default benchmark build and run 
+      phases are bound to `pre-integration-test` and `integration-test`. But you may change accordingly to adopt your 
+      project build lifecycle, but **note** those phases must go after `test-compile` phase, since we are dealing with 
+      the product of this phase.
    * `-f pom.xml` - you can replace it with any path and file name to match your environment
+
+## Gradle
+
+1. To run T2B agent from Gradle, edit `build.gradle` of your project first by adding these `repository`, 
+`configurations`, `dependnecies` and `task` definitions:
+    ```groovy
+    repositories {
+        mavenCentral()
+        maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots' }
+    }
+    // ...
+    configurations {
+        t2b
+        cybench
+    }
+    // ...
+    dependencies {
+        // ...
+        t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0-SNAPSHOT'
+        cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT'
+    }
+    // ...
+    task buildBenchmarksFromUnitTests(type: JavaExec, dependsOn: testClasses) {
+        group = 'CyBench-T2B'
+        description = 'Run Test2Benchmarks benchmarks generator'
+        classpath = files(
+                project.sourceSets.main.runtimeClasspath,
+                project.sourceSets.test.runtimeClasspath,
+                configurations.t2b
+        )
+        if (JavaVersion.current().isJava9Compatible()) {
+            jvmArgs = [
+                    //'-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005',
+                    "-javaagent: \"${configurations.t2b.iterator().next()}\"",
+                    '--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED',
+                    '--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED'
+            ]
+        } else {
+            jvmArgs = [
+                    //'-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005',
+                    "-javaagent:\"${configurations.t2b.iterator().next()}\""
+            ]
+        }
+        systemProperties = [
+                't2b.buildDir': "$buildDir",
+                't2b.jdkHome' : 'd:/java/jdk180'
+        ]
+        main = 'com.gocypher.cybench.Test2Benchmark'
+    }
+
+    task runBenchmarksFromUnitTestsCybench(type: JavaExec, dependsOn: buildBenchmarksFromUnitTests) {
+        def benchRunProps = new Properties()
+        file(".benchRunProps").withInputStream { benchRunProps.load(it) }
+
+        group = 'CyBench-T2B'
+        description = 'Run JMH benchmarks over Cybench Launcher runner'
+        classpath = files(
+                [benchRunProps.get('RUN_CLASS_PATH').replaceAll("\"", "")],
+                configurations.cybench
+        )
+        if (JavaVersion.current().isJava9Compatible()) {
+            jvmArgs = [
+                    '--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED',
+                    '--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED'
+            ]
+        }
+
+        //    ### Config for CyBench Launcher runner ###
+        main = 'com.gocypher.cybench.launcher.BenchmarkRunner'
+        args = [
+                'cfg=t2b/cybench-launcher.properties'
+        ]
+
+        //    ### Config for JMH runner ###
+        //    main = 'org.openjdk.jmh.Main'
+        //    args = [
+        //            '-f', '1', '-w', '5s', '-wi', '0', '-i', '1', '-r', '5s', '-t', '1', '-bm', 'Throughput'
+        //    ]
+    }
+    ```
+
+    **Note:** since `cybench-t2b-agent` now is in pre-release state, you have to add maven central snapshots repo 
+    `https://s01.oss.sonatype.org/content/repositories/snapshots` to your project repositories list.
+
+    **Note:** `configurations` section defines custom ones to make it easier to access particular cybench dependencies.
+
+    **Note:** to run CyBench Launcher runner you'll need configuration file [cybench-launcher.properties](config/cybench-launcher.properties).
+    Put it somewhere in your project scope and set it over `t2b.bench.runner.class.args` property:
+    ```xml
+    <t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>
+    ```
+
+1. Run your Gradle script:
+    * To build benchmarks from unit tests
+    ```cmd
+    gradle :buildBenchmarksFromUnitTests 
+    ```
+    * To build and run benchmarks
+    ```cmd
+    gradle :runBenchmarksFromUnitTestsCybench 
+    ```
 
 ## OS shell scripts
 
-Cybench T2B agent release package contains shell scripts you can use to run it. Scripts are located in `bin` directory of the release 
-package.
+Cybench T2B agent release package contains shell scripts you can use to run it. Scripts are located in `bin` directory 
+of the release package.
 
 `runit.bat` is for Windows, while `runit.sh` for *nix family OS.
 
-Bash scripts are kind of run wizards: it will ask you for you about your environment configuration and having required variables set, it 
-will allow you to select options on what you want to do:
+Bash scripts are kind of run wizards: it will ask you for you about your environment configuration and having required 
+variables set, it will allow you to select options on what you want to do:
 * Build benchmarks from tests - it shall be run very fist time and after every rebuild of your project.
 * Run benchmarks using Cybench runner - runs generated benchmarks and posts benchmarking report into [CyBench](https://cybench.io/) 
 [repo](https://app.cybench.io/cybench/) for later comparison and evaluation of benchmark results.
 * Run benchmarks using JMH runner - optional runner, since we already have JMH dependency.
 
-In case you want to set your environment variables once and only time without prompts for every run, edit shell script file by setting your 
-environment variables values and comment out prompts.
+In case you want to set your environment variables once and only time without prompts for every run, edit shell script 
+file by setting your environment variables values and comment out prompts.
 
 # Known Bugs
-* If test class has methods having same name just different casing, on Windows it creates file and class having different casing and 
-benchmarks compile fails with:
+* If test class has methods having same name just different casing, on Windows it creates file and class having 
+different casing and benchmarks compile fails with:
   ```
   class MyTests_testUsecTimestamp_jmhTest is public, should be declared in a file named MyTests_testUsecTimestamp_jmhTest.java
   ```
