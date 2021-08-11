@@ -59,7 +59,7 @@ using Java version **9+**.
                    <dependency>
                        <groupId>com.gocypher.cybench</groupId>
                        <artifactId>cybench-t2b-agent</artifactId>
-                       <version>1.0-SNAPSHOT</version>
+                       <version>1.0.1-SNAPSHOT</version>
                        <scope>test</scope>
                    </dependency>
                    <!-- @@@ CyBench Launcher runner dependency @@@ -->
@@ -229,7 +229,7 @@ using Java version **9+**.
         // ...
         dependencies {
             // ...
-            t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0-SNAPSHOT'
+            t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0.1-SNAPSHOT'
             cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT'
         }
         // ...
@@ -322,7 +322,7 @@ using Java version **9+**.
         // ...
         dependencies {
           // ...
-          t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0-SNAPSHOT")
+          t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0.1-SNAPSHOT")
           cybench ("com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT")
         }
         // ...
