@@ -50,8 +50,9 @@ By default all benchmark submissions are stored in a public workspace, visible t
 
 ## Benchmark Case Studies
 
-* [Detection of faulty code behavior using benchmarks](https://github.com/K2NIO/gocypher-cybench-java/wiki/Case-1:-Benchmark-Broadcasting-of-events-to-File-sink)
-* [Verifying that code improvements works as expected using benchmarks](https://github.com/K2NIO/gocypher-cybench-java/wiki/Case-2:-Benchmark-formatting-of-Trackable-to-JSON)
+* [Case 1: Detection of faulty code behavior using benchmarks](https://github.com/K2NIO/gocypher-cybench-java/wiki/Case-1:-Benchmark-Broadcasting-of-events-to-a-file-event-sink)                                                       
+* [Case 2: Verifying that code improvements works as expected using benchmarks](https://github.com/K2NIO/gocypher-cybench-java/wiki/Case-2:-Benchmark-formatting-of-Trackable-to-JSON)
+* [Case 3: Verifying that code improvements works as expected using benchmarks](https://github.com/K2NIO/gocypher-cybench-java/wiki/Case-2:-Benchmark-formatting-of-Trackable-to-JSON)
 
 ## Troubleshooting
 
