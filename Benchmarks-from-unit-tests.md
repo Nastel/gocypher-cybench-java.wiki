@@ -1,11 +1,12 @@
 Cybench T2B agent (`cybench-t2b-agent`) allows you to create benchmarks from unit tests annotated with:
+
 * JUnit4 - `@org.junit.Test`
 * JUnit5 - `@org.junit.jupiter.api.Test`
 * TestNG - `@org.testng.annotations.Test`
 
 # Configuring Cybench T2B agent
 
-See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent) 
+See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent)
 [readme](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent#configuration).
 
 # Running Cybench T2B agent
@@ -13,9 +14,9 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
 ## Maven
 
 1. Add `test-2-bench` profile into your project Maven `pom.xml`. **Note:** since now `cybench-t2b-agent` is pre-release,
-Maven Central Snapshots repo is needed to add to your `pom.xml`. `test-2-bench` profile encapsulates all required agent 
-run configuration. Profile `java9-plus` and property `t2b.module.prop` is needed only if you are building your project 
-using Java version **9+**.
+   Maven Central Snapshots repo is needed to add to your `pom.xml`. `test-2-bench` profile encapsulates all required
+   agent run configuration. Profile `java9-plus` and property `t2b.module.prop` is needed only if you are building your
+   project using Java version **9+**.
    ```xml
    <project>
        <...>
@@ -59,7 +60,7 @@ using Java version **9+**.
                    <dependency>
                        <groupId>com.gocypher.cybench</groupId>
                        <artifactId>cybench-t2b-agent</artifactId>
-                       <version>1.0.1-SNAPSHOT</version>
+                       <version>1.0.2-SNAPSHOT</version>
                        <scope>test</scope>
                    </dependency>
                    <!-- @@@ CyBench Launcher runner dependency @@@ -->
@@ -77,9 +78,9 @@ using Java version **9+**.
                    <t2b.exec.java>${java.home}/bin/java</t2b.exec.java>
                    <!-- ### Java system properties used by benchmarks builder ###-->
                    <!-- @@@ Additional Dir props to customize @@@ -->
-                   <!-- -Dt2b.testDir=${project.build.testOutputDirectory}-->
-                   <!-- -Dt2b.benchDir=${project.build.directory}/t2b-->
-                   <t2b.sys.props>-Dt2b.buildDir=${project.build.directory} -Dt2b.jdkHome=${t2b.jdk.home}</t2b.sys.props>
+                   <!-- -Dt2b.test.dir=${project.build.testOutputDirectory}-->
+                   <!-- -Dt2b.bench.dir=${project.build.directory}/t2b-->
+                   <t2b.sys.props>-Dt2b.build.dir=${project.build.directory} -Dt2b.jdk.home=${t2b.jdk.home}</t2b.sys.props>
                    <!-- ### Skip running built benchmarks ### -->
                    <t2b.bench.runner.skip>false</t2b.bench.runner.skip>
                    <!-- ### Config for CyBench Launcher runner ### -->
@@ -191,8 +192,9 @@ using Java version **9+**.
    ```
    **Note:** configurable sections are marked with comments starting `<!-- ###`.
 
-   **Note:** to run CyBench Launcher runner you'll need configuration file [cybench-launcher.properties](config/cybench-launcher.properties).
-   Put it somewhere in your project scope and set it over `t2b.bench.runner.class.args` property:
+   **Note:** to run CyBench Launcher runner you'll need configuration
+   file [cybench-launcher.properties](config/cybench-launcher.properties). Put it somewhere in your project scope and
+   set it over `t2b.bench.runner.class.args` property:
    ```xml
    <t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>
    ```
@@ -205,244 +207,248 @@ using Java version **9+**.
 
    **Note:**
    * `clean` - this goal is optional, but in most cases we want to have clean build
-   * `validate` - this goal is used to cover full build process lifecycle, since our default benchmark build and run 
-      phases are bound to `pre-integration-test` and `integration-test`. But you may change accordingly to adopt your 
-      project build lifecycle, but **note** those phases must go after `test-compile` phase, since we are dealing with 
-      the product of this phase.
+   * `validate` - this goal is used to cover full build process lifecycle, since our default benchmark build and run
+     phases are bound to `pre-integration-test` and `integration-test`. But you may change accordingly to adopt your
+     project build lifecycle, but **note** those phases must go after `test-compile` phase, since we are dealing with
+     the product of this phase.
    * `-f pom.xml` - you can replace it with any path and file name to match your environment
 
 ## Gradle
 
-1. To run T2B agent from Gradle, edit `build.gradle` of your project first by adding these `repository`, 
-`configurations`, `dependnecies` and `task` definitions:
-    * Groovy
-        ```groovy
-        repositories {
-            mavenCentral()
-            maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots' }
-        }
-        // ...
-        configurations {
-            t2b
-            cybench
-        }
-        // ...
-        dependencies {
-            // ...
-            t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0.1-SNAPSHOT'
-            cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT'
-        }
-        // ...
-        task buildBenchmarksFromUnitTests(type: JavaExec, dependsOn: testClasses) {
-            group = 'CyBench-T2B'
-            description = 'Run Test2Benchmarks benchmarks generator'
-            classpath = files(
-                    project.sourceSets.main.runtimeClasspath,
-                    project.sourceSets.test.runtimeClasspath,
-                    configurations.t2b
-            )
-            if (JavaVersion.current().isJava9Compatible()) {
-                jvmArgs = [
-                        "-javaagent:\"${configurations.t2b.iterator().next()}\"",
-                        '--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED',
-                        '--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED'
-                ]
-            } else {
-                jvmArgs = [
-                        "-javaagent:\"${configurations.t2b.iterator().next()}\""
-                ]
-            }
-            systemProperties = [
-                    't2b.buildDir': "$buildDir",
-                    't2b.jdkHome' : 'c:/java/jdk180'
-            ]
-            main = 'com.gocypher.cybench.Test2Benchmark'
-        }
+1. To run T2B agent from Gradle, edit `build.gradle` of your project first by adding these `repository`,
+   `configurations`, `dependnecies` and `task` definitions:
+   * Groovy
+       ```groovy
+       repositories {
+           mavenCentral()
+           maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots' }
+       }
+       // ...
+       configurations {
+           t2b
+           cybench
+       }
+       // ...
+       dependencies {
+           // ...
+           t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0.2-SNAPSHOT'
+           cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT'
+       }
+       // ...
+       task buildBenchmarksFromUnitTests(type: JavaExec, dependsOn: testClasses) {
+           group = 'CyBench-T2B'
+           description = 'Run Test2Benchmark (T2B) benchmarks generator agent'
+           classpath = files(
+                   project.sourceSets.main.runtimeClasspath,
+                   project.sourceSets.test.runtimeClasspath,
+                   configurations.t2b
+           )
+           if (JavaVersion.current().isJava9Compatible()) {
+               jvmArgs = [
+                       "-javaagent:\"${configurations.t2b.iterator().next()}\"",
+                       '--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED',
+                       '--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED'
+               ]
+           } else {
+               jvmArgs = [
+                       "-javaagent:\"${configurations.t2b.iterator().next()}\""
+               ]
+           }
+           systemProperties = [
+                   't2b.build.dir': "$buildDir",
+                   't2b.jdk.home' : 'c:/java/jdk180'
+           ]
+           main = 'com.gocypher.cybench.Test2Benchmark'
+       }
 
-        task runBenchmarksFromUnitTestsCybench(type: JavaExec, dependsOn: buildBenchmarksFromUnitTests) {
-            def benchRunProps = new Properties()
-            def pFile = file(".benchRunProps")
-            if (pFile.exists()) {
-                pFile.withInputStream { benchRunProps.load(it) }
-            }
+       task runBenchmarksFromUnitTestsCybench(type: JavaExec, dependsOn: buildBenchmarksFromUnitTests) {
+           def benchRunProps = new Properties()
+           def pFile = file(".benchRunProps")
+           if (pFile.exists()) {
+               pFile.withInputStream { benchRunProps.load(it) }
+           }
 
-            def t2bClassPath = benchRunProps.getProperty('T2B_CLASS_PATH')
-            if (t2bClassPath != null) {
-                t2bClassPath = t2bClassPath.replaceAll("\"", "")
-            }
+           def t2bClassPath = benchRunProps.getProperty('T2B_CLASS_PATH')
+           if (t2bClassPath != null) {
+               t2bClassPath = t2bClassPath.replaceAll("\"", "")
+           }
 
-            group = 'CyBench-T2B'
-            description = 'Run JMH benchmarks over Cybench Launcher runner'
-            classpath = files(
-                    project.sourceSets.main.runtimeClasspath,
-                    project.sourceSets.test.runtimeClasspath,
-                    [t2bClassPath],
-                    configurations.cybench
-            )
-            if (JavaVersion.current().isJava9Compatible()) {
-                jvmArgs = [
-                        '--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED',
-                        '--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED'
-                ]
-            }
+           group = 'CyBench-T2B'
+           description = 'Run T2B generated JMH benchmarks over Cybench Launcher runner'
+           classpath = files(
+                   project.sourceSets.main.runtimeClasspath,
+                   project.sourceSets.test.runtimeClasspath,
+                   [t2bClassPath],
+                   configurations.cybench
+           )
+           if (JavaVersion.current().isJava9Compatible()) {
+               jvmArgs = [
+                       '--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED',
+                       '--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED'
+               ]
+           }
 
-            //    ### Config for CyBench Launcher runner ###
-            main = 'com.gocypher.cybench.launcher.BenchmarkRunner'
-            args = [
-                    'cfg=t2b/cybench-launcher.properties'
-            ]
+           //    ### Config for CyBench Launcher runner ###
+           main = 'com.gocypher.cybench.launcher.BenchmarkRunner'
+           args = [
+                   'cfg=t2b/cybench-launcher.properties'
+           ]
 
-            //    ### Config for JMH runner ###
-            //    main = 'org.openjdk.jmh.Main'
-            //    args = [
-            //            '-f', '1', '-w', '5s', '-wi', '0', '-i', '1', '-r', '5s', '-t', '1', '-bm', 'Throughput'
-            //    ]
-        }
-        ```
+           //    ### Config for JMH runner ###
+           //    main = 'org.openjdk.jmh.Main'
+           //    args = [
+           //            '-f', '1', '-w', '5s', '-wi', '0', '-i', '1', '-r', '5s', '-t', '1', '-bm', 'Throughput'
+           //    ]
+       }
+       ```
 
-    * Kotlin
-        ```kotlin
-        import java.util.Properties;
-        // ...
-        repositories {
-          mavenCentral();
-          maven {
-            setUrl("https://s01.oss.sonatype.org/content/repositories/snapshots")
-          }
-        }
-        // ...
-        val t2b by configurations.creating {
-          isCanBeResolved = true
-          isCanBeConsumed = false
-        }
-        val cybench by configurations.creating {
-          isCanBeResolved = true
-          isCanBeConsumed = false
-        }
-        // ...
-        dependencies {
-          // ...
-          t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0.1-SNAPSHOT")
-          cybench ("com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT")
-        }
-        // ...
-        val launcher = javaToolchains.launcherFor {
-          languageVersion.set(JavaLanguageVersion.of(11))
-        }
+   * Kotlin
+       ```kotlin
+       import java.util.Properties;
+       // ...
+       repositories {
+         mavenCentral();
+         maven {
+           setUrl("https://s01.oss.sonatype.org/content/repositories/snapshots")
+         }
+       }
+       // ...
+       val t2b by configurations.creating {
+         isCanBeResolved = true
+         isCanBeConsumed = false
+       }
+       val cybench by configurations.creating {
+         isCanBeResolved = true
+         isCanBeConsumed = false
+       }
+       // ...
+       dependencies {
+         // ...
+         t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0.2-SNAPSHOT")
+         cybench ("com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT")
+       }
+       // ...
+       val launcher = javaToolchains.launcherFor {
+         languageVersion.set(JavaLanguageVersion.of(11))
+       }
 
-        tasks {
-          val buildBenchmarksFromUnitTests by registering(JavaExec::class) {
-            group = "cybench-t2b"
-            description = "Run Test2Benchmarks benchmarks generator"
-            dependsOn(testClasses)
-            javaLauncher.set(launcher)
+       tasks {
+         val buildBenchmarksFromUnitTests by registering(JavaExec::class) {
+           group = "cybench-t2b"
+           description = "Run Test2Benchmark (T2B) benchmarks generator agent"
+           dependsOn(testClasses)
+           javaLauncher.set(launcher)
 
-            if (JavaVersion.current().isJava9Compatible) {
-              jvmArgs("-javaagent:\"${configurations.getByName("t2b").iterator().next()}\"")
-              jvmArgs("--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED")
-              jvmArgs("--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED")
-            } else {
-              jvmArgs("-javaagent:\"${configurations.getByName("t2b").iterator().next()}\"");
-            }
+           if (JavaVersion.current().isJava9Compatible) {
+             jvmArgs("-javaagent:\"${configurations.getByName("t2b").iterator().next()}\"")
+             jvmArgs("--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED")
+             jvmArgs("--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED")
+           } else {
+             jvmArgs("-javaagent:\"${configurations.getByName("t2b").iterator().next()}\"");
+           }
 
-            systemProperty("t2b.buildDir", "$buildDir")
-            systemProperty("t2b.jdkHome", "c:/java/jdk180")
+           systemProperty("t2b.build.dir", "$buildDir")
+           systemProperty("t2b.jdk.home", "c:/java/jdk180")
 
-            classpath(
-              sourceSets["main"].runtimeClasspath,
-              sourceSets["test"].runtimeClasspath,
-              configurations.getByName("t2b")
-            )
+           classpath(
+             sourceSets["main"].runtimeClasspath,
+             sourceSets["test"].runtimeClasspath,
+             configurations.getByName("t2b")
+           )
 
-            mainClass.set("com.gocypher.cybench.Test2Benchmark")
-          }
+           mainClass.set("com.gocypher.cybench.Test2Benchmark")
+         }
 
-          val runBenchmarksFromUnitTestsCybench by registering(JavaExec::class) {
-            group = "cybench-t2b"
-            description = "Run JMH benchmarks over Cybench Launcher runner"
-            dependsOn(buildBenchmarksFromUnitTests)
-            javaLauncher.set(launcher)
+         val runBenchmarksFromUnitTestsCybench by registering(JavaExec::class) {
+           group = "cybench-t2b"
+           description = "Run T2B generated JMH benchmarks over Cybench Launcher runner"
+           dependsOn(buildBenchmarksFromUnitTests)
+           javaLauncher.set(launcher)
 
-            if (JavaVersion.current().isJava9Compatible) {
-              jvmArgs("--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED")
-              jvmArgs("--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED")
-            }
+           if (JavaVersion.current().isJava9Compatible) {
+             jvmArgs("--add-exports=java.base/jdk.internal.loader=ALL-UNNAMED")
+             jvmArgs("--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED")
+           }
 
-            classpath(
-              sourceSets["main"].runtimeClasspath,
-              sourceSets["test"].runtimeClasspath,
-              configurations.getByName("cybench")
-            )
+           classpath(
+             sourceSets["main"].runtimeClasspath,
+             sourceSets["test"].runtimeClasspath,
+             configurations.getByName("cybench")
+           )
 
-            val benchRunProps = Properties();
-            val pFile = file(".benchRunProps")
-            if (pFile.exists()) {
-              val fis = pFile.inputStream();
-              benchRunProps.load(fis);
-              fis.close();
-            }
+           val benchRunProps = Properties();
+           val pFile = file(".benchRunProps")
+           if (pFile.exists()) {
+             val fis = pFile.inputStream();
+             benchRunProps.load(fis);
+             fis.close();
+           }
 
-            var t2bClassPath = benchRunProps.getProperty("T2B_CLASS_PATH")
-            if (t2bClassPath != null) {
-              t2bClassPath = t2bClassPath.replace("\"", "")
+           var t2bClassPath = benchRunProps.getProperty("T2B_CLASS_PATH")
+           if (t2bClassPath != null) {
+             t2bClassPath = t2bClassPath.replace("\"", "")
 
-              classpath(
-                t2bClassPath.split("${File.pathSeparator}")
-              )
-            }
+             classpath(
+               t2bClassPath.split("${File.pathSeparator}")
+             )
+           }
 
-            //    ### Config for CyBench Launcher runner ###
-            mainClass.set("com.gocypher.cybench.launcher.BenchmarkRunner")
-            args ("cfg=t2b/cybench-launcher.properties")
+           //    ### Config for CyBench Launcher runner ###
+           mainClass.set("com.gocypher.cybench.launcher.BenchmarkRunner")
+           args ("cfg=t2b/cybench-launcher.properties")
 
-            //    ### Config for JMH runner ###
-            //    mainClass.set("org.openjdk.jmh.Main")
-            //    args ("-f", "1", "-w", "5s", "-wi", "0", "-i", "1", "-r", "5s", "-t", "1", "-bm", "Throughput")
-          }
-        }
-        ```
+           //    ### Config for JMH runner ###
+           //    mainClass.set("org.openjdk.jmh.Main")
+           //    args ("-f", "1", "-w", "5s", "-wi", "0", "-i", "1", "-r", "5s", "-t", "1", "-bm", "Throughput")
+         }
+       }
+       ```
 
-    **Note:** since `cybench-t2b-agent` now is in pre-release state, you have to add maven central snapshots repo 
-    `https://s01.oss.sonatype.org/content/repositories/snapshots` to your project repositories list.
+   **Note:** since `cybench-t2b-agent` now is in pre-release state, you have to add maven central snapshots repo
+   `https://s01.oss.sonatype.org/content/repositories/snapshots` to your project repositories list.
 
-    **Note:** `configurations` section defines custom ones to make it easier to access particular cybench dependencies.
+   **Note:** `configurations` section defines custom ones to make it easier to access particular cybench dependencies.
 
-    **Note:** to run CyBench Launcher runner you'll need configuration file [cybench-launcher.properties](config/cybench-launcher.properties).
-    Put it somewhere in your project scope and set it over `t2b.bench.runner.class.args` property:
+   **Note:** to run CyBench Launcher runner you'll need configuration
+   file [cybench-launcher.properties](config/cybench-launcher.properties). Put it somewhere in your project scope and
+   set it over `t2b.bench.runner.class.args` property:
     ```xml
     <t2b.bench.runner.class.args>cfg=t2b/cybench-launcher.properties</t2b.bench.runner.class.args>
     ```
 
 1. Run your Gradle script:
-    * To build benchmarks from unit tests
+   * To build benchmarks from unit tests
     ```cmd
     gradle :buildBenchmarksFromUnitTests 
     ```
-    * To build and run benchmarks
+   * To build and run benchmarks
     ```cmd
     gradle :runBenchmarksFromUnitTestsCybench 
     ```
 
 ## OS shell scripts
 
-Cybench T2B agent release package contains shell scripts you can use to run it. Scripts are located in `bin` directory 
+Cybench T2B agent release package contains shell scripts you can use to run it. Scripts are located in `bin` directory
 of the release package.
 
 `runit.bat` is for Windows, while `runit.sh` for *nix family OS.
 
-Bash scripts are kind of run wizards: it will ask you for you about your environment configuration and having required 
+Bash scripts are kind of run wizards: it will ask you for you about your environment configuration and having required
 variables set, it will allow you to select options on what you want to do:
+
 * Build benchmarks from tests - it shall be run very fist time and after every rebuild of your project.
-* Run benchmarks using Cybench runner - runs generated benchmarks and posts benchmarking report into [CyBench](https://cybench.io/) 
-[repo](https://app.cybench.io/cybench/) for later comparison and evaluation of benchmark results.
+* Run benchmarks using Cybench runner - runs generated benchmarks and posts benchmarking report
+  into [CyBench](https://cybench.io/)
+  [repo](https://app.cybench.io/cybench/) for later comparison and evaluation of benchmark results.
 * Run benchmarks using JMH runner - optional runner, since we already have JMH dependency.
 
-In case you want to set your environment variables once and only time without prompts for every run, edit shell script 
+In case you want to set your environment variables once and only time without prompts for every run, edit shell script
 file by setting your environment variables values and comment out prompts.
 
 # Known Bugs
-* If test class has methods having same name just different casing, on Windows it creates file and class having 
-different casing and benchmarks compile fails with:
+
+* If test class has methods having same name just different casing, on Windows it creates file and class having
+  different casing and benchmarks compile fails with:
   ```
   class MyTests_testUsecTimestamp_jmhTest is public, should be declared in a file named MyTests_testUsecTimestamp_jmhTest.java
   ```
@@ -450,7 +456,8 @@ different casing and benchmarks compile fails with:
 
 # Want more?
 
-* Found a bug, need a support or want a new feature? - register a ticket at `K2NIO/gocypher-cybench-junit` 
-[issue tracker](https://github.com/K2NIO/gocypher-cybench-junit/issues).
-* Need more details on how to use `cybench-t2b-agent`? - see [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent) 
-[readme](https://github.com/K2NIO/gocypher-cybench-junit/blob/main/cybench-t2b-agent/README.md) file for more details.
+* Found a bug, need a support or want a new feature? - register a ticket at `K2NIO/gocypher-cybench-junit`
+  [issue tracker](https://github.com/K2NIO/gocypher-cybench-junit/issues).
+* Need more details on how to use `cybench-t2b-agent`? -
+  see [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent)
+  [readme](https://github.com/K2NIO/gocypher-cybench-junit/blob/main/cybench-t2b-agent/README.md) file for more details.
