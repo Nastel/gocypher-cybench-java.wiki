@@ -7,7 +7,7 @@
 Quick [Getting Started Video](https://vimeo.com/518634063)
 
 ## Introduction
-CyBench is a code benchmark platform for developers and performance engineers. 
+CyBench is a code benchmark platform to help developers, performance engineers with continuous performance regression testing. 
 Quickly create, run and analyze code & API performance benchmarks based on [JMH](https://github.com/openjdk/jmh).
 
 CyBench platform consists of the following components.
