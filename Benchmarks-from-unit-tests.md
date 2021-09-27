@@ -60,7 +60,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                    <dependency>
                        <groupId>com.gocypher.cybench</groupId>
                        <artifactId>cybench-t2b-agent</artifactId>
-                       <version>1.0.2-SNAPSHOT</version>
+                       <version>1.0.4-SNAPSHOT</version>
                        <scope>test</scope>
                    </dependency>
                    <!-- @@@ CyBench Launcher runner dependency @@@ -->
@@ -72,15 +72,14 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                    </dependency>
                </dependencies>
                <properties>
-                   <!-- ### JDK home used for javac command, shall match java version running this script to work as expected ### -->
-                   <t2b.jdk.home>C:\Program Files\Java\jdk-11.0.12</t2b.jdk.home>
                    <!-- ### Java executable to use ### -->
-                   <t2b.exec.java>"${t2b.jdk.home}/bin/java"</t2b.exec.java>
+                   <t2b.java.home>${java.home}</t2b.java.home>
+                   <t2b.java.exec>"${t2b.java.home}/bin/java"</t2b.java.exec>
                    <!-- ### Java system properties used by benchmarks builder ###-->
                    <!-- @@@ Additional Dir props to customize @@@ -->
                    <!-- -Dt2b.test.dir="${project.build.testOutputDirectory}"-->
                    <!-- -Dt2b.bench.dir="${project.build.directory}"/t2b-->
-                   <t2b.sys.props>-Dt2b.build.dir="${project.build.directory}" -Dt2b.jdk.home="${t2b.jdk.home}"</t2b.sys.props>
+                   <t2b.sys.props>-Dt2b.build.dir="${project.build.directory}"</t2b.sys.props>
                    <!-- ### Skip running built benchmarks ### -->
                    <t2b.bench.runner.skip>false</t2b.bench.runner.skip>
                    <!-- ### Config for CyBench Launcher runner ### -->
@@ -149,7 +148,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                                    <!-- ### Maven phase when to build benchmarks for project/module defined unit tests ### -->
                                    <phase>pre-integration-test</phase>
                                    <configuration>
-                                       <executable>${t2b.exec.java}</executable>
+                                       <executable>${t2b.java.exec}</executable>
                                        <classpathScope>test</classpathScope>
                                        <commandlineArgs>
                                             ${t2b.module.prop}
@@ -170,7 +169,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                                    <phase>integration-test</phase>
                                    <configuration>
                                        <skip>${t2b.bench.runner.skip}</skip>
-                                       <executable>${t2b.exec.java}</executable>
+                                       <executable>${t2b.java.exec}</executable>
                                        <classpathScope>test</classpathScope>
                                        <commandlineArgs>
                                             ${t2b.module.prop}
@@ -231,7 +230,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
         // ...
         dependencies {
             // ...
-            t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0.2-SNAPSHOT'
+            t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0.4-SNAPSHOT'
             cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT'
         }
         // ...
@@ -255,8 +254,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                 ]
             }
             systemProperties = [
-                    't2b.build.dir': "$buildDir",
-                    't2b.jdk.home' : 'c:/java/jdk180'
+                    't2b.build.dir': "$buildDir"
             ]
             main = 'com.gocypher.cybench.Test2Benchmark'
         }
@@ -324,7 +322,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
         // ...
         dependencies {
           // ...
-          t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0.2-SNAPSHOT")
+          t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0.4-SNAPSHOT")
           cybench ("com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT")
         }
         // ...
@@ -348,8 +346,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
             }
  
             systemProperty("t2b.build.dir", "$buildDir")
-            systemProperty("t2b.jdk.home", "c:/java/jdk180")
- 
+            
             classpath(
               sourceSets["main"].runtimeClasspath,
               sourceSets["test"].runtimeClasspath,
