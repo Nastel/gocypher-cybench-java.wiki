@@ -34,7 +34,7 @@ By default all benchmark submissions are stored in a public workspace, visible t
 
 ## CyBench Tutorials
 
-### Benchmark development using CyBench tools
+### Performance Benchmark development using CyBench tools
 
 * [Benchmark development for Eclipse Java project](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Java-project)
 * [Benchmark development for Eclipse Maven project](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Maven-project)
@@ -43,12 +43,14 @@ By default all benchmark submissions are stored in a public workspace, visible t
 * [Benchmark development for IntelliJ Gradle project](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Intellij-Gradle-project)
 * [Annotating code benchmarks with metadata](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-CyBench-annotations)
 * [Getting started with CyBench Eclipse UI tools](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-CyBench-Eclipse-UI-tools)
+* [Benchmarks for JUnit/TestNG](https://github.com/K2NIO/gocypher-cybench-junit)
 
-### Benchmarks in software build process
+### Performance Benchmarks & Regression Testing Tutorials
 
+* [Code benchmarks for JUnit](https://github.com/K2NIO/gocypher-cybench-junit/wiki)
 * [Code benchmarks in Eclipse and Maven](https://github.com/K2NIO/gocypher-cybench-java/wiki/Code-benchmarks-with-Eclipse-and-Maven)
 
-## Benchmark Case Studies
+## Performance Benchmark Case Studies
 
 * [Case 1: Detection of faulty code behavior using benchmarks](https://github.com/K2NIO/gocypher-cybench-java/wiki/Case-1:-Benchmark-Broadcasting-of-events-to-a-file-event-sink)                                                       
 * [Case 2: Verifying that code improvements works as expected using benchmarks](https://github.com/K2NIO/gocypher-cybench-java/wiki/Case-2:-Benchmark-formatting-of-Trackable-to-JSON)
