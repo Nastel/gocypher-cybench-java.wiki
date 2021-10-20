@@ -1,0 +1,380 @@
+# Introduction
+The Comparator helps developers monitor their scores from previous tests/builds. The Comparator supports passing/failing test builds depending on a variety of options you choose, suitable and intended for the CI/CD pipeline. Some of these options include: overall score's change in delta not within a given range, score's standard deviation straying from the mean, average of scores etc. All these values and options can be compared against your most recent benchmark score. Benchmark scores are categorized a few ways, including benchmark mode (throughput or single-shot) and version of your build. This ensures all scores, comparisons, and calculations are done accurately. While the comparator is optional, it's an extremely useful and lightweight tool for any developer who is interested in benchmarking their work. The Comparator can be tacked on to any Maven or Gradle project that contains CyBench benchmarks.
+
+## Pre-requisites
+ * A Maven/Gradle project
+   * CyBench/JMH benchmarks within your project
+     * If your project has JUnit tests and you'd like to benchmark and compare those, refer to the [Test2Benchmark (T2B) Agent.](https://github.com/K2NIO/gocypher-cybench-junit)
+     * CyBench benchmarks can also be written manually, or generated within [Eclipse](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Maven-project) or [Intellij](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Intellij-Java-project), see specific pages in this wiki depending on the build nature of your project (Java, Gradle, Maven)
+  * Latest build of necessary dependencies
+     * CyBench Comparator: ```com.gocypher.cybench.client:gocypher-cybench-comparator:1.0.0-SNAPSHOT```
+     * CyBench Runner: ```com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT```
+     * Both of these dependencies should be found on the Maven [snapshot repository](https://s01.oss.sonatype.org/content/repositories/snapshots), build instructions are also included below
+* **(Recommended)** GitHub account
+  * The [CyBench website](https://app.cybench.io/cybench/) uses GitHub for authentication, and allows you to save private reports to the CyBench database. You're also granted a private workspace where your reports will be uploaded to, with the option of making reports public. Essentially, your GitHub account also becomes your CyBench account. 
+  * **NOTE:** You have the ability to upload reports without signing in, but these reports will only post to the public workspace. It is highly recommended to sign in with GitHub to access your (or someone else's) workspace. Reports can also be stored and compared locally.
+
+# Preparation
+To correctly use the Comparator, a few steps must be taken, which will be described below. Building the dependencies manually is optional, and useful if you want nightly builds or if you are unable to access the Maven repositories. Modifying your project's build instructions (pom.xml or build.gradle) is required to use CyBench Comparator.
+
+## Building CyBench Comparator
+After locally cloning this respository, navigate to ```~\gocypher-cybench-java\gocypher-cybench-client\gocypher-cybench-comparator\``` where you will see the Comparator's `pom.xml`. From this directory, run the following Maven command to install the Comparator library into your local Maven repository. **NOTE:** While Comparator is a Maven project itself, the Maven local repository is accessible by both Maven **AND** Gradle projects. i.e. Your Gradle project will be able to access the local Maven repository and thus, the CyBench Comparator dependency.
+ * Comparator:
+   * ```Batchfile
+      mvn clean install
+ * Other CyBench dependencies (Runner, Core, etc.)
+   * These dependencies should be available remotely on the Maven snapshot repository, but if they aren't, or you wish to build them yourself, refer to each subproject's README.md for build instructions. The above command should work for them all, but some may have specific instructions.
+
+## Modifying your build file
+Whether you're using Gradle or Maven to build your project, you will need to add some additional resources into your build file (pom.xml or build.gradle). These include repositories, configurations, dependencies, etc. Attaching Comparator to its own task/profile is recommended and demonstrated below. Most of these groups (repositories, dependencies, etc.) should already exist in your `build.gradle`, so you can simply add in the Comparator components.
+### Gradle Project
+An example/template `build.gradle` has been included below. The Sonatype snapshot and Maven Central repository are added for additional necessary CyBench libraries. If you're using your libraries you built yourself, you must also add the `mavenLocal()` repository. A special configuration is added, `cybComparator`. For dependencies, at the least you will need Cybench Runner and CyBench Comparator.
+* Example `build.gradle` (Groovy)
+```groovy
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven {
+        url 'https://s01.oss.sonatype.org/content/repositories/snapshots'
+    }
+}
+// ...
+configurations {
+    cybench
+    cybComparator
+}
+// ...
+dependencies {
+    // ...
+    cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT'
+    cybComparator 'com.gocypher.cybench.client:gocypher-cybench-comparator:1.0.0-SNAPSHOT'
+}
+// ...
+task compareBenchmarks(type: JavaExec) {
+    group = 'CyBench-Client'
+    description = 'Compare Benchmarks'
+    classpath = files(
+        project.sourceSets.main.runtimeClasspath,
+        project.sourceSets.test.runtimeClasspath,
+        configurations.cybComparator
+    )
+    main = 'com.gocypher.cybench.CompareBenchmarks'
+    args = [
+        'cfg=config/comparator.yaml'
+    ]
+}
+```
+* Example `build.gradle` (Kotlin)
+  * Besides syntax of the two languages, very similar to the Groovy build
+```kotlin
+import java.util.Properties;
+// ...
+repositories {
+    mavenLocal();
+    mavenCentral();
+    maven {
+        setUrl("https://s01.oss.sonatype.org/content/repositories/snapshots")
+    }
+}
+// ...
+val t2bComparator by configurations.creating {
+    isCanBeResolved = true
+    isCanBeConsumed = false
+}
+
+// ...
+dependencies {
+    // ...
+    cybench("com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT")
+    cybComparator("com.gocypher.cybench.client:gocypher-cybench-comparator:1.0.0-SNAPSHOT")
+}
+// ...
+val launcher = javaToolchains.launcherFor {
+    languageVersion.set(JavaLanguageVersion.of(11))
+}
+
+tasks {
+    val compareBenchmarks by registering(JavaExec::class) {
+        group = "cybench-client"
+        description = "Compare Benchmarks"
+        javaLauncher.set(launcher)
+
+        classpath(
+            sourceSets["main"].runtimeClasspath,
+            sourceSets["test"].runtimeClasspath,
+            configurations.getByName("cybComparator")
+        )
+
+        mainClass.set("com.gocypher.cybench.CompareBenchmarks")
+        args("cfg=config/comparator.yaml")
+    }
+}
+```
+### Maven Project
+The Comparator can also be added to your Maven project by modifying your `pom.xml` file. For `<repositories>`, you must add the [Maven snapshot repository](https://s01.oss.sonatype.org/content/repositories/snapshots). This is used to grab the latest CyBench dependencies. For the `<dependencies>` section, you must add the CyBench Comparator. This additional repository and dependency look like below on their own:
+* Maven additions
+```xml
+  <repositories>
+	<repository>
+		<id>oss.sonatype.org</id>
+		<url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
+		<releases>
+			<enabled>false</enabled>
+		</releases>
+		<snapshots>
+			<enabled>true</enabled>
+		</snapshots>
+	</repository>
+</repositories>
+    ...
+    
+<dependency>
+	<groupId>com.gocypher.cybench.client</groupId>
+	<artifactId>gocypher-cybench-comparator</artifactId>
+	<version>1.0.0-SNAPSHOT</version>
+	<scope>test</scope>
+</dependency>
+```
+Similar to Gradle's `task`, you will need to add a `<profile>` to use the Comparator in your Maven project. An example/template profile is given below. There exists a couple of configurable options, denoted with comments marked like this: `<!-- ###`. The first block of configurable properties has two important pieces to it: which Java version you'd like to use, and the location of `comparator.yaml`. The `comparator.yaml` file is vital to getting the most out of your Comparisons, and allows you to change comparison methods, thresholds, range of tests, etc. More information on this important properties file is detailed later on this page.
+* Full profile for Comparator
+```xml
+<project>
+	<profiles>
+		<profile>
+			<id>compareBenchmarks</id>
+			<!-- @@@ Maven central snapshots repository to get dependency artifacts snapshot releases @@@ -->
+			<repositories>
+				<repository>
+					<id>oss.sonatype.org</id>
+					<url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
+					<releases>
+						<enabled>false</enabled>
+					</releases>
+					<snapshots>
+						<enabled>true</enabled>
+					</snapshots>
+				</repository>
+			</repositories>
+			<dependencies>
+				<!-- @@@ Cybench Comparator app dependency @@@ -->
+				<dependency>
+					<groupId>com.gocypher.cybench.client</groupId>
+					<artifactId>gocypher-cybench-comparator</artifactId>
+					<version>1.0.0-SNAPSHOT</version>
+					<scope>test</scope>
+				</dependency>
+			</dependencies>
+			<properties>
+				<!-- ### Java executable to use ### -->
+				<comp.java.home>${java.home}</comp.java.home>
+				<comp.java.exec>"${comp.java.home}/bin/java"</comp.java.exec>
+				<comp.class>com.gocypher.cybench.CompareBenchmarks</comp.class>
+				<comp.class.args>cfg=config/comparator.yaml</comp.class.args>
+			</properties>
+			<build>
+				<plugins>
+					<!-- @@@ Make classpath entries as properties to ease access @@@ -->
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-dependency-plugin</artifactId>
+						<version>3.1.2</version>
+						<executions>
+							<execution>
+								<id>get-classpath-filenames</id>
+								<goals>
+									<goal>properties</goal>
+								</goals>
+							</execution>
+							<execution>
+								<phase>generate-sources</phase>
+								<goals>
+									<goal>build-classpath</goal>
+								</goals>
+								<configuration>
+									<outputProperty>comp.compile.classpath</outputProperty>
+									<pathSeparator>${path.separator}</pathSeparator>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+					<plugin>
+						<groupId>org.codehaus.mojo</groupId>
+						<artifactId>exec-maven-plugin</artifactId>
+						<version>3.0.0</version>
+						<!-- @@@ Compare benchmarks @@@ -->
+						<execution>
+							<id>compare-benchmarks</id>
+							<goals>
+								<goal>exec</goal>
+							</goals>
+							<!-- ### Maven phase when to compare benchmarks ### -->
+							<phase>integration-test</phase>
+							<configuration>
+								<executable>${comp.java.exec}</executable>
+								<classpathScope>test</classpathScope>
+								<commandlineArgs>
+                                        -cp ${comp.compile.classpath} ${comp.class} ${comp.class.args}
+                                    </commandlineArgs>
+							</configuration>
+						</execution>
+					</executions>
+				</plugin>
+			</plugins>
+		</build>
+	</profile><...>
+</profiles><...>
+</project>
+```
+## Running the Comparator
+Once the Comparator is added to your build instructions, it is easily executed in both Maven and Gradle projects.
+### Running the Comparator (Gradle)
+Assuming you referenced the given `build.gradle` in this guide, you'll have set the comparator task to `compareBenchmarks`. You can call this task explicitly during your build, example below:
+```batchfile
+gradle :compareBenchmarks
+```
+**NOTE:** If your project uses a Gradle wrapper, use `gradlew.bat` instead of `gradle`
+
+**NOTE:** In the above example, the command would be ran from the root of your project.
+
+### Running the Comparator (Maven)
+If you've been following this guide, your `pom.xml` has an added profile for the Comparator app, using the `<id>` of `compareBenchmarks`. Make sure the configuration file is set correctly within the `<properties>` section of your `<profile>`.
+```xml
+      <...>
+      <comp.java.home>${java.home}</comp.java.home>
+      <comp.java.exec>"${comp.java.home}/bin/java"</comp.java.exec>
+                <comp.class>com.gocypher.cybench.CompareBenchmarks</comp.class>
+                <comp.class.args>cfg=config/comparator.yaml</comp.class.args> <!-- Make sure your configuration file is set correctly! -->
+```
+After making sure your `comparator.yaml` is set correctly, you can run your Maven build with the `compareBenchmarks` profile:
+```batchfile
+mvn clean verify -f pom.xml -P compareBenchmarks
+```
+## Configuring the Comparator
+Configuring `comparator.yaml` is crucial to get the most out of CyBench Comparator. Adjusting the file itself is simple and intuitive. The Comparator's README contains a lot of information on configuring `comparator.yaml`, and has been included below.
+#### Configuration Variables
+* Configuration file: [comparator.yaml](config/comparator.yaml)
+* Default location: `~/config`
+ * The first two configurations are vital to fetching the previous benchmark scores correctly
+    * `reports:` The location of the CyBench reports folder for your repository  
+      * If running the Comparator from the root of your project, `reports: "reports/"` shall suffice as reports are by default generated into `~/reports`
+    * `token:` Set this to your CyBench Access token, specifically a 'query' one. You can generate an access token for your private workspace on the CyBench website. More details and a guide is provided [here](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-private-workspaces).
+ * The following branches of `comparator.yaml` are used for configuring values exclusive to a certain package. i.e. If you'd like to test for change in Delta between the last benchmark for one package, and then test for change in average compared to ALL previous benchmarks in another package, you can! Multiple branches are defined by `compare.X` where `X` is any arbitrary name that you choose. While `compare.default` values should be changed to your liking, the name `compare.default` itself should **NOT** be adjusted.
+ * An example has been given below of setting up different packages
+
+```yaml
+compare.default:
+    method: "DELTA"
+    scope: "BETWEEN"
+    threshold: "GREATER"
+    percentage: "1"
+    range: "LAST_VALUE"
+    version: "1.0.1"
+compare.A:
+    method: "MEAN"
+    package: "calctest.ClockTest"
+    scope: "WITHIN"
+    threshold: "percent_change"
+    percentage: "15"
+    range: "ALL_VALUES"
+```
+In the above example, the package `calctest.ClockTest` and all its benchmarks will test for a percent change of no less than -15% or better, it'll also compare all previous benchmarks for this package version and its tests. Other tested packages will refer to the `compare.default` since they are not explicitly defined by a `package:` value. This means all other packages in your Comparator run will test for the change in score between your most recent score, and the previous score. In this case, `threshold:` is set to `"GREATER"`, which means the most recent score must be greater than the previous in order to pass. As opposed to `compare.A`, `compare.default` will check scores from a different version (in this example, it'll compare scores between the current version, and `version: "1.0.1"`.
+ * Inside these `compare.X` branches exists various configurations you can set.
+##### Comparator Methods
+* The first configuration you should decide is the method to compare
+* Comparison method is defined by `method:`
+* The possible values for `method:` are listed below  
+  * `DELTA` = Tests if newest benchmark scores higher than the previous 
+  * `MEAN` = Takes the average of X previous scores (where X is defined by `range:`) and compares average to the newest score 
+  * `SD` = Tests if the newest score is within the standard deviation of X previous scores (where X is defined by `range:`)
+#### Package to Compare
+* The next configuration to decide is which package should be tested
+    * Setting this value is crucial to taking advantage of multiple `compare.X` branches
+* Only used when defining multiple `compare.X` branches, does not get defined in `compare.default`
+* Package is defined with `package:`
+* Must be set to the full package name, e.g. `package:"com.calcTest"`
+#### Comparison Scope
+* This configuration is used for testing either within or between versions
+* Scope is defined by `scope:`
+* Possible values are `"WITHIN"` or `"BETWEEN"`
+    * `"WITHIN"` = Compare scores within the same version of your project
+    * `"BETWEEN"` = Compare scores between different versions of your project
+* **NOTE:** When using the `"BETWEEN"` scope, make sure to also set `version:` to whichever version you wish to compare to
+#### Comparison Threshold
+* This configuration will decide what values dictate if your build/test passes or fails
+* Threshold is defined by `threshold:`
+* Possible values are either `"GREATER"` or `"PERCENT_CHANGE"`
+    * `"GREATER"` = Passes/fails depending on if your current score was higher than the score getting compared against (whether it's MEAN, DELTA, etc.)
+    * `"PERCENT_CHANGE"` = More flexible, allows the build/test to pass even if the score was lower, as long as it is within a given percentage
+* **NOTE:** When using `"PERCENT_CHANGE"`, make sure to define `percentage:"X"`, where X is the percent change allowed, even if the comparison results in a negative number
+#### Comparison Range
+* Setting this configuration will allow you to choose what your newest score compares against
+* Possible values for range are `"LAST_VALUE"`, `"LAST_5"`, and `"ALL_VALUES"`
+    * `"LAST_VALUE"` = Compare newest score to only the previous one
+    * `"LAST_5"` = Compare newest score to the previous 5 scores
+    * `"ALL_VALUES"` = Compare newest score to **ALL** previous scores
+#### Example `comparator.yaml`
+A template `comparator.yaml` can be taken from this repository, and can/should be used for your own tests. If you've added the CyBench comparator to your project via this README or the CyBench Wiki, Comparator will look for `comparator.yaml` in a folder called `config/` at the root of your project. All CyBench components that use a properties or configuration file will look for those files inside this same folder. The template `comparator.yaml` also includes comments at the top to help you adjust values on the fly. Once you've set your configurations, you're ready for the next step of running the Comparator, detailed in the next section. Below is an example of a more fleshed out `comparator.yaml`
+
+```yaml
+### Property File for Cybench Comparator Tool ###
+
+# reports = location of CyBench reports folder
+
+# token = CyBench Access Token with View Permissions
+### Token can be found on the CyBench site by clicking on your username ###
+### Token should be a query token with access to the specific workspace that stores your benchmarks ###
+
+# compare.default = default comparison configurations
+
+#compare.{} = specific comparison configurations 
+### {} can be any identifier of your choice ###
+### Make sure to include {package} to specify which package you want these comparisons to run on ###
+
+
+### Comparison Configurations ###
+
+# method = how benchmarks will be compared
+### Options {delta, mean, SD, moving_average} ###
+
+# scope = (within or between project versions)
+## Options {within, between} ##
+### {within} will compare all benchmarks within the benchmarked version ###
+### if {between} is chosen, must specify {version} (will compare benchmarked version to the specified version) ###
+    ### add {version} to specify which version to compare to ###
+
+# range = the amount of benchmarks within the scope to compare to
+## Options {last_value, last_5, all_values} ##
+### {last_value} will compare to last value, {last_5} will compare to last 5 values, {all_values} will compare to all values within scope ###
+
+# threshold = how to specify a passing benchmark 
+## Options {percent_change, greater} ##
+### {greater} will check to see if new score is simply greater than the compared to score ###
+### if {percent_change} is chosen, must specify {percentage} ###
+    ### percentage = percentage score should be within in order to pass ###
+    ### ex. 5% means the new score should be within 5% of the previous threshold ###
+
+
+reports: "C:/Users/MUSR/eclipse-workspace/myMavenProject/reports/"
+token: "ws_874a4eb4-fzsa-48fb-pr58-g8lwa7820e132_query"
+
+compare.default:
+    method: "MEAN"
+    package: "calctest.CalculatorTest"
+    scope: "BETWEEN"
+    threshold: "GREATER"
+    percentage: "1"
+    range: "ALL_VALUES"
+    version: "1.0.1"
+compare.A:
+    method: "MEAN"
+    package: "calctest.ClockTest"
+    scope: "WITHIN"
+    threshold: "PERCENT_CHANGE"
+    percentage: "15"
+    range: "LAST_VALUE"
+    
+#compare.B:
+  #  pacakge: "com.my.other.package"
+  #  percentage: "6"
+  #  threshold: "percent_change"
+```
