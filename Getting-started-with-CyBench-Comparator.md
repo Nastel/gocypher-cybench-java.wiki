@@ -286,27 +286,27 @@ In the above example, the package `calctest.ClockTest` and all its benchmarks wi
   * `DELTA` = Tests if newest benchmark scores higher than the previous 
   * `MEAN` = Takes the average of X previous scores (where X is defined by `range:`) and compares average to the newest score 
   * `SD` = Tests if the newest score is within the standard deviation of X previous scores (where X is defined by `range:`)
-#### Package to Compare
+##### Package to Compare
 * The next configuration to decide is which package should be tested
     * Setting this value is crucial to taking advantage of multiple `compare.X` branches
 * Only used when defining multiple `compare.X` branches, does not get defined in `compare.default`
 * Package is defined with `package:`
 * Must be set to the full package name, e.g. `package:"com.calcTest"`
-#### Comparison Scope
+##### Comparison Scope
 * This configuration is used for testing either within or between versions
 * Scope is defined by `scope:`
 * Possible values are `"WITHIN"` or `"BETWEEN"`
     * `"WITHIN"` = Compare scores within the same version of your project
     * `"BETWEEN"` = Compare scores between different versions of your project
 * **NOTE:** When using the `"BETWEEN"` scope, make sure to also set `version:` to whichever version you wish to compare to
-#### Comparison Threshold
+##### Comparison Threshold
 * This configuration will decide what values dictate if your build/test passes or fails
 * Threshold is defined by `threshold:`
 * Possible values are either `"GREATER"` or `"PERCENT_CHANGE"`
     * `"GREATER"` = Passes/fails depending on if your current score was higher than the score getting compared against (whether it's MEAN, DELTA, etc.)
     * `"PERCENT_CHANGE"` = More flexible, allows the build/test to pass even if the score was lower, as long as it is within a given percentage
 * **NOTE:** When using `"PERCENT_CHANGE"`, make sure to define `percentage:"X"`, where X is the percent change allowed, even if the comparison results in a negative number
-#### Comparison Range
+##### Comparison Range
 * Setting this configuration will allow you to choose what your newest score compares against
 * Possible values for range are `"LAST_VALUE"`, `"LAST_5"`, and `"ALL_VALUES"`
     * `"LAST_VALUE"` = Compare newest score to only the previous one
