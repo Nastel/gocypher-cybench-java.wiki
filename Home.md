@@ -44,6 +44,7 @@ By default all benchmark submissions are stored in a public workspace, visible t
 * [Annotating code benchmarks with metadata](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-CyBench-annotations)
 * [Getting started with CyBench Eclipse UI tools](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-CyBench-Eclipse-UI-tools)
 * [Benchmarks for JUnit/TestNG](https://github.com/K2NIO/gocypher-cybench-junit)
+* [Comparing previous benchmark scores with CyBench Comparator](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-CyBench-Comparator)
 
 ### Performance Benchmarks & Regression Testing Tutorials
 
