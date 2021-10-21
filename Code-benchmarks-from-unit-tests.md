@@ -1,15 +1,17 @@
-Cybench T2B agent (`cybench-t2b-agent`) allows you to create benchmarks from unit tests annotated with:
+CyBench T2B agent (`cybench-t2b-agent`) allows you to create and run code benchmarks from unit tests annotated with:
 
 * JUnit4 - `@org.junit.Test`
 * JUnit5 - `@org.junit.jupiter.api.Test`
 * TestNG - `@org.testng.annotations.Test`
 
-# Configuring Cybench T2B agent
+Code benchmarks are useful for continuous performance regression testing across builds and releases and can be integrated directly into CI/CD pipeline.
+
+# Configuring CyBench T2B agent
 
 See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent)
 [readme](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent#configuration).
 
-# Running Cybench T2B agent
+# Running CyBench T2B agent
 
 ## Maven
 
