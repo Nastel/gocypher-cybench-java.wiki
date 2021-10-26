@@ -258,6 +258,7 @@ To adjust the Comparator to your needs, you are encouraged to tweak and modify t
 The main difference between the two configuration approaches essentially boils down to one decision: How in-depth do you want your comparisons to be? Using the `comparator.yaml` file can be described as 'high-level'; when using the given template, all you need to do is plug-in predefined values that suit your needs, while being able to manually set `percent_change` threshold. When configuring via this approach, the ability to test multiple packages (while using different values per package) is easy and intuitive. This method of configuration is great for getting started with the Comparator as it's very simple to adjust values and sample what the Comparator is capable of.
 
 The other option is scripting the Comparator. The Comparator is capable of taking in and executing `JavaScript` files. Various Comparator methods have been exposed and bound, allowing you to call them within your script. This allows you to have a lot more control over the Comparator, and allows you to customize your own comparisons by using the exposed methods as building blocks. You can consider this scripting option as 'low-level'; while not as simple as configuring via `comparator.yaml`, the scripting option opens the opportunity of creativity and depth.
+
 ### Configuring via `comparator.yaml`
 Configuring `comparator.yaml` is crucial to get the most out of CyBench Comparator. Adjusting the file itself is simple and intuitive. The Comparator's README contains a lot of information on configuring `comparator.yaml`, and has been included below.
 #### Configuration Variables
@@ -276,15 +277,13 @@ compare.default:
     scope: "BETWEEN"
     threshold: "GREATER"
     percentage: "1"
-    range: "LAST_VALUE"
     version: "1.0.1"
 compare.A:
-    method: "MEAN"
+    method: "SD"
     package: "calctest.ClockTest"
     scope: "WITHIN"
     threshold: "percent_change"
     percentage: "15"
-    range: "ALL_VALUES"
 ```
 In the above example, the package `calctest.ClockTest` and all its benchmarks will test for a percent change of no less than -15% or better, it'll also compare all previous benchmarks for this package version and its tests. Other tested packages will refer to the `compare.default` since they are not explicitly defined by a `package:` value. This means all other packages in your Comparator run will test for the change in score between your most recent score, and the previous score. In this case, `threshold:` is set to `"GREATER"`, which means the most recent score must be greater than the previous in order to pass. As opposed to `compare.A`, `compare.default` will check scores from a different version (in this example, it'll compare scores between the current version, and `version: "1.0.1"`.
  * Inside these `compare.X` branches exists various configurations you can set.
@@ -293,8 +292,7 @@ In the above example, the package `calctest.ClockTest` and all its benchmarks wi
 * Comparison method is defined by `method:`
 * The possible values for `method:` are listed below  
   * `DELTA` = Tests if newest benchmark scores higher than the previous 
-  * `MEAN` = Takes the average of X previous scores (where X is defined by `range:`) and compares average to the newest score 
-  * `SD` = Tests if the newest score is within the standard deviation of X previous scores (where X is defined by `range:`)
+  * `SD` = Tests if the newest score is within the accepted range of the standard deviation of previous scores
 ##### Package to Compare
 * The next configuration to decide is which package should be tested
     * Setting this value is crucial to taking advantage of multiple `compare.X` branches
@@ -307,7 +305,14 @@ In the above example, the package `calctest.ClockTest` and all its benchmarks wi
 * Possible values are `"WITHIN"` or `"BETWEEN"`
     * `"WITHIN"` = Compare scores within the same version of your project
     * `"BETWEEN"` = Compare scores between different versions of your project
-* **NOTE:** When using the `"BETWEEN"` scope, make sure to also set `version:` to whichever version you wish to compare to
+* **NOTE:** When using the `"BETWEEN"` scope, you must also set `version:` to whichever version you wish to compare to
+##### Comparison Range
+* Allows you to specify the amount of previous scores you wish to compare to
+* Defined with `range:`
+* Accepted values are either: `ALL`, or any number
+   * e.g. `range: "ALL"` or `range: "1"`
+    * In the latter example, the Comparator would compare your newest score only to the most recent, previous score
+    * If you set `range: "5"`, your newest score would be compared against the last 5 previous scores
 ##### Comparison Threshold
 * This configuration will decide what values dictate if your build/test passes or fails
 * Threshold is defined by `threshold:`
@@ -315,12 +320,7 @@ In the above example, the package `calctest.ClockTest` and all its benchmarks wi
     * `"GREATER"` = Passes/fails depending on if your current score was higher than the score getting compared against (whether it's MEAN, DELTA, etc.)
     * `"PERCENT_CHANGE"` = More flexible, allows the build/test to pass even if the score was lower, as long as it is within a given percentage
 * **NOTE:** When using `"PERCENT_CHANGE"`, make sure to define `percentage:"X"`, where X is the percent change allowed, even if the comparison results in a negative number
-##### Comparison Range
-* Setting this configuration will allow you to choose what your newest score compares against
-* Possible values for range are `"LAST_VALUE"`, `"LAST_5"`, and `"ALL_VALUES"`
-    * `"LAST_VALUE"` = Compare newest score to only the previous one
-    * `"LAST_5"` = Compare newest score to the previous 5 scores
-    * `"ALL_VALUES"` = Compare newest score to **ALL** previous scores
+
 #### Example `comparator.yaml`
 A template `comparator.yaml` can be taken from this repository, and can/should be used for your own tests. If you've added the CyBench comparator to your project via this README or the CyBench Wiki, Comparator will look for `comparator.yaml` in a folder called `config/` at the root of your project. All CyBench components that use a properties or configuration file will look for those files inside this same folder. The template `comparator.yaml` also includes comments at the top to help you adjust values on the fly. Once you've set your configurations, you're ready for the next step of running the Comparator, detailed in the next section. Below is an example of a more fleshed out `comparator.yaml`
 
@@ -342,45 +342,45 @@ A template `comparator.yaml` can be taken from this repository, and can/should b
 
 ### Comparison Configurations ###
 
-# method = how benchmarks will be compared
-### Options {delta, mean, SD, moving_average} ###
-
 # scope = (within or between project versions)
 ## Options {within, between} ##
 ### {within} will compare all benchmarks within the benchmarked version ###
 ### if {between} is chosen, must specify {version} (will compare benchmarked version to the specified version) ###
     ### add {version} to specify which version to compare to ###
 
-# range = the amount of benchmarks within the scope to compare to
-## Options {last_value, last_5, all_values} ##
-### {last_value} will compare to last value, {last_5} will compare to last 5 values, {all_values} will compare to all values within scope ###
+# range = {amount of values to compare against}
+## Options {all, (#)} - can specify the word "all" to compare against all values or any number X to compare against previous X recorded scores ##
+    ### to compare against just the previous score within your version or the most recent score in another version, specify range '1' ###
+    ### otherwise the new score will be compared against the mean of the previous X values ###
 
-# threshold = how to specify a passing benchmark 
-## Options {percent_change, greater} ##
-### {greater} will check to see if new score is simply greater than the compared to score ###
-### if {percent_change} is chosen, must specify {percentage} ###
-    ### percentage = percentage score should be within in order to pass ###
-    ### ex. 5% means the new score should be within 5% of the previous threshold ###
+# method = how benchmarks will be compared
+## Options {delta, SD} ##
+### if {SD} is chosen, must specify {deviationsAllowed} ###
+    ### {deviationsAllowed} = the amount of deviations you will allow your score to be away from the mean of the previous X values (X specified as {range}) ###
+### if {delta} is chosen, must specify {threshold} ###
+    # {threshold} = how to specify a passing benchmark 
+    ## Options {percent_change, greater} ##
+    ### {greater} will check to see if new score is simply greater than the compared to score ###
+    ### if {percent_change} is chosen, must specify {percentageAllowed} ###
+        ### {percentageAllowed} = percentage score should be within in order to pass ###
+        ### ex. 5% means the new score should be within 5% of the previous threshold ###
 
 
-reports: "C:/Users/MUSR/eclipse-workspace/myMavenProject/reports/"
-token: "ws_874a4eb4-fzsa-48fb-pr58-g8lwa7820e132_query"
+reports: "C:/Users/MUSR/eclipse-workspace/myMavenProject/reports/" # <---- Location of '/reports' folder that contains generated CyBench reports
+token: "ws_874a4eb4-fzsa-48fb-pr58-g8lwa7820e132_query" # <---- Your CyBench Private Workspace Query Token (dummy token)
 
 compare.default:
-    method: "MEAN"
+    method: "DELTA"
     package: "calctest.CalculatorTest"
     scope: "BETWEEN"
     threshold: "GREATER"
-    percentage: "1"
-    range: "ALL_VALUES"
+    range: "1"
     version: "1.0.1"
 compare.A:
-    method: "MEAN"
+    method: "SD"
     package: "calctest.ClockTest"
     scope: "WITHIN"
-    threshold: "PERCENT_CHANGE"
-    percentage: "15"
-    range: "LAST_VALUE"
+    deviationsAllowed: "1"
     
 #compare.B:
   #  pacakge: "com.my.other.package"
