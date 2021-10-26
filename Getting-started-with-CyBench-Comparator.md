@@ -276,14 +276,14 @@ compare.default:
     method: "DELTA"
     scope: "BETWEEN"
     threshold: "GREATER"
-    percentage: "1"
+    percentageAllowed: "1"
     version: "1.0.1"
 compare.A:
     method: "SD"
     package: "calctest.ClockTest"
     scope: "WITHIN"
     threshold: "percent_change"
-    percentage: "15"
+    percentageAllowed: "15"
 ```
 In the above example, the package `calctest.ClockTest` and all its benchmarks will test for a percent change of no less than -15% or better, it'll also compare all previous benchmarks for this package version and its tests. Other tested packages will refer to the `compare.default` since they are not explicitly defined by a `package:` value. This means all other packages in your Comparator run will test for the change in score between your most recent score, and the previous score. In this case, `threshold:` is set to `"GREATER"`, which means the most recent score must be greater than the previous in order to pass. As opposed to `compare.A`, `compare.default` will check scores from a different version (in this example, it'll compare scores between the current version, and `version: "1.0.1"`.
  * Inside these `compare.X` branches exists various configurations you can set.
@@ -291,8 +291,11 @@ In the above example, the package `calctest.ClockTest` and all its benchmarks wi
 * The first configuration you should decide is the method to compare
 * Comparison method is defined by `method:`
 * The possible values for `method:` are listed below  
-  * `DELTA` = Tests if newest benchmark scores higher than the previous 
-  * `SD` = Tests if the newest score is within the accepted range of the standard deviation of previous scores
+  * `DELTA` = Tests for the change from previous score(s) to the most recent one
+  * `SD` = Tests for standard deviation of new score when compared to the average of previous X scores
+* **NOTE:** When comparing via Standard Deviation (`SD`), you must specify an additional key, `deviationsAllowed:`.
+  * `deviationsAllowed:` is configured as the amount of deviations you will allow your score to be away from the mean of the previous X values, where X is defined via `range:"X"`.
+
 ##### Package to Compare
 * The next configuration to decide is which package should be tested
     * Setting this value is crucial to taking advantage of multiple `compare.X` branches
@@ -317,9 +320,9 @@ In the above example, the package `calctest.ClockTest` and all its benchmarks wi
 * This configuration will decide what values dictate if your build/test passes or fails
 * Threshold is defined by `threshold:`
 * Possible values are either `"GREATER"` or `"PERCENT_CHANGE"`
-    * `"GREATER"` = Passes/fails depending on if your current score was higher than the score getting compared against (whether it's MEAN, DELTA, etc.)
+    * `"GREATER"` = Passes/fails depending on if your current score was higher than the score getting compared against
     * `"PERCENT_CHANGE"` = More flexible, allows the build/test to pass even if the score was lower, as long as it is within a given percentage
-* **NOTE:** When using `"PERCENT_CHANGE"`, make sure to define `percentage:"X"`, where X is the percent change allowed, even if the comparison results in a negative number
+* **NOTE:** When using `"PERCENT_CHANGE"`, make sure to define `percentageAllowed:"X"`, where X is the percent change allowed, even if the comparison results in a negative number
 
 #### Example `comparator.yaml`
 A template `comparator.yaml` can be taken from this repository, and can/should be used for your own tests. If you've added the CyBench comparator to your project via this README or the CyBench Wiki, Comparator will look for `comparator.yaml` in a folder called `config/` at the root of your project. All CyBench components that use a properties or configuration file will look for those files inside this same folder. The template `comparator.yaml` also includes comments at the top to help you adjust values on the fly. Once you've set your configurations, you're ready for the next step of running the Comparator, detailed in the next section. Below is an example of a more fleshed out `comparator.yaml`
