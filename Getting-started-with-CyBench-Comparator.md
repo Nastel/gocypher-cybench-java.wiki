@@ -250,9 +250,18 @@ After making sure your `comparator.yaml` is set correctly, you can run your Mave
 mvn clean verify -f pom.xml -P compareBenchmarks
 ```
 ## Configuring the Comparator
+To adjust the Comparator to your needs, you are encouraged to tweak and modify the configurations. Without setting up one of these configurations, all your comparisons will be ran at default values. It's important to understand what these configurations mean (how to change them, what you can change them to, etc.) to get the most out of Comparator, and thus your project as a whole. As of now, there are two different ways to configure the Comparator:
+ * Manually creating/editing the template `comparator.yaml` [(found here)](https://github.com/K2NIO/gocypher-cybench-java/blob/f2b6d97f5e170afa9b8467ccabee3eb2e527733e/gocypher-cybench-client/gocypher-cybench-comparator/config/comparator.yaml)
+ * Feeding the Comparator `JavaScript` code
+   * Sample scripts and template found [here](https://github.com/K2NIO/gocypher-cybench-java/tree/rework/gocypher-cybench-client/gocypher-cybench-comparator/scripts)
+### Deciding Configuration Method
+The main difference between the two configuration approaches essentially boils down to one decision: How in-depth do you want your comparisons to be? Using the `comparator.yaml` file can be described as 'high-level'; when using the given template, all you need to do is plug-in predefined values that suit your needs, while being able to manually set `percent_change` threshold. When configuring via this approach, the ability to test multiple packages (while using different values per package) is easy and intuitive. This method of configuration is great for getting started with the Comparator as it's very simple to adjust values and sample what the Comparator is capable of.
+
+The other option is scripting the Comparator. The Comparator is capable of taking in and executing `JavaScript` files. Various Comparator methods have been exposed and bound, allowing you to call them within your script. This allows you to have a lot more control over the Comparator, and allows you to customize your own comparisons by using the exposed methods as building blocks. You can consider this scripting option as 'low-level'; while not as simple as configuring via `comparator.yaml`, the scripting option opens the opportunity of creativity and depth.
+### Configuring via `comparator.yaml`
 Configuring `comparator.yaml` is crucial to get the most out of CyBench Comparator. Adjusting the file itself is simple and intuitive. The Comparator's README contains a lot of information on configuring `comparator.yaml`, and has been included below.
 #### Configuration Variables
-* Configuration file: [comparator.yaml](config/comparator.yaml)
+* Configuration file: [comparator.yaml](https://github.com/K2NIO/gocypher-cybench-java/blob/f2b6d97f5e170afa9b8467ccabee3eb2e527733e/gocypher-cybench-client/gocypher-cybench-comparator/config/comparator.yaml)
 * Default location: `~/config`
  * The first two configurations are vital to fetching the previous benchmark scores correctly
     * `reports:` The location of the CyBench reports folder for your repository  
