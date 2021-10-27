@@ -276,14 +276,14 @@ compare.default:
     method: "DELTA"
     scope: "BETWEEN"
     threshold: "GREATER"
-    percentageAllowed: "1"
-    version: "1.0.1"
+    percentChangeAllowed: "1"
+    compareVersion: "1.0.1"
 compare.A:
     method: "SD"
     package: "calctest.ClockTest"
     scope: "WITHIN"
     threshold: "percent_change"
-    percentageAllowed: "15"
+    percentChangeAllowed: "15"
 ```
 In the above example, the package `calctest.ClockTest` and all its benchmarks will test for a percent change of no less than -15% or better, it'll also compare all previous benchmarks for this package version and its tests. Other tested packages will refer to the `compare.default` since they are not explicitly defined by a `package:` value. This means all other packages in your Comparator run will test for the change in score between your most recent score, and the previous score. In this case, `threshold:` is set to `"GREATER"`, which means the most recent score must be greater than the previous in order to pass. As opposed to `compare.A`, `compare.default` will check scores from a different version (in this example, it'll compare scores between the current version, and `version: "1.0.1"`.
  * Inside these `compare.X` branches exists various configurations you can set.
@@ -308,7 +308,7 @@ In the above example, the package `calctest.ClockTest` and all its benchmarks wi
 * Possible values are `"WITHIN"` or `"BETWEEN"`
     * `"WITHIN"` = Compare scores within the same version of your project
     * `"BETWEEN"` = Compare scores between different versions of your project
-* **NOTE:** When using the `"BETWEEN"` scope, you must also set `version:` to whichever version you wish to compare to
+* **NOTE:** When using the `"BETWEEN"` scope, you must also set `compareVersion:` to whichever version you wish to compare to
 ##### Comparison Range
 * Allows you to specify the amount of previous scores you wish to compare to
 * Defined with `range:`
@@ -322,7 +322,7 @@ In the above example, the package `calctest.ClockTest` and all its benchmarks wi
 * Possible values are either `"GREATER"` or `"PERCENT_CHANGE"`
     * `"GREATER"` = Passes/fails depending on if your current score was higher than the score getting compared against
     * `"PERCENT_CHANGE"` = More flexible, allows the build/test to pass even if the score was lower, as long as it is within a given percentage
-* **NOTE:** When using `"PERCENT_CHANGE"`, make sure to define `percentageAllowed:"X"`, where X is the percent change allowed, even if the comparison results in a negative number
+* **NOTE:** When using `"PERCENT_CHANGE"`, make sure to define `percentChangeAllowed:"X"`, where X is the percent change allowed, even if the comparison results in a negative number
 
 #### Example `comparator.yaml`
 A template `comparator.yaml` can be taken from this repository, and can/should be used for your own tests. If you've added the CyBench comparator to your project via this README or the CyBench Wiki, Comparator will look for `comparator.yaml` in a folder called `config/` at the root of your project. All CyBench components that use a properties or configuration file will look for those files inside this same folder. The template `comparator.yaml` also includes comments at the top to help you adjust values on the fly. Once you've set your configurations, you're ready for the next step of running the Comparator, detailed in the next section. Below is an example of a more fleshed out `comparator.yaml`
@@ -348,8 +348,8 @@ A template `comparator.yaml` can be taken from this repository, and can/should b
 # scope = (within or between project versions)
 ## Options {within, between} ##
 ### {within} will compare all benchmarks within the benchmarked version ###
-### if {between} is chosen, must specify {version} (will compare benchmarked version to the specified version) ###
-    ### add {version} to specify which version to compare to ###
+### if {between} is chosen, must specify {compareVersion} (will compare benchmarked version to the specified version) ###
+    ### add {compareVersion} to specify which version to compare to ###
 
 # range = {amount of values to compare against}
 ## Options {all, (#)} - can specify the word "all" to compare against all values or any number X to compare against previous X recorded scores ##
@@ -364,8 +364,8 @@ A template `comparator.yaml` can be taken from this repository, and can/should b
     # {threshold} = how to specify a passing benchmark 
     ## Options {percent_change, greater} ##
     ### {greater} will check to see if new score is simply greater than the compared to score ###
-    ### if {percent_change} is chosen, must specify {percentageAllowed} ###
-        ### {percentageAllowed} = percentage score should be within in order to pass ###
+    ### if {percent_change} is chosen, must specify {percentChangeAllowed} ###
+        ### {percentChangeAllowed} = percentage score should be within in order to pass ###
         ### ex. 5% means the new score should be within 5% of the previous threshold ###
 
 
@@ -378,7 +378,7 @@ compare.default:
     scope: "BETWEEN"
     threshold: "GREATER"
     range: "1"
-    version: "1.0.1"
+    compareVersion: "1.0.1"
 compare.A:
     method: "SD"
     package: "calctest.ClockTest"
@@ -390,4 +390,5 @@ compare.A:
   #  percentage: "6"
   #  threshold: "percent_change"
 ```
-
+### Configuring via scripting
+Deciding on going the scripting route can be a bit daunting initially, but will prove lucrative once you understand the syntax and what the Comparator expects. By creating your own scripts (or using our pre-built ones), you will execute Comparator methods that we have exposed directly, giving you a lot more control over what the Comparator is testing. When using scripts, we give you control to fetch benchmark scores/data directly, access to the comparison methods, as well as access to the assertion methods. The Comparator's README has a plethora of information available, and can be viewed [here.](https://github.com/K2NIO/gocypher-cybench-java/blob/rework/gocypher-cybench-client/gocypher-cybench-comparator/README.md) Much of the information below has been taken or paraphrased from the Comparator README.
