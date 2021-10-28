@@ -391,4 +391,82 @@ compare.A:
   #  threshold: "percent_change"
 ```
 ### Configuring via scripting
-Deciding on going the scripting route can be a bit daunting initially, but will prove lucrative once you understand the syntax and what the Comparator expects. By creating your own scripts (or using our pre-built ones), you will execute Comparator methods that we have exposed directly, giving you a lot more control over what the Comparator is testing. When using scripts, we give you control to fetch benchmark scores/data directly, access to the comparison methods, as well as access to the assertion methods. The Comparator's README has a plethora of information available, and can be viewed [here.](https://github.com/K2NIO/gocypher-cybench-java/blob/rework/gocypher-cybench-client/gocypher-cybench-comparator/README.md) Much of the information below has been taken or paraphrased from the Comparator README.
+Deciding on going the scripting route can be a bit daunting initially, but will prove lucrative once you understand the syntax and what the Comparator expects. By creating your own scripts (or using our pre-built ones), you will execute Comparator methods that we have exposed directly, giving you a lot more control over what the Comparator is testing for. When using scripts, we give you control to fetch benchmark scores/data directly, access to the comparison methods, as well as access to the assertion methods. The Comparator's README has a plethora of information available, and can be viewed [here.](https://github.com/K2NIO/gocypher-cybench-java/blob/rework/gocypher-cybench-client/gocypher-cybench-comparator/README.md) Much of the information below has been taken or paraphrased from the Comparator README.
+
+Certain variables are required for the Comparator to work. When you use a custom script, these variables are already set for you. Benchmarks are fetched in the background immediately once configuration arguments are passed to the main class. Below is a list of variables accessible in the scripts:
+  * `myFingerprints` - an `ArrayList` that contains every method's unique CyBench fingerprint
+  * `myFingerprintsAndNames` - a `HashMap` that maps the aforementioned CyBench fingerprint to its corresponding method name
+  * `currentVersion` - a `String` that contains the most recent/highest version found throughout your benchmarks
+  * `previousVersion` - a `String` that contains the previous version to `currentVersion`, if a previous version exists
+  * `logConfigs` - a `HashMap` that contains configurables necessary for logging information; gets passed to `logComparison` method
+  * The previously described Comparison configurable variables (`method`, `scope`, `range`, etc.) are also accessible
+
+#### Example Script
+The example script below is our "Delta-BetweenVersions-PercentChange" script. You are encouraged to use this script, or any of the others in `~/scripts` on its own or as a template. This specific script can be found [here](https://github.com/K2NIO/gocypher-cybench-java/blob/rework/gocypher-cybench-client/gocypher-cybench-comparator/scripts/Delta-BetweenVersions-PercentChange.js).
+```javascript
+var currentVersionScores;
+var previousVersionScores;
+
+forEach.call(myFingerprints, function (fingerprint) {
+    // get all benchmarks recorded for specified version (possible returns null!)
+    currentVersionScores = getBenchmarksByVersion(fingerprint, currentVersion);
+    previousVersionScores = getBenchmarksByVersion(fingerprint, previousVersion);
+    var benchmarkName = myFingerprintsAndNames.get(fingerprint);
+
+    if (currentVersionScores != null && previousVersionScores != null) {
+        // loop through each benchmarked mode within this version
+        currentVersionScoreModes = new ArrayList(currentVersionScores.keySet());
+        compareVersionScoreModes = new ArrayList(previousVersionScores.keySet());
+
+        forEach.call(currentVersionScoreModes, function (mode) {
+            if (compareVersionScoreModes.contains(mode)) {
+                logComparison(logConfigs, benchmarkName, mode);
+                var percentChange = compareDelta(threshold, range, currentVersionScores.get(mode), previousVersionScores.get(mode));
+                var pass = passAssertionPercentage(percentChange, percentChangeAllowed);
+            }
+        });
+    }
+});
+```
+Below is an excerpt of the Comparator's README file, which contains a walkthrough of the script above, explaining what each line of code means, and what is happening in the background as you execute the script.
+
+#### Template Walkthrough
+            
+* First, we loop through the versions of each fingerprint
+    * `getBenchmarksByVersion(fingerprint, currentVersion)` will return a Java HashMap that maps the 'benchmark
+      version' to another Java HashMap of 'benchmark modes' that have been run
+    * Note: we have to check to make sure there are benchmarks for both the current version and previous version of
+      the currently looped fingerprint (Null Pointer Exception exception). It is possible that you have benchmarks
+      that only have tests in one of the two versions being compared (for this between version test).
+* So, we loop through the modes of each version
+    * Note: we have to check to make sure both versions have a test within the mode being looped through for the
+      same reason as before
+* Next come the comparisons and assertions
+    * `logComparison(logConfigs, benchmarkName, mode);` calls a log method that takes your comparison configurables, the benchmarkName, and the mode currently being looped through in order to give you more log outputs 
+    * `var percentChange = compareDelta(threshold, range, currentVersionScores.get(mode), previousVersionScores.get(mode));`
+      calls a `delta` compare method that has been defined by [exposed methods](#exposed-methods-for-use) mentioned
+      below
+        * It compares the current version scores under a specific mode to the previous version scores under the same
+          mode.
+        * The comparison is marked with a threshold of `PERCENT_CHANGE` which means we are looking for a percent
+          change in value as opposed to a straight delta value
+        * The comparison is marked with a range of `1` which means we are only looking at the last (most recent)
+          value of `previousVersionScores.get(mode)` and comparing it to the most recent score
+          in `currentVersionScores.get(mode)`
+    * `var pass = passAssertionPercentage(percentChange, percentChangeAllowed);` calls an assertion method that
+      checks to see if the `percent change` is within the `percentChangeAllowed` specified by you
+#### Script Configuration Args
+When opting for the scripting approach to configuration, you have the ability to directly pass configuration arguments. This is done in two ways: either through command line, or modifying your build instructions file (`pom.xml` or `build.gradle(.kts)`). Information for both methods of passing configuration arguments are detailed below.
+
+| Argument Flag |  `.yaml` Equivalent | Valid Options | Description
+| --- | --- | --- | --- |
+| -S, -script | N/A | An existing `.js` script | Specify file path/name of the script | 
+| -T, -token | `token:` | An existing CyBench query access token | Specify your CyBench Workspace's query access token | 
+| -R, -report | `reports: ` | Path to folder containing CyBench generated reports, or a specific report | Specify a certain `.cybench` report, or a folder of them |
+| -s, -scope | `scope:` | `WITHIN` or `BETWEEN` | Choose between comparing within current version, or between previous versions |
+| -r, -range | `range:` | `ALL` or any integer | Decide how many scores you'd like to compare the newest one to, `ALL` would be all values, `1` would be the previous score from the newest |
+| -m, -method | `method:` | `DELTA` or `SD` | Decide which method of comparison to use. `DELTA` will compare difference in score, and requires an additional flag, -t. 
+ 
+
+##### Passing arguments through the command line
+The comparator can be ran 
