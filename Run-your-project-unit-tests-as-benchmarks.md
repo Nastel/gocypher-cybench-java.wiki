@@ -24,7 +24,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
            <...>
            <!-- ### Java 9+ OPTIONS ### -->
            <t2b.module.prop></t2b.module.prop> 
-           <!-- ### Config for JUnit5 launcher - default one ### -->
+           <!-- ### Config for JUnit5 launcher - default one, and it is also capable to run JUnit4 tests ### -->
            <t2b.test.runner.class>org.junit.platform.console.ConsoleLauncher</t2b.test.runner.class>
            <t2b.test.runner.class.args>
                <YOUR_TESTS_LAUNCHER_ARGUMENTS>
@@ -284,7 +284,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                    <YOUR_TESTS_LAUNCHER_ARGUMENTS>
                ]
            } else {
-               //    ### Config for JUnit5 runner ###
+               //    ### Config for JUnit5/JUnit4 runner ###
                main = 'org.junit.platform.console.ConsoleLauncher'
                args = [
                    <YOUR_TESTS_LAUNCHER_ARGUMENTS>
@@ -319,6 +319,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
         dependencies {
           // ...
           // Needed to run JUnit5 tests
+          testRuntimeOnly ("org.junit.jupiter:junit-jupiter-engine:5.8.1")
           testRuntimeOnly ("org.junit.platform:junit-platform-console-standalone:1.8.1")
           // T2B runtime dependency
           t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0.6-SNAPSHOT")
