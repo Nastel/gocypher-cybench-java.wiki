@@ -91,12 +91,6 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                        <scope>test</scope>
                    </dependency>
                    <dependency>
-                       <groupId>org.junit.jupiter</groupId>
-                       <artifactId>junit-jupiter-engine</artifactId>
-                       <version>5.8.1</version>
-                       <scope>test</scope>
-                   </dependency>
-                   <dependency>
                        <groupId>org.junit.platform</groupId>
                        <artifactId>junit-platform-console-standalone</artifactId>
                        <version>1.8.1</version>
@@ -240,7 +234,6 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
         dependencies {
             // ...
             // Needed to run JUnit5 tests
-            testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1'
             testRuntimeOnly 'org.junit.platform:junit-platform-console-standalone:1.8.1'
             // T2B runtime dependency
             t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0.7-SNAPSHOT'
@@ -321,7 +314,6 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
         dependencies {
           // ...
           // Needed to run JUnit5 tests
-          testRuntimeOnly ("org.junit.jupiter:junit-jupiter-engine:5.8.1")
           testRuntimeOnly ("org.junit.platform:junit-platform-console-standalone:1.8.1")
           // T2B runtime dependency
           t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0.7-SNAPSHOT")
