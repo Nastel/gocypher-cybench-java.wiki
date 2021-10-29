@@ -1,5 +1,5 @@
 # Introduction to Comparator (Continuous Performance Regression Testing)
-The Comparator helps developers with continuous performance regression testing -- run and compare code performance benchmarks across  tests, builds, releases. The Comparator supports passing/failing test builds depending on a variety of options you choose, suitable and intended for the CI/CD pipeline. Some of these options include: overall score's change in delta not within a given range, score's standard deviation straying from the mean, average of scores etc. All these values and options can be compared against your most recent benchmark score. Benchmark scores are categorized a few ways, including benchmark mode (throughput or single-shot) and version of your build. This ensures all scores, comparisons, and calculations are done accurately. While the comparator is optional, it's an extremely useful and lightweight tool for any developer who is interested in benchmarking their work. The Comparator can be tacked on to any Maven or Gradle project that contains CyBench benchmarks.
+The Comparator helps developers with continuous performance regression testing -- run and compare code performance benchmarks across  tests, builds, releases. The Comparator supports passing/failing test builds depending on a variety of options you choose, suitable and intended for the CI/CD pipeline. Some of these options include: overall score's change in delta not within a given range, score's standard deviation straying from the mean, average of scores etc. All these values and options can be compared against your most recent benchmark score. Benchmark scores are categorized a few ways, including benchmark mode (throughput or single-shot) and version of your build. This ensures all scores, comparisons, and calculations are done accurately. While the comparator is optional, it's an extremely useful and lightweight tool for any developer who is interested in benchmarking their work. The Comparator can be tacked on to any Maven or Gradle project that contains CyBench benchmarks, or can be ran standalone.
 
 ## Pre-requisites
  * A Maven/Gradle project
@@ -22,6 +22,11 @@ After locally cloning this respository, navigate to ```~\gocypher-cybench-java\g
  * Comparator:
    * ```Batchfile
       mvn clean install
+   * This installs the Comparator into your local Maven repository
+ * Comparator (Runnable `.jar`):
+   * ```Batchfile
+      mvn clean package assembly:single
+   * After successful build, `gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar` will be produced in the `~/target/`folder
  * Other CyBench dependencies (Runner, Core, etc.)
    * These dependencies should be available remotely on the Maven snapshot repository, but if they aren't, or you wish to build them yourself, refer to each subproject's README.md for build instructions. The above command should work for them all, but some may have specific instructions.
 
@@ -456,17 +461,103 @@ Below is an excerpt of the Comparator's README file, which contains a walkthroug
     * `var pass = passAssertionPercentage(percentChange, percentChangeAllowed);` calls an assertion method that
       checks to see if the `percent change` is within the `percentChangeAllowed` specified by you
 #### Script Configuration Args
-When opting for the scripting approach to configuration, you have the ability to directly pass configuration arguments. This is done in two ways: either through command line, or modifying your build instructions file (`pom.xml` or `build.gradle(.kts)`). Information for both methods of passing configuration arguments are detailed below.
+When opting for the scripting approach to configuration, you have the ability to directly pass configuration arguments. This is done in two ways: either through command line, or modifying your build instructions file (`pom.xml` or `build.gradle(.kts)`). Information for both methods of passing configuration arguments are detailed below the chart.
 
 | Argument Flag |  `.yaml` Equivalent | Valid Options | Description
 | --- | --- | --- | --- |
+| -C, -config | N/A | An existing `comparator.yaml` config file | Allows you to forgo scripting and specify the path of a valid `comparator.yaml` configuration file | 
 | -S, -script | N/A | An existing `.js` script | Specify file path/name of the script | 
 | -T, -token | `token:` | An existing CyBench query access token | Specify your CyBench Workspace's query access token | 
 | -R, -report | `reports: ` | Path to folder containing CyBench generated reports, or a specific report | Specify a certain `.cybench` report, or a folder of them |
 | -s, -scope | `scope:` | `WITHIN` or `BETWEEN` | Choose between comparing within current version, or between previous versions |
 | -r, -range | `range:` | `ALL` or any integer | Decide how many scores you'd like to compare the newest one to, `ALL` would be all values, `1` would be the previous score from the newest |
-| -m, -method | `method:` | `DELTA` or `SD` | Decide which method of comparison to use. `DELTA` will compare difference in score, and requires an additional flag, -t. 
+| -m, -method | `method:` | `DELTA` or `SD` | Decide which method of comparison to use. `DELTA` will compare difference in score, and requires an additional flag, threshold (-t). `SD` will do comparisons regarding standard deviation. `SD` requires an additional flag as well, deviations allowed (-d) |
+| -d, -deviationsAllowed | `deviationsAllowed` | Any Double value | Used with assertions to check that the new score is within the given amount of deviations from the mean. (mean being calculated from the scores being compared to) |
+| -t, -threshold | `threshold:` | `GREATER` or `PERCENT_CHANGE` | Only used with the `DELTA` method. `GREATER` will compare raw scores, `PERCENT_CHANGE` is used to measure the percent change of the score in comparison to previous scores. |
+| -p, -percentChangeAllowed | `percentChangeAllowed:` | Any Double value | This variable is used when running assertions, makes sure your new score is within X percent of the previous scores you're comparing to |
+
  
 
 ##### Passing arguments through the command line
-The comparator can be ran 
+The Comparator can be ran as an executable `.jar` through the command line. When running the Comparator this way, you can configure the Comparator to your needs using the above commands. If you're not comfortable with passing all the configurations with flags in one line, you can simply use the `-C` flag to pass a `comparator.yaml` file that has the configurations you wish to use. Beyond that, every configurable for the Comparator can be passed along as arguments, even including your custom or our pre-built `JavaScript` scripts. Assuming you build the runnable `.jar` of Comparator according to this guide, you will have a `gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar`. You can rename this `.jar` file if you need. Below is an example of how to run this file:
+
+```Batchfile
+java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench -R reports/ -m DELTA -s BETWEEN -t greater -r 5
+```
+While it may seem a bit daunting, each part of the command can be broken down very easily according to the chart above. The most important/necessary flags are the capitalized ones, i.e. the script (-S), your CyBench workspace's query token (-T), and location of local CyBench reports (-R). **NOTE:** while not used in this context, the (-C) flag to point to a `comparator.yaml` is just as important, and if your `comparator.yaml` is filled in correctly, token and reports (along with all other configurables) will be taken from there. Below is an example of running the Comparator`.jar` file with just a filled in `comparator.yaml`
+
+```Batchfile
+java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -C config/comparator.yaml
+``` 
+
+##### Passing arguments through your build file
+These same argument flags can also be passed along through your project's `pom.xml` or `build.gradle` file. The general idea for this method of passing arguments is the same as the previous, though you define the arguments in the build file as opposed to through the command line.
+
+###### Gradle Projects
+Assuming you've followed this page and have added a `compareBenchmarks` task (or something similar), you'll already have a `args = []` section at the bottom of the task, below where the main class is defined. It is inside this `args = []` section you can pass along your configuration values. Let's start with the simplest one; having a filled out `comparator.yaml` and only passing that:
+```Batchfile
+args = [ '-C config/comparator.yaml' ]
+```
+Full example of `compareBenchmarks` task with config file argument:
+```groovy
+task compareBenchmarks(type: JavaExec) {
+    group = 'CyBench-Comparator'
+    description = 'Compare Benchmarks'
+    classpath = files(
+            project.sourceSets.main.runtimeClasspath,
+            project.sourceSets.test.runtimeClasspath,
+            configurations.cybenchComparator
+    )
+    main = 'com.gocypher.cybench.CompareBenchmarks'
+    args = [
+      '-C config/comparator.yaml'
+    ]
+}
+```
+
+Setting `args` like this in your `build.gradle` is the exact same as the previous command above (with the runnable `.jar`). However, you also have the ability to pass **ALL** the arguments like in the first example:
+
+```groovy
+args = [
+        '-S Delta-BetweenVersions.js',
+        '-T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench',
+        '-R reports/',
+        '-m DELTA',
+        '-s BETWEEN',
+        '-t greater',
+        '-r 5'
+      ]
+```
+Full example of `compareBenchmark` task with multiple argument flags:
+
+```groovy
+task compareBenchmarks(type: JavaExec) {
+    group = 'CyBench-Comparator'
+    description = 'Compare Benchmarks'
+    classpath = files(
+            project.sourceSets.main.runtimeClasspath,
+            project.sourceSets.test.runtimeClasspath,
+            configurations.cybenchComparator
+    )
+    main = 'com.gocypher.cybench.CompareBenchmarks'
+	args = [
+        '-S Delta-BetweenVersions.js',
+        '-T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench',
+        '-R reports/',
+        '-m DELTA',
+        '-s BETWEEN',
+        '-t greater',
+        '-r 5'
+      ]
+}
+```
+###### Maven projects
+The process for Maven projects is very similar to Gradle, though instead of altering the `args = []` section of your `compareBenchmarks` task, you're instead going to change the `<com.class.args>` section of the `compareBenchmarks` profile in your `pom.xml`. If you've been following this page or the Comparator README, you can find `<com.class.args>` inside the `<properties>` tag, after the `<depenencies>` tag and before the `<build>` tag. Below is an example of the `<comp.class.args>` that passes the `comparator.yaml` configuration file as an argument:
+
+```xml
+<comp.class.args>-C config/comparator.yaml</comp.class.args>
+```
+Very similar to the previous command (and the `build.gradle` commands), you can pass all the other configuration flags in this style:
+```xml
+<comp.class.args>-S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench -R reports/ -m DELTA -s BETWEEN -t greater -r 5</comp.class.args>
+```
