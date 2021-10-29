@@ -193,12 +193,14 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
    **Note:** change system properties defined path values to match your project layout.
 
    **Note:** to run CyBench Launcher runner you'll need configuration file
-   [cybench-launcher.properties](config/cybench-launcher.properties). Put it somewhere in your project scope and bind it
-   to CyBench Launcher wrapper `com.gocypher.cybench.t2b.aop.benchmark.runner.CybenchRunnerWrapper` class
+   [cybench-launcher.properties](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent/config/cybench-launcher.properties)
+   . Put it somewhere in your project scope and bind it to CyBench Launcher
+   wrapper `com.gocypher.cybench.t2b.aop.benchmark.runner.CybenchRunnerWrapper` class
    argument `cfg=<YOUR_PROJECT_PATH>/cybench-launcher.properties` in T2B benchmarks runner configuration
-   file [t2b.properties](config/t2b.properties).
+   file [t2b.properties](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent/config/t2b.properties)
+   .
 
-1. Run your Maven script with `test-2-bench` profile enabled:
+2. Run your Maven script with `test-2-bench` profile enabled:
 
    ```cmd
    mvn clean validate -f pom.xml -P test-2-bench 
@@ -371,10 +373,12 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
    **Note:** change system properties defined path values to match your project layout.
 
    **Note:** to run CyBench Launcher runner you'll need configuration file
-   [cybench-launcher.properties](config/cybench-launcher.properties). Put it somewhere in your project scope and bind it
-   to CyBench Launcher wrapper `com.gocypher.cybench.t2b.aop.benchmark.runner.CybenchRunnerWrapper` class
+   [cybench-launcher.properties](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent/config/cybench-launcher.properties)
+   . Put it somewhere in your project scope and bind it to CyBench Launcher
+   wrapper `com.gocypher.cybench.t2b.aop.benchmark.runner.CybenchRunnerWrapper` class
    argument `cfg=<YOUR_PROJECT_PATH>/cybench-launcher.properties` in T2B benchmarks runner configuration
-   file [t2b.properties](config/t2b.properties).
+   file [t2b.properties](https://github.com/K2NIO/gocypher-cybench-junit/tree/main/cybench-t2b-agent/config/t2b.properties)
+   .
 
 1. Run your Gradle script:
     * To run your project unit tests as benchmarks
