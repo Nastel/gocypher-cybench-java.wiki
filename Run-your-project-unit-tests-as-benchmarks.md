@@ -44,7 +44,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                        --add-opens=java.base/jdk.internal.loader=ALL-UNNAMED
                    </t2b.module.prop>
                </properties>
-           </profile>    
+           </profile>
            <!-- Profile to use JUnit4 tests launcher --> 
            <profile>
                <id>run-junit4</id>
@@ -87,7 +87,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                    <dependency>
                        <groupId>com.gocypher.cybench</groupId>
                        <artifactId>cybench-t2b-agent</artifactId>
-                       <version>1.0.6-SNAPSHOT</version>
+                       <version>1.0.7-SNAPSHOT</version>
                        <scope>test</scope>
                    </dependency>
                    <dependency>
@@ -222,7 +222,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
         repositories {
             mavenCentral()
             maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots' }
-        }     
+        }
         // ...
         // System properties to choose unit testing framework. JUnit5 is default
         ext {
@@ -243,7 +243,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
             testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1'
             testRuntimeOnly 'org.junit.platform:junit-platform-console-standalone:1.8.1'
             // T2B runtime dependency
-            t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0.6-SNAPSHOT'
+            t2b 'com.gocypher.cybench:cybench-t2b-agent:1.0.7-SNAPSHOT'
             // To have agent reference
             aspectj 'org.aspectj:aspectjweaver:1.9.7'
         }
@@ -256,7 +256,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
                project.sourceSets.test.runtimeClasspath,
                configurations.t2b
            )
-  
+
            if (JavaVersion.current().isJava9Compatible()) {
                 jvmArgs = [
                     "-javaagent:\"${configurations.aspectj.iterator().next()}\"",
@@ -324,7 +324,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
           testRuntimeOnly ("org.junit.jupiter:junit-jupiter-engine:5.8.1")
           testRuntimeOnly ("org.junit.platform:junit-platform-console-standalone:1.8.1")
           // T2B runtime dependency
-          t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0.6-SNAPSHOT")
+          t2b ("com.gocypher.cybench:cybench-t2b-agent:1.0.7-SNAPSHOT")
           // To have agent reference
           aspectj ("org.aspectj:aspectjweaver:1.9.7")
         }
@@ -332,7 +332,7 @@ See [cybench-t2b-agent](https://github.com/K2NIO/gocypher-cybench-junit/tree/mai
         val launcher = javaToolchains.launcherFor {
           languageVersion.set(JavaLanguageVersion.of(11))
         }
-  
+
         tasks {
           val runBenchmarksFromUnitTests by registering(JavaExec::class) {
             group = "cybench-t2b"
