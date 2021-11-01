@@ -564,3 +564,23 @@ Very similar to the previous command (and the `build.gradle` commands), you can 
 ```xml
 <comp.class.args>-S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench -R reports/ -m DELTA -s BETWEEN -t greater -r 5</comp.class.args>
 ```
+#### Exposed methods for scripting
+The list of exposed methods lives inside [ComparatorScriptBindings.js](https://github.com/K2NIO/gocypher-cybench-java/blob/ConfigAndVersionControl/gocypher-cybench-client/gocypher-cybench-comparator/src/main/resources/ComparatorScriptBindings.js). This `JavaScript` file binds methods that you call to internal Comparator methods. The script itself has comments for each method, detailing their purpose. A brief overview is also given below, taken from the Comparator's README:
+##### Accessing benchmarks stored in `JavaMaps`
+| Method Name | Parameter Types | Return Type | Description |
+| --- | --- | --- | --- |
+| `logComparison(logConfigs, benchmarkName, mode)` | `{Map<String, Object>, String, String}` (Map<String, Object is created in the background)| N/A | Enable logging for the comparison being made |
+| `getAllBenchmarks()` | N/A | `Map<String, Map<String, Map<String, List<Double>>>>` | Returns a map in the following format: ` <Benchmark Fingerprint : <Version : <Mode : <List of Scores in Test Order>>>>` |
+| `getBenchmarksByFingerPrint(benchmarkFingerprint)` | `{String}` | `Map<String, Map<String, List<Double>>>` | Returns a map in the following format, given the fingerprint passed: `<Version : <Mode : <List of Scores in Test Order>>>` |
+| `getBenchmarksByVersion(benchmarkFingerprint, version)` | `{String, String}` | `Map<String, List<Double>>` | Returns a map in the following format, given the fingerprint and version passed : `<Mode : <List of Scores in Test Order>>` |
+| `getBenchmarksByMode(benchmarkFingerprint, version, mode)` | `{String, String, String}` | `List<Double>` | Returns a list of scores in test order, given the fingerprint, version, and mode passed |
+
+* `logComparison` will allow you to receive more log output regarding what is being tested during comparison runs
+* `getAllBenchmarks`, `getBenchmarksByFingerprint`, `getBenchmarksByVersion`, `getBenchmarksByMode`, are different ways
+  to access the benchmarks stored in `Java Maps`
+* `compareDelta` and `compareSD` are compare methods you can call with your scores that run all calculations behind the
+  scenes and return Double values
+* `calculateDelta`, `calculateMean`, `calculateSD`, and `calculatePercentChange` are simple methods you can quickly
+  access for your own calculations and return `Double` values
+* `passAssertionDeviation`, `passAssertionPercentage`, and `passAssertionPositive` are assertion methods you can use to
+  return boolean values that represent pass/fail
