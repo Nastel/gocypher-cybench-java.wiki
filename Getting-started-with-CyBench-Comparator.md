@@ -570,7 +570,7 @@ The list of exposed methods lives inside [ComparatorScriptBindings.js](https://g
 These methods are used to access and fetch benchmark reports + their scores.
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `logComparison(logConfigs, benchmarkName, mode)` | `{Map<String, Object>, String, String}` (Map<String, Object is created in the background)| N/A | Enable logging for the comparison being made |
+| `logComparison(logConfigs, benchmarkName, mode)` | `Map<String, Object>, String, String` (Map<String, Object is created in the background)| N/A | Enable logging for the comparison being made |
 | `getAllBenchmarks()` | N/A | `Map<String, Map<String, Map<String, List<Double>>>>` | Returns a map in the following format: ` <Benchmark Fingerprint : <Version : <Mode : <List of Scores in Test Order>>>>` |
 | `getBenchmarksByFingerPrint(benchmarkFingerprint)` | `{String}` | `Map<String, Map<String, List<Double>>>` | Returns a map in the following format, given the fingerprint passed: `<Version : <Mode : <List of Scores in Test Order>>>` |
 | `getBenchmarksByVersion(benchmarkFingerprint, version)` | `{String, String}` | `Map<String, List<Double>>` | Returns a map in the following format, given the fingerprint and version passed : `<Mode : <List of Scores in Test Order>>` |
