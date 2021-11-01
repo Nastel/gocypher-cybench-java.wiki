@@ -269,8 +269,10 @@ Configuring `comparator.yaml` is crucial to get the most out of CyBench Comparat
 #### Configuration Variables
 * Configuration file: [comparator.yaml](https://github.com/K2NIO/gocypher-cybench-java/blob/f2b6d97f5e170afa9b8467ccabee3eb2e527733e/gocypher-cybench-client/gocypher-cybench-comparator/config/comparator.yaml)
 * Default location: `~/config`
- * The first two configurations are vital to fetching the previous benchmark scores correctly
-    * `reports:` The location of the CyBench reports folder for your repository  
+ * The first configuration is a `boolean` where you can decide if you want the build to fail (CI/CD pipeline failure) if there are benchmark comparisons that failed
+    * `failBuild:` can be set to `true` or `false`, where `true` would mean just one failed benchmark comparison will fail the build in your pipeline. `false` will allow the build to pass, even if benchmark comparison tests fail.
+ * The next two configurations are vital to fetching the previous benchmark scores correctly
+    * `reportPath:` The filepath of the CyBench reports folder for your repository OR filepath to a specific report you wish to run the Comparator on
       * If running the Comparator from the root of your project, `reports: "reports/"` shall suffice as reports are by default generated into `~/reports`
     * `token:` Set this to your CyBench Access token, specifically a 'query' one. You can generate an access token for your private workspace on the CyBench website. More details and a guide is provided [here](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-private-workspaces).
  * The following branches of `comparator.yaml` are used for configuring values exclusive to a certain package. i.e. If you'd like to test for change in Delta between the last benchmark for one package, and then test for change in average compared to ALL previous benchmarks in another package, you can! Multiple branches are defined by `compare.X` where `X` is any arbitrary name that you choose. While `compare.default` values should be changed to your liking, the name `compare.default` itself should **NOT** be adjusted.
@@ -335,7 +337,12 @@ A template `comparator.yaml` can be taken from this repository, and can/should b
 ```yaml
 ### Property File for Cybench Comparator Tool ###
 
-# reports = location of CyBench reports folder
+# failBuild = whether or not you want the build to fail (CI/CD pipeline failure) if there are benchmark comparison failures
+## Options {true, false} ##
+
+# reportPath = 
+    # location of CyBench reports folder (automatically takes the most recent report) 
+    # OR the location of the specific report you want to run Comparator on
 
 # token = CyBench Access Token with View Permissions
 ### Token can be found on the CyBench site by clicking on your username ###
@@ -354,28 +361,28 @@ A template `comparator.yaml` can be taken from this repository, and can/should b
 ## Options {within, between} ##
 ### {within} will compare all benchmarks within the benchmarked version ###
 ### if {between} is chosen, must specify {compareVersion} (will compare benchmarked version to the specified version) ###
-    ### add {compareVersion} to specify which version to compare to ###
+### add {compareVersion} to specify which version to compare to ###
 
 # range = {amount of values to compare against}
 ## Options {all, (#)} - can specify the word "all" to compare against all values or any number X to compare against previous X recorded scores ##
-    ### to compare against just the previous score within your version or the most recent score in another version, specify range '1' ###
-    ### otherwise the new score will be compared against the mean of the previous X values ###
+### to compare against just the previous score within your version or the most recent score in another version, specify range '1' ###
+### otherwise the new score will be compared against the mean of the previous X values ###
 
 # method = how benchmarks will be compared
 ## Options {delta, SD} ##
 ### if {SD} is chosen, must specify {deviationsAllowed} ###
-    ### {deviationsAllowed} = the amount of deviations you will allow your score to be away from the mean of the previous X values (X specified as {range}) ###
+### {deviationsAllowed} = the amount of deviations you will allow your score to be away from the mean of the previous X values (X specified as {range}) ###
 ### if {delta} is chosen, must specify {threshold} ###
-    # {threshold} = how to specify a passing benchmark 
-    ## Options {percent_change, greater} ##
-    ### {greater} will check to see if new score is simply greater than the compared to score ###
-    ### if {percent_change} is chosen, must specify {percentChangeAllowed} ###
-        ### {percentChangeAllowed} = percentage score should be within in order to pass ###
-        ### ex. 5% means the new score should be within 5% of the previous threshold ###
+# {threshold} = how to specify a passing benchmark 
+## Options {percent_change, greater} ##
+### {greater} will check to see if new score is simply greater than the compared to score ###
+### if {percent_change} is chosen, must specify {percentChangeAllowed} ###
+### {percentChangeAllowed} = percentage score should be within in order to pass ###
+### ex. 5% means the new score should be within 5% of the previous threshold ###
 
-
-reports: "C:/Users/MUSR/eclipse-workspace/myMavenProject/reports/" # <---- Location of '/reports' folder that contains generated CyBench reports
-token: "ws_874a4eb4-fzsa-48fb-pr58-g8lwa7820e132_query" # <---- Your CyBench Private Workspace Query Token (dummy token)
+failBuild: true
+reportPath: "C:/Users/MUSR/eclipse-workspace/myMavenProject/reports/" #<---- Location of '/reports' folder that contains generated CyBench reports
+token: "ws_874a4eb4-fzsa-48fb-pr58-g8lwa7820e132_query" #<---- Your CyBench Private Workspace Query Token (dummy token)
 
 compare.default:
     method: "DELTA"
@@ -469,7 +476,7 @@ When opting for the scripting approach to configuration, you have the ability to
 | -C, -config | N/A | An existing `comparator.yaml` config file | Allows you to forgo scripting and specify the path of a valid `comparator.yaml` configuration file | 
 | -S, -script | N/A | An existing `.js` script | Specify file path/name of the script | 
 | -T, -token | `token:` | An existing CyBench query access token | Specify your CyBench Workspace's query access token | 
-| -R, -report | `reports: ` | Path to folder containing CyBench generated reports, or a specific report | Specify a certain `.cybench` report, or a folder of them |
+| -R, -report | `reportPath: ` | Path to folder containing CyBench generated reports, or a specific report | Specify a certain `.cybench` report, or a folder of them |
 | -s, -scope | `scope:` | `WITHIN` or `BETWEEN` | Choose between comparing within current version, or between previous versions, when using `BETWEEN`, a specific version can be specified with (-v), otherwise defaults to the previous version |
 | -v, -version | `compareVersion:` | `PREVIOUS` or any specific version | Specify the version you'd like to compare to, previous is the immediate version prior to the tested version, e.g. a Benchmark with the version `2.0.2` compared to the `PREVIOUS` version will compare to `2.0.1`|
 | -r, -range | `range:` | `ALL` or any integer | Decide how many scores you'd like to compare the newest one to, `ALL` would be all values, `1` would be the previous score from the newest |
@@ -477,6 +484,7 @@ When opting for the scripting approach to configuration, you have the ability to
 | -d, -deviationsAllowed | `deviationsAllowed` | Any Double value | Used with assertions to check that the new score is within the given amount of deviations from the mean. (mean being calculated from the scores being compared to) |
 | -t, -threshold | `threshold:` | `GREATER` or `PERCENT_CHANGE` | Only used with the `DELTA` method. `GREATER` will compare raw scores, `PERCENT_CHANGE` is used to measure the percent change of the score in comparison to previous scores. |
 | -p, -percentChangeAllowed | `percentChangeAllowed:` | Any Double value | This argument is used when running assertions, makes sure your new score is within X percent of the previous scores you're comparing to |
+| -f, -failBuild | `failBuild` | N/A | This argument is unique in that you don't need to pass a value with it. Default value is `false`, meaning your build will **not** fail even if one more multiple benchmark comparison tests fail. By passing the (-f) flag, this value gets set to `true`, meaning your build **will** fail if even just one benchmark comparison test fails. | 
 
  
 
