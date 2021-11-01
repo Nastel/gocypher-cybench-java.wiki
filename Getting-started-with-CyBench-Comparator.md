@@ -264,7 +264,7 @@ The main difference between the two configuration approaches essentially boils d
 
 The other option is scripting the Comparator. The Comparator is capable of taking in and executing `JavaScript` files. Various Comparator methods have been exposed and bound, allowing you to call them within your script. This allows you to have a lot more control over the Comparator, and allows you to customize your own comparisons by using the exposed methods as building blocks. You can consider this scripting option as 'low-level'; while not as simple as configuring via `comparator.yaml`, the scripting option opens the opportunity of creativity and depth.
 
-### Configuring via `comparator.yaml`
+## Configuring via `comparator.yaml`
 Configuring `comparator.yaml` is crucial to get the most out of CyBench Comparator. Adjusting the file itself is simple and intuitive. The Comparator's README contains a lot of information on configuring `comparator.yaml`, and has been included below.
 #### Configuration Variables
 * Configuration file: [comparator.yaml](https://github.com/K2NIO/gocypher-cybench-java/blob/f2b6d97f5e170afa9b8467ccabee3eb2e527733e/gocypher-cybench-client/gocypher-cybench-comparator/config/comparator.yaml)
@@ -395,16 +395,24 @@ compare.A:
   #  percentage: "6"
   #  threshold: "percent_change"
 ```
-### Configuring via scripting
+## Configuring via scripting
 Deciding on going the scripting route can be a bit daunting initially, but will prove lucrative once you understand the syntax and what the Comparator expects. By creating your own scripts (or using our pre-built ones), you will execute Comparator methods that we have exposed directly, giving you a lot more control over what the Comparator is testing for. When using scripts, we give you control to fetch benchmark scores/data directly, access to the comparison methods, as well as access to the assertion methods. The Comparator's README has a plethora of information available, and can be viewed [here.](https://github.com/K2NIO/gocypher-cybench-java/blob/rework/gocypher-cybench-client/gocypher-cybench-comparator/README.md) Much of the information below has been taken or paraphrased from the Comparator README.
 
-Certain variables are required for the Comparator to work. When you use a custom script, these variables are already set for you. Benchmarks are fetched in the background immediately once configuration arguments are passed to the main class. Below is a list of variables accessible in the scripts:
-  * `myFingerprints` - an `ArrayList` that contains every method's unique CyBench fingerprint
-  * `myFingerprintsAndNames` - a `HashMap` that maps the aforementioned CyBench fingerprint to its corresponding method name
-  * `currentVersion` - a `String` that contains the most recent/highest version found throughout your benchmarks
-  * `previousVersion` - a `String` that contains the previous version to `currentVersion`, if a previous version exists
+Certain variables are required for the Comparator to work. When you use a custom script, these variables are already set for you. Benchmarks are fetched in the background immediately once configuration arguments are passed to the main class. Refer to the [exposed methods](#Exposed-methods-for-scripting) section to view accessible methods. Below is a list of variables accessible in the scripts:
+  * `myBenchmarks` - a Java `Map` of all the benchmarks from your report. `myBenchmarks` is a `Map<String, Map<String, Map<String, Double>>>` object, which maps to `<Benchmark Fingerprint: <Version : : <Mode : <Score>>>`
+  * `myFingerprints` - an `ArrayList<String>` that contains every method's unique CyBench fingerprints in your report. `
+  * `fingerprintsToNames` - a `HashMap` that maps the aforementioned CyBench fingerprints to its corresponding method's name
+  * `compareVersion` - a `String` that contains the previous version to `currentVersion`, if a previous version exists
   * `logConfigs` - a `HashMap` that contains configurables necessary for logging information; gets passed to `logComparison` method
-  * The previously described Comparison configurable variables (`method`, `scope`, `range`, etc.) are also accessible
+
+The configuration arguments you pass via command line or build instructions (see: [Script Configuration Args](#Script-Configuration-Args)) are also accessible:
+  * `method` - the comparison method to be used
+  * `scope` - comparing between or within versions
+  * `range` - the amount of scores to compare to
+  * `threshold` - specify what constitues a pass/fail in your test
+  * `percentChangeAllowed` - used with threshold `percent_change`, dictates how much percent change is allowed to pass/fail the test
+  * `deviationsAllowed` - used with `SD` `method` of comparison, amount of deviations allowed from the mean to pass/fail the test
+  * `compareVersion` - used when scope is `BETWEEN`, the version to compare to
 
 #### Example Script
 The example script below is our "Delta-BetweenVersions-PercentChange" script. You are encouraged to use this script, or any of the others in `~/scripts` on its own or as a template. This specific script can be found [here](https://github.com/K2NIO/gocypher-cybench-java/blob/rework/gocypher-cybench-client/gocypher-cybench-comparator/scripts/Delta-BetweenVersions-PercentChange.js).
@@ -575,6 +583,8 @@ These methods are used to access and fetch benchmark reports + their scores.
 | `getBenchmarksByFingerPrint(benchmarkFingerprint)` | `{String}` | `Map<String, Map<String, List<Double>>>` | Returns a map in the following format, given the fingerprint passed: `<Version : <Mode : <List of Scores in Test Order>>>` |
 | `getBenchmarksByVersion(benchmarkFingerprint, version)` | `{String, String}` | `Map<String, List<Double>>` | Returns a map in the following format, given the fingerprint and version passed : `<Mode : <List of Scores in Test Order>>` |
 | `getBenchmarksByMode(benchmarkFingerprint, version, mode)` | `{String, String, String}` | `List<Double>` | Returns a list of scores in test order, given the fingerprint, version, and mode passed |
+| `getCurrentVersion(fingerprint)` | `String` | `String` | Returns the current benchmarked version given the fingerprint passed | 
+| `getPreviousVersion(fingerprint)` | `String` | `String` | Returns the previous benchmarked version of the given fingerprint passed |
 ##### Compare methods
 These two methods are used to make comparisons between lists of scores
 | Method Name | Parameter Types | Return Type | Description |
