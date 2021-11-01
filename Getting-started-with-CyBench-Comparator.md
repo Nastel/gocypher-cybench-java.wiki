@@ -273,7 +273,7 @@ Configuring `comparator.yaml` is crucial to get the most out of CyBench Comparat
     * `failBuild:` can be set to `true` or `false`, where `true` would mean just one failed benchmark comparison will fail the build in your pipeline. `false` will allow the build to pass, even if benchmark comparison tests fail.
  * The next two configurations are vital to fetching the previous benchmark scores correctly
     * `reportPath:` The filepath of the CyBench reports folder for your repository OR filepath to a specific report you wish to run the Comparator on
-      * If running the Comparator from the root of your project, `reports: "reports/"` shall suffice as reports are by default generated into `~/reports`
+      * If running the Comparator from the root of your project, `reportPath: "reports/"` shall suffice as reports are by default generated into `~/reports`
     * `token:` Set this to your CyBench Access token, specifically a 'query' one. You can generate an access token for your private workspace on the CyBench website. More details and a guide is provided [here](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-private-workspaces).
  * The following branches of `comparator.yaml` are used for configuring values exclusive to a certain package. i.e. If you'd like to test for change in Delta between the last benchmark for one package, and then test for change in average compared to ALL previous benchmarks in another package, you can! Multiple branches are defined by `compare.X` where `X` is any arbitrary name that you choose. While `compare.default` values should be changed to your liking, the name `compare.default` itself should **NOT** be adjusted.
  * An example has been given below of setting up different packages
