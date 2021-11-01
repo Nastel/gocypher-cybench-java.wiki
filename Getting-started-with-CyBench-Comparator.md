@@ -491,7 +491,7 @@ When opting for the scripting approach to configuration, you have the ability to
 The Comparator can be ran as an executable `.jar` through the command line. When running the Comparator this way, you can configure the Comparator to your needs using the above commands. If you're not comfortable with passing all the configurations with flags in one line, you can simply use the `-C` flag to pass a `comparator.yaml` file that has the configurations you wish to use. Beyond that, every configurable for the Comparator can be passed along as arguments, even including your custom or our pre-built `JavaScript` scripts. Assuming you build the runnable `.jar` of Comparator according to this guide, you will have a `gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar`. You can rename this `.jar` file if you need. Below is an example of how to run this file:
 
 ```Batchfile
-java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench -R reports/ -m DELTA -s BETWEEN -v PREVIOUS -t greater -r 5
+java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -v PREVIOUS -t greater -r 5
 ```
 While it may seem a bit daunting, each part of the command can be broken down very easily according to the chart above. The most important/necessary flags are the capitalized ones, i.e. the script (-S), your CyBench workspace's query token (-T), and location of local CyBench reports (-R). **NOTE:** while not used in this context, the (-C) flag to point to a `comparator.yaml` is just as important, and if your `comparator.yaml` is filled in correctly, token and reports (along with all other configurables) will be taken from there. Below is an example of running the Comparator `.jar` file with just a filled in `comparator.yaml`
 
@@ -529,7 +529,7 @@ Setting `args` like this in your `build.gradle` is the exact same as the previou
 ```groovy
 args = [
         '-S Delta-BetweenVersions.js',
-        '-T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench',
+        '-T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query',
         '-R reports/',
         '-m DELTA',
         '-s BETWEEN',
@@ -552,7 +552,7 @@ task compareBenchmarks(type: JavaExec) {
     main = 'com.gocypher.cybench.CompareBenchmarks'
 	args = [
         '-S Delta-BetweenVersions.js',
-        '-T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench',
+        '-T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query',
         '-R reports/',
         '-m DELTA',
         '-s BETWEEN',
@@ -570,7 +570,7 @@ The process for Maven projects is very similar to Gradle, though instead of alte
 ```
 Very similar to the previous command (and the `build.gradle` commands), you can pass all the other configuration flags in this style:
 ```xml
-<comp.class.args>-S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench -R reports/ -m DELTA -s BETWEEN -t greater -r 5</comp.class.args>
+<comp.class.args>-S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -t greater -r 5</comp.class.args>
 ```
 #### Exposed methods for scripting
 The list of exposed methods lives inside [ComparatorScriptBindings.js](https://github.com/K2NIO/gocypher-cybench-java/blob/ConfigAndVersionControl/gocypher-cybench-client/gocypher-cybench-comparator/src/main/resources/ComparatorScriptBindings.js). This `JavaScript` file binds methods that you call to internal Comparator methods. The script itself has comments for each method, detailing their purpose. A brief overview is also given below, taken from the Comparator's README:
