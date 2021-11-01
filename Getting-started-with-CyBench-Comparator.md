@@ -449,7 +449,7 @@ Below is an excerpt of the Comparator's README file, which contains a walkthroug
 * Next come the comparisons and assertions
     * `logComparison(logConfigs, benchmarkName, mode);` calls a log method that takes your comparison configurables, the benchmarkName, and the mode currently being looped through in order to give you more log outputs 
     * `var percentChange = compareDelta(threshold, range, currentVersionScores.get(mode), previousVersionScores.get(mode));`
-      calls a `delta` compare method that has been defined by [exposed methods](#exposed-methods-for-use) mentioned
+      calls a `delta` compare method that has been defined by [exposed methods](#Exposed-methods-for-scripting) mentioned
       below
         * It compares the current version scores under a specific mode to the previous version scores under the same
           mode.
