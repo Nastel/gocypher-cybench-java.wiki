@@ -469,7 +469,8 @@ When opting for the scripting approach to configuration, you have the ability to
 | -S, -script | N/A | An existing `.js` script | Specify file path/name of the script | 
 | -T, -token | `token:` | An existing CyBench query access token | Specify your CyBench Workspace's query access token | 
 | -R, -report | `reports: ` | Path to folder containing CyBench generated reports, or a specific report | Specify a certain `.cybench` report, or a folder of them |
-| -s, -scope | `scope:` | `WITHIN` or `BETWEEN` | Choose between comparing within current version, or between previous versions |
+| -s, -scope | `scope:` | `WITHIN` or `BETWEEN` | Choose between comparing within current version, or between previous versions, when using `BETWEEN`, a specific version can be specified with (-v), otherwise defaults to the previous version |
+| -v, -version | `compareVersion:` | `PREVIOUS` or any specific version | Specify the version you'd like to compare to, previous is the immediate version prior to the tested version, e.g. a Benchmark with the version `2.0.2` compared to the `PREVIOUS` version will compare to `2.0.1`|
 | -r, -range | `range:` | `ALL` or any integer | Decide how many scores you'd like to compare the newest one to, `ALL` would be all values, `1` would be the previous score from the newest |
 | -m, -method | `method:` | `DELTA` or `SD` | Decide which method of comparison to use. `DELTA` will compare difference in score, and requires an additional flag, threshold (-t). `SD` will do comparisons regarding standard deviation. `SD` requires an additional flag as well, deviations allowed (-d) |
 | -d, -deviationsAllowed | `deviationsAllowed` | Any Double value | Used with assertions to check that the new score is within the given amount of deviations from the mean. (mean being calculated from the scores being compared to) |
@@ -482,9 +483,9 @@ When opting for the scripting approach to configuration, you have the ability to
 The Comparator can be ran as an executable `.jar` through the command line. When running the Comparator this way, you can configure the Comparator to your needs using the above commands. If you're not comfortable with passing all the configurations with flags in one line, you can simply use the `-C` flag to pass a `comparator.yaml` file that has the configurations you wish to use. Beyond that, every configurable for the Comparator can be passed along as arguments, even including your custom or our pre-built `JavaScript` scripts. Assuming you build the runnable `.jar` of Comparator according to this guide, you will have a `gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar`. You can rename this `.jar` file if you need. Below is an example of how to run this file:
 
 ```Batchfile
-java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench -R reports/ -m DELTA -s BETWEEN -t greater -r 5
+java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_bench -R reports/ -m DELTA -s BETWEEN -v PREVIOUS -t greater -r 5
 ```
-While it may seem a bit daunting, each part of the command can be broken down very easily according to the chart above. The most important/necessary flags are the capitalized ones, i.e. the script (-S), your CyBench workspace's query token (-T), and location of local CyBench reports (-R). **NOTE:** while not used in this context, the (-C) flag to point to a `comparator.yaml` is just as important, and if your `comparator.yaml` is filled in correctly, token and reports (along with all other configurables) will be taken from there. Below is an example of running the Comparator`.jar` file with just a filled in `comparator.yaml`
+While it may seem a bit daunting, each part of the command can be broken down very easily according to the chart above. The most important/necessary flags are the capitalized ones, i.e. the script (-S), your CyBench workspace's query token (-T), and location of local CyBench reports (-R). **NOTE:** while not used in this context, the (-C) flag to point to a `comparator.yaml` is just as important, and if your `comparator.yaml` is filled in correctly, token and reports (along with all other configurables) will be taken from there. Below is an example of running the Comparator `.jar` file with just a filled in `comparator.yaml`
 
 ```Batchfile
 java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -C config/comparator.yaml
@@ -524,6 +525,7 @@ args = [
         '-R reports/',
         '-m DELTA',
         '-s BETWEEN',
+        '-v PREVIOUS',
         '-t greater',
         '-r 5'
       ]
@@ -546,6 +548,7 @@ task compareBenchmarks(type: JavaExec) {
         '-R reports/',
         '-m DELTA',
         '-s BETWEEN',
+        '-v PREVIOUS',
         '-t greater',
         '-r 5'
       ]
