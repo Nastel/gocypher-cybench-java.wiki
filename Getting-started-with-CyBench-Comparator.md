@@ -567,6 +567,7 @@ Very similar to the previous command (and the `build.gradle` commands), you can 
 #### Exposed methods for scripting
 The list of exposed methods lives inside [ComparatorScriptBindings.js](https://github.com/K2NIO/gocypher-cybench-java/blob/ConfigAndVersionControl/gocypher-cybench-client/gocypher-cybench-comparator/src/main/resources/ComparatorScriptBindings.js). This `JavaScript` file binds methods that you call to internal Comparator methods. The script itself has comments for each method, detailing their purpose. A brief overview is also given below, taken from the Comparator's README:
 ##### Accessing benchmarks stored in `JavaMaps`
+These methods are used to access and fetch benchmark reports + their scores.
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
 | `logComparison(logConfigs, benchmarkName, mode)` | `{Map<String, Object>, String, String}` (Map<String, Object is created in the background)| N/A | Enable logging for the comparison being made |
@@ -574,13 +575,25 @@ The list of exposed methods lives inside [ComparatorScriptBindings.js](https://g
 | `getBenchmarksByFingerPrint(benchmarkFingerprint)` | `{String}` | `Map<String, Map<String, List<Double>>>` | Returns a map in the following format, given the fingerprint passed: `<Version : <Mode : <List of Scores in Test Order>>>` |
 | `getBenchmarksByVersion(benchmarkFingerprint, version)` | `{String, String}` | `Map<String, List<Double>>` | Returns a map in the following format, given the fingerprint and version passed : `<Mode : <List of Scores in Test Order>>` |
 | `getBenchmarksByMode(benchmarkFingerprint, version, mode)` | `{String, String, String}` | `List<Double>` | Returns a list of scores in test order, given the fingerprint, version, and mode passed |
+##### Compare methods
+These two methods are used to make comparisons between lists of scores
+| Method Name | Parameter Types | Return Type | Description |
+| --- | --- | --- | --- |
+| `compareDelta(threshold, range, currentVersionScores, compareVersionScores)` | `Comparisons.Threshold, String, List<Double>, List<Double> (optional)` | `Double` | Returns the change in value within/between versions |
+| `compareSD(range, currentVersionScores, compareVersionScores)` | `String, List<Double>, List<Double> (optional)` | `Double` | Returns the deviations from the mean of previous scores, within or between versions |
+##### Arithmetic methods
+The following functions perform basic arithmetic for your comparisons/logging
+| Method Name | Parameter Types | Return Type | Description |
+| --- | --- | --- | --- |
+| `calculateDelta(newScore, compareValue, threshold)` | `Double, Double, Comparisons.Threshold` | `Double` | Returns the change in value between two scores |
+| `calculateMean(scores)` | `List<Double>` | `Double` | Returns the average score given a list of scores |
+| `calculateSD(scores)` | `List<Double>` | `Double` | Returns the standard deviation of a list of scores | 
+| `calculatePercentChange(newScore, compareScore)` | `Double, Double` | `Double` | Returns the percent change from one score to another |
+##### Assertion methods
+The following assertion methods can be used to pass/fail your tests/build depending on certain factors
+| Method name | Parameter Types | Return Type | Description |
+| --- | --- | --- | --- |
+| `passAssertionDeviation(deviationsFromMean, deviationsAllowed)` | `Double, Double` | `boolean` | Returns true (pass) if your scores deviations from the mean is within the given deviations allowed, otherwise returns false (fail) |
+| `passAssertionPercentage(percentChange, percentageAllowed)` | `Double, Double` | `boolean` | Returns true (pass) if your scores change in percentage is within the given percentage allowed, otherwise returns false (fail) | 
+| `passAssertionPositive(val)` | `Double` | `boolean` | Returns true (pass) if the given value is greather than 0, otherwise returns false (fail) |
 
-* `logComparison` will allow you to receive more log output regarding what is being tested during comparison runs
-* `getAllBenchmarks`, `getBenchmarksByFingerprint`, `getBenchmarksByVersion`, `getBenchmarksByMode`, are different ways
-  to access the benchmarks stored in `Java Maps`
-* `compareDelta` and `compareSD` are compare methods you can call with your scores that run all calculations behind the
-  scenes and return Double values
-* `calculateDelta`, `calculateMean`, `calculateSD`, and `calculatePercentChange` are simple methods you can quickly
-  access for your own calculations and return `Double` values
-* `passAssertionDeviation`, `passAssertionPercentage`, and `passAssertionPositive` are assertion methods you can use to
-  return boolean values that represent pass/fail
