@@ -409,8 +409,8 @@ Certain variables are required for the Comparator to work. When you use a custom
   * `myBenchmarks` - a Java `Map` of all the benchmarks from your report. `myBenchmarks` is a `Map<String, Map<String, Map<String, Double>>>` object, which maps to `<Benchmark Fingerprint: <Version : : <Mode : <Score>>>`
   * `myFingerprints` - an `ArrayList<String>` that contains every method's unique CyBench fingerprints in your report. `
   * `fingerprintsToNames` - a `HashMap` that maps the aforementioned CyBench fingerprints to its corresponding method's name
-  * `compareVersion` - a `String` that contains the previous version to `currentVersion`, if a previous version exists
-  * `logConfigs` - a `HashMap` that contains configurables necessary for logging information; gets passed to `logComparison` method
+  * `compareVersion` - a `String` that contains the version you may have specified to compare to as a passed argument to the main class
+  * `logConfigs` - a `HashMap` that contains configurables necessary for logging information (contains most of the arguments passed to the main class); gets passed to `logComparison` method
 
 The configuration arguments you pass via command line or build instructions (see: [Script Configuration Args](#Script-Configuration-Args)) are also accessible:
   * `method` - the comparison method to be used
