@@ -248,7 +248,7 @@ If you've been following this guide, your `pom.xml` has an added profile for the
       <comp.java.home>${java.home}</comp.java.home>
       <comp.java.exec>"${comp.java.home}/bin/java"</comp.java.exec>
                 <comp.class>com.gocypher.cybench.CompareBenchmarks</comp.class>
-                <comp.class.args>cfg=config/comparator.yaml</comp.class.args> <!-- Make sure your configuration file is set correctly! -->
+                <comp.class.args>-C config/comparator.yaml</comp.class.args> <!-- Make sure your configuration file is set correctly! -->
 ```
 After making sure your `comparator.yaml` is set correctly, you can run your Maven build with the `compareBenchmarks` profile:
 ```batchfile
