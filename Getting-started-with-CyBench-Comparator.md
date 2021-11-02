@@ -65,7 +65,7 @@ task compareBenchmarks(type: JavaExec) {
     )
     main = 'com.gocypher.cybench.CompareBenchmarks'
     args = [
-        'cfg=config/comparator.yaml'
+        '-C config/comparator.yaml'
     ]
 }
 ```
@@ -111,7 +111,7 @@ tasks {
         )
 
         mainClass.set("com.gocypher.cybench.CompareBenchmarks")
-        args("cfg=config/comparator.yaml")
+        args("-C config/comparator.yaml")
     }
 }
 ```
