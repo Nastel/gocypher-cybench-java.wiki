@@ -611,7 +611,7 @@ These methods are used to access and fetch benchmark reports + their scores.
 These two methods are used to make comparisons between lists of scores
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `compareScores(currentVersionScores, compareVersionScores)` | `List<Double>, List<Double> (optional)` | `Double` | Generalized compare method, depending on compare method set (DELTA / SD), returns (change in value within/between versions OR deviations from mean within/between versions) |
+| `compareScores(currentVersionScores, compareVersionScores)` | `List<Double>, List<Double> (optional)` | `Double` | Generalized compare method (grabs data from passed command line args to determine what to do). Depending on compare method set (DELTA / SD), returns (change in value within/between versions OR deviations from mean within/between versions) |
 | `compareDelta(threshold, range, currentVersionScores, compareVersionScores)` | `Comparisons.Threshold, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the change in value within/between versions |
 | `compareSD(range, currentVersionScores, compareVersionScores)` | `String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the deviations from the mean of previous scores, within or between versions |
 ##### Arithmetic methods
@@ -626,7 +626,7 @@ The following functions perform basic arithmetic for your comparisons/logging
 The following assertion methods can be used to pass/fail your tests/build depending on certain factors
 | Method name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `passAssertion(val)` | `Double` | `boolean` | General assertion, depending on deviationsAllowed test, percentChangeAllowed test, or GREATER test, returns boolean representing a passed test |
+| `passAssertion(val)` | `Double` | `boolean` | General assertion (grabs data from passed command line args to determine what to do). Depending on deviationsAllowed test, percentChangeAllowed test, or GREATER test, returns boolean representing a passed test |
 | `passAssertionDeviation(deviationsFromMean, deviationsAllowed)` | `Double, Double` | `boolean` | Specific assertion, returns true (pass) if your scores deviations from the mean is within the given deviations allowed, otherwise returns false (fail) |
 | `passAssertionPercentage(percentChange, percentageAllowed)` | `Double, Double` | `boolean` | Specific assertion, returns true (pass) if your scores change in percentage is within the given percentage allowed, otherwise returns false (fail) | 
 | `passAssertionPositive(val)` | `Double` | `boolean` | Specific assertion, returns true (pass) if the given value is greather than 0, otherwise returns false (fail) |
