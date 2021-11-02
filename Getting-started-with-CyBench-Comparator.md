@@ -174,7 +174,7 @@ Similar to Gradle's `task`, you will need to add a `<profile>` to use the Compar
 				<comp.java.home>${java.home}</comp.java.home>
 				<comp.java.exec>"${comp.java.home}/bin/java"</comp.java.exec>
 				<comp.class>com.gocypher.cybench.CompareBenchmarks</comp.class>
-				<comp.class.args>cfg=config/comparator.yaml</comp.class.args>
+				<comp.class.args>-C config/comparator.yaml</comp.class.args>
 			</properties>
 			<build>
 				<plugins>
