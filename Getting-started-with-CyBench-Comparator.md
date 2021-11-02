@@ -407,10 +407,8 @@ Deciding on going the scripting route can be a bit daunting initially, but will 
 
 Certain variables are required for the Comparator to work. When you use a custom script, these variables are already set for you. Benchmarks are fetched in the background immediately once configuration arguments are passed to the main class. Refer to the [exposed methods](#Exposed-methods-for-scripting) section to view accessible methods. Below is a list of variables accessible in the scripts:
   * `myBenchmarks` - a Java `Map` of all the benchmarks from your report. `myBenchmarks` is a `Map<String, Map<String, Map<String, Double>>>` object, which maps to `<Benchmark Fingerprint: <Version : : <Mode : <Score>>>`
-  * `myFingerprints` - an `ArrayList<String>` that contains every method's unique CyBench fingerprints in your report. `
+  * `myFingerprints` - an `ArrayList<String>` that contains every method's unique CyBench fingerprints in your report.
   * `fingerprintsToNames` - a `HashMap` that maps the aforementioned CyBench fingerprints to its corresponding method's name
-  * `compareVersion` - a `String` that contains the version you may have specified to compare to as a passed argument to the main class
-  * `logConfigs` - a `HashMap` that contains configurables necessary for logging information (contains most of the arguments passed to the main class); gets passed to `logComparison` method
 
 The configuration arguments you pass via command line or build instructions (see: [Script Configuration Args](#Script-Configuration-Args)) are also accessible:
   * `method` - the comparison method to be used
@@ -424,23 +422,28 @@ The configuration arguments you pass via command line or build instructions (see
 #### Example Script
 The example script below is our "Delta-BetweenVersions-PercentChange" script. You are encouraged to use this script, or any of the others in `~/scripts` on its own or as a template. This specific script can be found [here](https://github.com/K2NIO/gocypher-cybench-java/blob/ConfigAndVersionControl/gocypher-cybench-client/gocypher-cybench-comparator/scripts/Delta-BetweenVersions-PercentChange.js).
 ```javascript
-forEach.call(myFingerprints, function (fingerprint) {
-	var currentVersion = getCurrentVersion(fingerprint);
-	var benchmarkName = fingerprintsToNames.get(fingerprint);
-	var benchmarkedModes = new ArrayList(myBenchmarks.get(fingerprint).get(currentVersion).keySet());
+// EXAMPLE ARGS PASSED VIA COMMAND LINE
+// -F -S scripts/SD-BetweenVersions.js -T ws_0a1evpqm-scv3-g43c-h3x2-f0pqm79f2d39_query -R reports/ -s BETWEEN -v PREVIOUS -r 1 -m DELTA -t PERCENT_CHANGE -p 10 
 
-	// loop through the modes tested within the current version of the fingerprint (current version = version benchmarked with)
-	forEach.call(benchmarkedModes, function (mode) {
-		currentVersionScores = getBenchmarksByMode(fingerprint, currentVersion, mode);
-		compareVersionScores = getBenchmarksByMode(fingerprint, compareVersion, mode);
-		
-		// check to make sure there are benchmarks to compare to 
-		if (compareVersionScores != null) {
-			logComparison(logConfigs, benchmarkName, mode);
-			var percentChange = compareDelta(threshold, range, currentVersionScores, compareVersionScores);
-			var pass = passAssertionPercentage(percentChange, percentChangeAllowed);
-		}
-	});
+
+// loop through the fingerprints in my report
+forEach.call(myFingerprints, function (fingerprint) {
+    var currentVersion = getCurrentVersion(fingerprint);
+    var benchmarkName = fingerprintsToNames.get(fingerprint);
+    var benchmarkedModes = getRecentlyBenchmarkedModes(fingerprint, currentVersion);
+
+    // loop through the modes tested within the current version of the fingerprint (current version = version benchmarked with)
+    forEach.call(benchmarkedModes, function (mode) {
+        currentVersionScores = getBenchmarksByMode(fingerprint, currentVersion, mode);
+        compareVersionScores = getBenchmarksByMode(fingerprint, compareVersion, mode);
+
+        // check to make sure there are benchmarks to compare to
+        if (compareVersionScores != null) {
+            logComparison(benchmarkName, mode);
+            var percentChange = compareScores(currentVersionScores, compareVersionScores);
+            var pass = passAssertion(percentChange);
+        }
+    });
 });
 ```
 Detailed below is a walkthrough of the script above, explaining what each line of code means, and what is happening in the background as you execute the script.
@@ -448,25 +451,42 @@ Detailed below is a walkthrough of the script above, explaining what each line o
 #### Template Walkthrough
             
 * First, we loop through the fingerprints for each report
-    * `getCurrentVersion(fingerprint)` is called first to establish the current version and set it to a variable `currentVersion`. The variable `fingerprint` is automatically set for you in the background.
-    * The next line sets `benchmarkName` to the method name corresponding to the given fingerprint, it reads from the `fingerprintsToNames` HashMap.
-    * After that, we create an ArrayList `benchmarkedModes`, which stores the modes benchmarked. This ArrayList is populated by accessing the mode keySet of variable `myBenchmarks`, by specifying the `fingerprint` and `currentVersion`. 
-    * **NOTE:** `fingerprint` and `myBenchmarks` are automatically defined for you, you do not have to set them manually. 
+    * `getCurrentVersion(fingerprint)` is called first to establish the current version and set it to a
+      variable `currentVersion`. The variable `fingerprint` is automatically set for you in the background.
+    * The next line sets `benchmarkName` to the method name corresponding to the given fingerprint, it reads from
+      the `fingerprintsToNames` HashMap.
+    * After that, we call a function `getRecentlyBenchmarkedModes` that grabs an ArrayList `benchmarkedModes`, which contains the modes benchmarked by the specific fingerprint in the recent report.
+    * **NOTE:** `myBenchmarks` is automatically defined for you, you do not have to set it
+      manually.
 * After these variables are set, another loop is ran that cycles through the modes tested within the current version
-    * Two `List<Double>` objects are created, `currentVersionScores` and `compareVersionScores`. These lists of scores get populated via multiple calls of `getBenchmarksByMode(fingerprint, currentVersion/compareVersion, mode)`
-    * **NOTE:** While `currentVersion` is set within the script, `compareVersion` has to be passed via arguments. The default compare version is the previous version of `currentVersion`. You can pass the compare version with the (-v) flag. 
+    * Two `List<Double>` objects are created, `currentVersionScores` and `compareVersionScores`. These lists of scores
+      get populated via multiple calls of `getBenchmarksByMode(fingerprint, currentVersion/compareVersion, mode)`
+    * **NOTE:** While `currentVersion` is set within the script, `compareVersion` has to be passed via arguments. The
+      default compare version is the previous version of `currentVersion`. You can pass the compare version with the (
+      -v) flag.
 * Next come the comparisons and assertions
-    *  First, a check is made to ensure that compareVersionScores was populated with at least one score, so a comparison can be made
-    * `logComparison(logConfigs, benchmarkName, mode);` calls a log method that takes your comparison configurables, the benchmarkName, and the mode currently being looped through in order to give you more log outputs
-    * `var percentChange = compareDelta(threshold, range, currentVersionScores, compareVersionScores);`
-      calls a `delta` compare method that has been defined by [exposed methods](#Exposed-methods-for-scripting) mentioned
+    * First, a check is made to ensure that compareVersionScores was populated with at least one score, so a comparison
+      can be made
+    * `logComparison(benchmarkName, mode);` calls a log method that takes the
+      benchmarkName and the mode currently being looped through in order to give you more log outputs
+    * `var percentChange = compareScores(currentVersionScores, compareVersionScores);`
+      calls a generalized compare method that has been defined by [exposed methods](#exposed-methods-for-use) mentioned
       below
         * It compares the current version scores under a specific mode to the previous version scores under the same
           mode. (`currentVersionScores`, `compareVersionScores`)
-        * Threshold ('threshold') is an argument that is passed, similar to `compareVersion`. It is passed via the (-t) flag. In this example, threshold was set to `percent_change` which will allow the test to pass even if it performs slower, as long as it is within a given `percentChangeAllowed` (-p)
-        * Range (`range`) is an argument that is passed, similar to `compareVersion`. It is passed via the (-r) flag. The default range is `1` which means in this example, we are looking at the last (most recent) value of `currentVersionScores` and comparing it to the most recent score in `compareVersionScores`
-    * `var pass = passAssertionPercentage(percentChange, percentChangeAllowed);` calls an assertion method that checks to see if the calculated `percent_change` is within the `percentChangeAllowed` (-p) specified by you. `percentChangeAllowed` is another argument that you pass through the command line.
-* **NOTE:** As a reminder, a table of [passable arguments](#Script-Configuration-Args) and [exposed methods](#Exposed-methods-for-scripting) can be found below in their corresponding sections.
+        * Method, threshold, and range are all gathered from the flags you passed via the command line (for this generalized compare method)
+        * Method (`method`) is passed via the (-m) flag. In this example, method was set to `DELTA` which will allow the DELTA comparison to run.
+        * Threshold ('threshold') is passed via the (-t)
+          flag. In this example, threshold was set to `PERCENT_CHANGE` which will allow the test to pass even if it
+          performs slower, as long as it is within a given `percentChangeAllowed` (-p)
+        * Range (`range`) is passed via the (-r) flag.
+          The range is `1` which means in this example, we are looking at the last (most recent) value
+          of `currentVersionScores` and comparing it to the most recent score in `compareVersionScores`
+    * `var pass = passAssertion(percentChange);` calls a generalized assertion method that checks
+      to see if the calculated `percent_change` is within the `percentChangeAllowed` (-p) specified by
+      you. `percentChangeAllowed` is another argument that you pass through the command line.
+* **NOTE:** As a reminder, a table of [passable arguments](#configuration-args)
+  and [exposed methods](#exposed-methods-for-use) can be found below in their corresponding sections.
 
 #### Script Configuration Args
 When opting for the scripting approach to configuration, you have the ability to directly pass configuration arguments. This is done in two ways: either through command line, or modifying your build instructions file (`pom.xml` or `build.gradle(.kts)`). Information for both methods of passing configuration arguments are detailed below the chart.
@@ -579,19 +599,21 @@ The list of exposed methods lives inside [ComparatorScriptBindings.js](https://g
 These methods are used to access and fetch benchmark reports + their scores.
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `logComparison(logConfigs, benchmarkName, mode)` | `Map<String, Object>, String, String` (Map<String, Object is created in the background)| N/A | Enable logging for the comparison being made |
+| `logComparison(benchmarkName, mode)` | `String, String` | N/A | Enable logging for the comparison being made |
 | `getAllBenchmarks()` | N/A | `Map<String, Map<String, Map<String, List<Double>>>>` | Returns a map in the following format: ` <Benchmark Fingerprint : <Version : <Mode : <List of Scores in Test Order>>>>` |
 | `getBenchmarksByFingerPrint(benchmarkFingerprint)` | `{String}` | `Map<String, Map<String, List<Double>>>` | Returns a map in the following format, given the fingerprint passed: `<Version : <Mode : <List of Scores in Test Order>>>` |
 | `getBenchmarksByVersion(benchmarkFingerprint, version)` | `{String, String}` | `Map<String, List<Double>>` | Returns a map in the following format, given the fingerprint and version passed : `<Mode : <List of Scores in Test Order>>` |
 | `getBenchmarksByMode(benchmarkFingerprint, version, mode)` | `{String, String, String}` | `List<Double>` | Returns a list of scores in test order, given the fingerprint, version, and mode passed |
+| `getRecentlyBenchmarkedModes(benchmarkFingerprint, currentVersion)` | `{String, String}` | `List<String>` | Returns all the recently benchmarked modes within the current report by the passed fingerprint |
 | `getCurrentVersion(fingerprint)` | `String` | `String` | Returns the current benchmarked version given the fingerprint passed | 
 | `getPreviousVersion(fingerprint)` | `String` | `String` | Returns the previous benchmarked version of the given fingerprint passed |
 ##### Compare methods
 These two methods are used to make comparisons between lists of scores
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `compareDelta(threshold, range, currentVersionScores, compareVersionScores)` | `Comparisons.Threshold, String, List<Double>, List<Double> (optional)` | `Double` | Returns the change in value within/between versions |
-| `compareSD(range, currentVersionScores, compareVersionScores)` | `String, List<Double>, List<Double> (optional)` | `Double` | Returns the deviations from the mean of previous scores, within or between versions |
+| `compareScores(currentVersionScores, compareVersionScores)` | `List<Double>, List<Double> (optional)` | `Double` | Generalized compare method, depending on compare method set (DELTA / SD), returns (change in value within/between versions OR deviations from mean within/between versions) |
+| `compareDelta(threshold, range, currentVersionScores, compareVersionScores)` | `Comparisons.Threshold, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the change in value within/between versions |
+| `compareSD(range, currentVersionScores, compareVersionScores)` | `String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the deviations from the mean of previous scores, within or between versions |
 ##### Arithmetic methods
 The following functions perform basic arithmetic for your comparisons/logging
 | Method Name | Parameter Types | Return Type | Description |
@@ -604,7 +626,8 @@ The following functions perform basic arithmetic for your comparisons/logging
 The following assertion methods can be used to pass/fail your tests/build depending on certain factors
 | Method name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `passAssertionDeviation(deviationsFromMean, deviationsAllowed)` | `Double, Double` | `boolean` | Returns true (pass) if your scores deviations from the mean is within the given deviations allowed, otherwise returns false (fail) |
-| `passAssertionPercentage(percentChange, percentageAllowed)` | `Double, Double` | `boolean` | Returns true (pass) if your scores change in percentage is within the given percentage allowed, otherwise returns false (fail) | 
-| `passAssertionPositive(val)` | `Double` | `boolean` | Returns true (pass) if the given value is greather than 0, otherwise returns false (fail) |
+| `passAssertion(val)` | `Double` | `boolean` | General assertion, depending on deviationsAllowed test, percentChangeAllowed test, or GREATER test, returns boolean representing a passed test |
+| `passAssertionDeviation(deviationsFromMean, deviationsAllowed)` | `Double, Double` | `boolean` | Specific assertion, returns true (pass) if your scores deviations from the mean is within the given deviations allowed, otherwise returns false (fail) |
+| `passAssertionPercentage(percentChange, percentageAllowed)` | `Double, Double` | `boolean` | Specific assertion, returns true (pass) if your scores change in percentage is within the given percentage allowed, otherwise returns false (fail) | 
+| `passAssertionPositive(val)` | `Double` | `boolean` | Specific assertion, returns true (pass) if the given value is greather than 0, otherwise returns false (fail) |
 
