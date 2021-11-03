@@ -423,7 +423,7 @@ The configuration arguments you pass via command line or build instructions (see
 The example script below is our "Delta-BetweenVersions-PercentChange" script. You are encouraged to use this script, or any of the others in `~/scripts` on its own or as a template. This specific script can be found [here](https://github.com/K2NIO/gocypher-cybench-java/blob/ConfigAndVersionControl/gocypher-cybench-client/gocypher-cybench-comparator/scripts/Delta-BetweenVersions-PercentChange.js).
 ```javascript
 // EXAMPLE ARGS PASSED VIA COMMAND LINE
-// -F -S scripts/SD-BetweenVersions.js -T ws_0a1evpqm-scv3-g43c-h3x2-f0pqm79f2d39_query -R reports/ -s BETWEEN -v PREVIOUS -r 1 -m DELTA -t PERCENT_CHANGE -p 10 
+// -F -S scripts/SD-BetweenVersions.js -T ws_0a1evpqm-scv3-g43c-h3x2-f0pqm79f2d39_query -R reports/ -s BETWEEN -v PREVIOUS -r ALL -m DELTA -t PERCENT_CHANGE -p 10 
 
 
 // loop through the fingerprints in my report
@@ -439,9 +439,7 @@ forEach.call(myFingerprints, function (fingerprint) {
 
         // check to make sure there are benchmarks to compare to
         if (compareVersionScores != null) {
-            logComparison(benchmarkName, mode);
-            var percentChange = compareScores(currentVersionScores, compareVersionScores);
-            var pass = passAssertion(percentChange);
+            var percentChange = compareScores(benchmarkName, currentVersion, mode, currentVersionScores, compareVersionScores);
         }
     });
 });
@@ -469,7 +467,7 @@ Detailed below is a walkthrough of the script above, explaining what each line o
       can be made
     * `logComparison(benchmarkName, mode);` calls a log method that takes the
       benchmarkName and the mode currently being looped through in order to give you more log outputs
-    * `var percentChange = compareScores(currentVersionScores, compareVersionScores);`
+    * `var percentChange = compareScores(benchmarkName, currentVersion, mode, currentVersionScores, compareVersionScores);`
       calls a generalized compare method that has been defined by [exposed methods](#exposed-methods-for-use) mentioned
       below
         * It compares the current version scores under a specific mode to the previous version scores under the same
@@ -482,9 +480,6 @@ Detailed below is a walkthrough of the script above, explaining what each line o
         * Range (`range`) is passed via the (-r) flag.
           The range is `1` which means in this example, we are looking at the last (most recent) value
           of `currentVersionScores` and comparing it to the most recent score in `compareVersionScores`
-    * `var pass = passAssertion(percentChange);` calls a generalized assertion method that checks
-      to see if the calculated `percent_change` is within the `percentChangeAllowed` (-p) specified by
-      you. `percentChangeAllowed` is another argument that you pass through the command line.
 * **NOTE:** As a reminder, a table of [passable arguments](#configuration-args)
   and [exposed methods](#exposed-methods-for-use) can be found below in their corresponding sections.
 
@@ -599,7 +594,6 @@ The list of exposed methods lives inside [ComparatorScriptBindings.js](https://g
 These methods are used to access and fetch benchmark reports + their scores.
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `logComparison(benchmarkName, mode)` | `String, String` | N/A | Enable logging for the comparison being made |
 | `getAllBenchmarks()` | N/A | `Map<String, Map<String, Map<String, List<Double>>>>` | Returns a map in the following format: ` <Benchmark Fingerprint : <Version : <Mode : <List of Scores in Test Order>>>>` |
 | `getBenchmarksByFingerPrint(benchmarkFingerprint)` | `{String}` | `Map<String, Map<String, List<Double>>>` | Returns a map in the following format, given the fingerprint passed: `<Version : <Mode : <List of Scores in Test Order>>>` |
 | `getBenchmarksByVersion(benchmarkFingerprint, version)` | `{String, String}` | `Map<String, List<Double>>` | Returns a map in the following format, given the fingerprint and version passed : `<Mode : <List of Scores in Test Order>>` |
@@ -611,9 +605,9 @@ These methods are used to access and fetch benchmark reports + their scores.
 These two methods are used to make comparisons between lists of scores
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `compareScores(currentVersionScores, compareVersionScores)` | `List<Double>, List<Double> (optional)` | `Double` | Generalized compare method (grabs data from passed command line args to determine what to do). Depending on compare method set (DELTA / SD), returns (change in value within/between versions OR deviations from mean within/between versions) |
-| `compareDelta(threshold, range, currentVersionScores, compareVersionScores)` | `Comparisons.Threshold, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the change in value within/between versions |
-| `compareSD(range, currentVersionScores, compareVersionScores)` | `String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the deviations from the mean of previous scores, within or between versions |
+| `compareScores(benchmarkName, benchmarkVersion, benchmarkMode, currentVersionScores, compareVersionScores)` | `String, String, String, List<Double>, List<Double> (optional)` | `Double` | Generalized compare method (grabs data from passed command line args to determine what to do). Depending on compare method set (DELTA / SD), returns (change in value within/between versions OR deviations from mean within/between versions) |
+| `compareDelta(benchmarkName, benchmarkVersion, benchmarkMode, threshold, range, currentVersionScores, compareVersionScores)` | `String, String, String, Comparisons.Threshold, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the change in value within/between versions |
+| `compareSD(benchmarkName, benchmarkVersion, benchmarkMode, range, currentVersionScores, compareVersionScores)` | `String, String, String, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the deviations from the mean of previous scores, within or between versions |
 ##### Arithmetic methods
 The following functions perform basic arithmetic for your comparisons/logging
 | Method Name | Parameter Types | Return Type | Description |
