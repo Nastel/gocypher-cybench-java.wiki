@@ -423,7 +423,7 @@ The configuration arguments you pass via command line or build instructions (see
 The example script below is our "Delta-BetweenVersions-PercentChange" script. You are encouraged to use this script, or any of the others in `~/scripts` on its own or as a template. This specific script can be found [here](https://github.com/K2NIO/gocypher-cybench-java/blob/ConfigAndVersionControl/gocypher-cybench-client/gocypher-cybench-comparator/scripts/Delta-BetweenVersions-PercentChange.js).
 ```javascript
 // EXAMPLE ARGS PASSED VIA COMMAND LINE
-// -F -S scripts/SD-BetweenVersions.js -T ws_0a1evpqm-scv3-g43c-h3x2-f0pqm79f2d39_query -R reports/ -s BETWEEN -v PREVIOUS -r ALL -m DELTA -t PERCENT_CHANGE -p 10 
+// -F -S scripts/Delta-BetweenVersions-PercentChange.js -T ws_0a1evpqm-scv3-g43c-h3x2-f0pqm79f2d39_query -R reports/ -s BETWEEN -v PREVIOUS -r ALL -m DELTA -t PERCENT_CHANGE -p 10 
 
 
 // loop through the fingerprints in my report
@@ -437,10 +437,7 @@ forEach.call(myFingerprints, function (fingerprint) {
         currentVersionScores = getBenchmarksByMode(fingerprint, currentVersion, mode);
         compareVersionScores = getBenchmarksByMode(fingerprint, compareVersion, mode);
 
-        // check to make sure there are benchmarks to compare to
-        if (compareVersionScores != null) {
-            var percentChange = compareScores(benchmarkName, currentVersion, mode, currentVersionScores, compareVersionScores);
-        }
+        var percentChange = compareScores(benchmarkName, currentVersion, mode, currentVersionScores, compareVersionScores);
     });
 });
 ```
@@ -463,10 +460,6 @@ Detailed below is a walkthrough of the script above, explaining what each line o
       default compare version is the previous version of `currentVersion`. You can pass the compare version with the (
       -v) flag.
 * Next come the comparisons and assertions
-    * First, a check is made to ensure that compareVersionScores was populated with at least one score, so a comparison
-      can be made
-    * `logComparison(benchmarkName, mode);` calls a log method that takes the
-      benchmarkName and the mode currently being looped through in order to give you more log outputs
     * `var percentChange = compareScores(benchmarkName, currentVersion, mode, currentVersionScores, compareVersionScores);`
       calls a generalized compare method that has been defined by [exposed methods](#exposed-methods-for-use) mentioned
       below
