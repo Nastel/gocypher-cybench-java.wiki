@@ -606,7 +606,7 @@ These two methods are used to make comparisons between lists of scores
 The following functions perform basic arithmetic for your comparisons/logging
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `calculateDelta(newScore, compareValue, threshold)` | `Double, Double, Comparisons.Threshold` | `Double` | Returns the change in value between two scores |
+| `calculateDelta(newScore, compareValue)` | `Double, Double` | `Double` | Returns the change in value between two scores |
 | `calculateMean(scores)` | `List<Double>` | `Double` | Returns the average score given a list of scores |
 | `calculateSD(scores)` | `List<Double>` | `Double` | Returns the standard deviation of a list of scores | 
 | `calculatePercentChange(newScore, compareScore)` | `Double, Double` | `Double` | Returns the percent change from one score to another |
