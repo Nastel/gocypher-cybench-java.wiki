@@ -599,7 +599,8 @@ These two methods are used to make comparisons between lists of scores
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
 | `compareScores(benchmarkName, benchmarkVersion, benchmarkMode, currentVersionScores, compareVersionScores)` | `String, String, String, List<Double>, List<Double> (optional)` | `Double` | Generalized compare method (grabs data from passed command line args to determine what to do). Depending on compare method set (DELTA / SD), returns (change in value within/between versions OR deviations from mean within/between versions) |
-| `compareDelta(benchmarkName, benchmarkVersion, benchmarkMode, threshold, range, currentVersionScores, compareVersionScores)` | `String, String, String, Comparisons.Threshold, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the change in value within/between versions |
+| `compareDelta(benchmarkName, benchmarkVersion, benchmarkMode, range, currentVersionScores, compareVersionScores)` | `String, String, String, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the change in value within/between versions |
+| `compareDeltaPercentChange(benchmarkName, benchmarkVersion, benchmarkMode, range, percentChangeAllowed, currentVersionScores, compareVersionScores)` | `String, String, String, String, Double, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the percent change in value within/between versions |
 | `compareSD(benchmarkName, benchmarkVersion, benchmarkMode, range, currentVersionScores, compareVersionScores)` | `String, String, String, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the deviations from the mean of previous scores, within or between versions |
 ##### Arithmetic methods
 The following functions perform basic arithmetic for your comparisons/logging
