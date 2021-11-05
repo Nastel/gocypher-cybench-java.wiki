@@ -271,7 +271,7 @@ For different run configurations, refer to [running the comparator](#running-the
 ```jenkinsfile
 stage('Benchmark') {
             steps {
-                bat 'gradle :testCompare'
+                bat 'gradle :compareBenchmarks'
             }
         }
 ```
@@ -280,7 +280,7 @@ stage('Benchmark') {
 ```jenkinsfile
 stage('Benchmark') {
             steps {
-                sh 'gradle :testCompare'
+                sh 'gradle :compareBenchmarks'
             }
         }
 ```
