@@ -269,7 +269,7 @@ For different run configurations, refer to [running the comparator](#running-the
 
 ### Windows
 ```jenkinsfile
-stage('Benchmark') {
+stage('Compare Benchmarks') {
             steps {
                 bat 'gradle :compareBenchmarks'
             }
@@ -278,7 +278,7 @@ stage('Benchmark') {
 
 ### Linux
 ```jenkinsfile
-stage('Benchmark') {
+stage('Compare Benchmarks') {
             steps {
                 sh 'gradle :compareBenchmarks'
             }
