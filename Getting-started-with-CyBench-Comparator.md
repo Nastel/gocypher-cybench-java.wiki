@@ -232,6 +232,7 @@ Similar to Gradle's `task`, you will need to add a `<profile>` to use the Compar
 ```
 ## Running the Comparator
 Once the Comparator is added to your build instructions, it is easily executed in both Maven and Gradle projects.
+
 ### Running the Comparator (Gradle)
 Assuming you referenced the given `build.gradle` in this guide, you'll have set the comparator task to `compareBenchmarks`. You can call this task explicitly during your build, example below:
 ```batchfile
@@ -254,6 +255,36 @@ After making sure your `comparator.yaml` is set correctly, you can run your Mave
 ```batchfile
 mvn clean verify -f pom.xml -P compareBenchmarks
 ```
+
+### Running the Comparator (Java .jar)
+Refer to [command line args](#script-configuration-args) for more specifics on the types of arguments you can pass to Comparator.   
+***Note***: most arguments are only passed if you are using custom JavaScripts for comparison configuration. Otherwise, most arguments are supplied within your YAML configuration file (with the exception of the -C flag that points to the file itself). Example below. See (comparator configurations)[#configuring-the-comparator] for more inforamtion.
+```Batchfile
+java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -C config/comparator.yaml
+``` 
+
+## Adding Comparator to Jenkins
+Comparator has the ability to fail a Jenkins build in the case of comparison failures. Just add a Jenkins stage with a Comparator run command for your appropriate operating system.  
+For different run configurations, refer to [running the comparator](#running-the-comparator). 
+
+### Windows
+```jenkinsfile
+stage('Benchmark') {
+            steps {
+                bat 'gradle :testCompare'
+            }
+        }
+```
+
+### Linux
+```jenkinsfile
+stage('Benchmark') {
+            steps {
+                sh 'gradle :testCompare'
+            }
+        }
+```
+
 ## Configuring the Comparator
 To adjust the Comparator to your needs, you are encouraged to tweak and modify the configurations. Without setting up one of these configurations, all your comparisons will be ran at default values. It's important to understand what these configurations mean (how to change them, what you can change them to, etc.) to get the most out of Comparator, and thus your project as a whole. As of now, there are two different ways to configure the Comparator:
  * Manually creating/editing the template `comparator.yaml` [(found here)](https://github.com/K2NIO/gocypher-cybench-java/blob/f2b6d97f5e170afa9b8467ccabee3eb2e527733e/gocypher-cybench-client/gocypher-cybench-comparator/config/comparator.yaml)
