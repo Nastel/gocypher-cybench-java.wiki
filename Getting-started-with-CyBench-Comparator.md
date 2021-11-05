@@ -258,7 +258,7 @@ mvn clean verify -f pom.xml -P compareBenchmarks
 
 ### Running the Comparator (Java .jar)
 Refer to [command line args](#script-configuration-args) for more specifics on the types of arguments you can pass to Comparator.   
-***Note***: most arguments are only passed if you are using custom JavaScripts for comparison configuration. Otherwise, most arguments are supplied within your YAML configuration file (with the exception of the -C flag that points to the file itself). Example below. See (comparator configurations)[#configuring-the-comparator] for more inforamtion.
+***Note***: most arguments are only passed if you are using custom JavaScripts for comparison configuration. Otherwise, most arguments are supplied within your YAML configuration file (with the exception of the -C flag that points to the file itself). Example below. See [comparator configuration](#configuring-the-comparator) for more inforamtion.
 ```Batchfile
 java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -C config/comparator.yaml
 ``` 
