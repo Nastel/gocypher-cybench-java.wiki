@@ -320,7 +320,7 @@ compare.A:
     method: "SD"
     package: "calctest.ClockTest"
     scope: "WITHIN"
-    threshold: "percent_change"
+    threshold: "PERCENT_CHANGE"
     percentChangeAllowed: "15"
 ```
 In the above example, the package `calctest.ClockTest` and all its benchmarks will test for a percent change of no less than -15% or better, it'll also compare all previous benchmarks for this package version and its tests. Other tested packages will refer to the `compare.default` since they are not explicitly defined by a `package:` value. This means all other packages in your Comparator run will test for the change in score between your most recent score, and the previous score. In this case, `threshold:` is set to `"GREATER"`, which means the most recent score must be greater than the previous in order to pass. As opposed to `compare.A`, `compare.default` will check scores from a different version (in this example, it'll compare scores between the current version, and `version: "1.0.1"`.
