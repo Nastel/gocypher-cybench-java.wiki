@@ -136,7 +136,7 @@ The Comparator can also be added to your Maven project by modifying your `pom.xm
 <dependency>
 	<groupId>com.gocypher.cybench.client</groupId>
 	<artifactId>gocypher-cybench-comparator</artifactId>
-	<version>1.0.0-SNAPSHOT</version>
+	<version>1.3.1</version>
 	<scope>test</scope>
 </dependency>
 ```
@@ -165,7 +165,7 @@ Similar to Gradle's `task`, you will need to add a `<profile>` to use the Compar
 				<dependency>
 					<groupId>com.gocypher.cybench.client</groupId>
 					<artifactId>gocypher-cybench-comparator</artifactId>
-					<version>1.0.0-SNAPSHOT</version>
+					<version>1.3.1</version>
 					<scope>test</scope>
 				</dependency>
 			</dependencies>
@@ -260,7 +260,7 @@ mvn clean verify -f pom.xml -P compareBenchmarks
 Refer to [command line args](#script-configuration-args) for more specifics on the types of arguments you can pass to Comparator.   
 ***Note***: most arguments are only passed if you are using custom JavaScripts for comparison configuration. Otherwise, most arguments are supplied within your YAML configuration file (with the exception of the -C flag that points to the file itself). Example below. See [comparator configuration](#configuring-the-comparator) for more inforamtion.
 ```Batchfile
-java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -C config/comparator.yaml
+java -jar gocypher-cybench-comparator-1.3.1.jar -C config/comparator.yaml
 ``` 
 
 ## Adding Comparator to Jenkins
@@ -528,15 +528,15 @@ When opting for the scripting approach to configuration, you have the ability to
  
 
 ##### Passing arguments through the command line
-The Comparator can be ran as an executable `.jar` through the command line. When running the Comparator this way, you can configure the Comparator to your needs using the above commands. If you're not comfortable with passing all the configurations with flags in one line, you can simply use the `-C` flag to pass a `comparator.yaml` file that has the configurations you wish to use. Beyond that, every configurable for the Comparator can be passed along as arguments, even including your custom or our pre-built `JavaScript` scripts. Assuming you build the runnable `.jar` of Comparator according to this guide, you will have a `gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar`. You can rename this `.jar` file if you need. Below is an example of how to run this file:
+The Comparator can be ran as an executable `.jar` through the command line. When running the Comparator this way, you can configure the Comparator to your needs using the above commands. If you're not comfortable with passing all the configurations with flags in one line, you can simply use the `-C` flag to pass a `comparator.yaml` file that has the configurations you wish to use. Beyond that, every configurable for the Comparator can be passed along as arguments, even including your custom or our pre-built `JavaScript` scripts. Assuming you build the runnable `.jar` of Comparator according to this guide, you will have a `gocypher-cybench-comparator-1.3.1.jar`. You can rename this `.jar` file if you need. Below is an example of how to run this file:
 
 ```Batchfile
-java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -v PREVIOUS -t greater -r 5
+java -jar gocypher-cybench-comparator-1.3.1.jar -S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -v PREVIOUS -t greater -r 5
 ```
 While it may seem a bit daunting, each part of the command can be broken down very easily according to the chart above. The most important/necessary flags are the capitalized ones, i.e. the script (-S), your CyBench workspace's query token (-T), and location of local CyBench reports (-R). **NOTE:** while not used in this context, the (-C) flag to point to a `comparator.yaml` is just as important, and if your `comparator.yaml` is filled in correctly, token and reports (along with all other configurables) will be taken from there. Below is an example of running the Comparator `.jar` file with just a filled in `comparator.yaml`
 
 ```Batchfile
-java -jar gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar -C config/comparator.yaml
+java -jar gocypher-cybench-comparator-1.3.1.jar -C config/comparator.yaml
 ``` 
 
 ##### Passing arguments through your build file
