@@ -437,14 +437,11 @@ compare.A:
 Deciding on going the scripting route can be a bit daunting initially, but will prove lucrative once you understand the syntax and what the Comparator expects. By creating your own scripts (or using our pre-built ones), you will execute Comparator methods that we have exposed directly, giving you a lot more control over what the Comparator is testing for. When using scripts, we give you control to fetch benchmark scores/data directly, access to the comparison methods, as well as access to the assertion methods. The Comparator's README has a plethora of information available, and can be viewed [here.](https://github.com/K2NIO/gocypher-cybench-java/blob/rework/gocypher-cybench-client/gocypher-cybench-comparator/README.md) Much of the information below has been taken or paraphrased from the Comparator README.
 
 Certain variables are required for the Comparator to work. When you use a custom script, these variables are already set for you. Benchmarks are fetched in the background immediately once configuration arguments are passed to the main class. Refer to the [exposed methods](#Exposed-methods-for-scripting) section to view accessible methods. Below is a list of variables accessible in the scripts:
-    * `myBenchmarks` - a Java `ArrayList` of all the benchmarks from your report. `myBenchmarks` is
-      a `ArrayList<ComparedBenchmark>` object. `ComparedBenchmark` is a custom object that contains information about benchmark scores, modes, etc. Once
-      a comparison is run on that benchmark, comparison statistics are scored in the model (delta, standard deviation, percent change...).
-      You can look at the model here: [ComparedBenchmark](src/main/java/com/gocypher/cybench/model/ComparedBenchmark.java)
-    * `project` - the name of the project you ran your report on
-    * `currentVersion` - the project version of the report you are comparing with
-    * `latestVersion` - the latest version of your project (given you have run a report on it)
-    * `previousVersion` - the previous version of your project (given you have run a report on it)
+* `myBenchmarks` - a Java `ArrayList` of all the benchmarks from your report. `myBenchmarks` is a `ArrayList<ComparedBenchmark>` object. `ComparedBenchmark` is a custom object that contains information about benchmark scores, modes, etc. Once a comparison is run on that benchmark, comparison statistics are scored in the model (delta, standard deviation, percent change...). You can look at the model here: [ComparedBenchmark](src/main/java/com/gocypher/cybench/model/ComparedBenchmark.java)
+* `project` - the name of the project you ran your report on
+* `currentVersion` - the project version of the report you are comparing with
+* `latestVersion` - the latest version of your project (given you have run a report on it)
+* `previousVersion` - the previous version of your project (given you have run a report on it)
 
 The configuration arguments you pass via command line or build instructions (see: [Script Configuration Args](#Script-Configuration-Args)) are also accessible:
   * `method` - the comparison method to be used
