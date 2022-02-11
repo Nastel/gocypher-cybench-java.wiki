@@ -437,9 +437,14 @@ compare.A:
 Deciding on going the scripting route can be a bit daunting initially, but will prove lucrative once you understand the syntax and what the Comparator expects. By creating your own scripts (or using our pre-built ones), you will execute Comparator methods that we have exposed directly, giving you a lot more control over what the Comparator is testing for. When using scripts, we give you control to fetch benchmark scores/data directly, access to the comparison methods, as well as access to the assertion methods. The Comparator's README has a plethora of information available, and can be viewed [here.](https://github.com/K2NIO/gocypher-cybench-java/blob/rework/gocypher-cybench-client/gocypher-cybench-comparator/README.md) Much of the information below has been taken or paraphrased from the Comparator README.
 
 Certain variables are required for the Comparator to work. When you use a custom script, these variables are already set for you. Benchmarks are fetched in the background immediately once configuration arguments are passed to the main class. Refer to the [exposed methods](#Exposed-methods-for-scripting) section to view accessible methods. Below is a list of variables accessible in the scripts:
-  * `myBenchmarks` - a Java `Map` of all the benchmarks from your report. `myBenchmarks` is a `Map<String, Map<String, Map<String, Double>>>` object, which maps to `<Benchmark Fingerprint: <Version : <Mode : <Score>>>`
-  * `myFingerprints` - an `ArrayList<String>` that contains every method's unique CyBench fingerprints in your report.
-  * `fingerprintsToNames` - a `HashMap` that maps the aforementioned CyBench fingerprints to its corresponding method's name
+    * `myBenchmarks` - a Java `ArrayList` of all the benchmarks from your report. `myBenchmarks` is
+      a `ArrayList<ComparedBenchmark>` object. `ComparedBenchmark` is a custom object that contains information about benchmark scores, modes, etc. Once
+      a comparison is run on that benchmark, comparison statistics are scored in the model (delta, standard deviation, percent change...).
+      You can look at the model here: [ComparedBenchmark](src/main/java/com/gocypher/cybench/model/ComparedBenchmark.java)
+    * `project` - the name of the project you ran your report on
+    * `currentVersion` - the project version of the report you are comparing with
+    * `latestVersion` - the latest version of your project (given you have run a report on it)
+    * `previousVersion` - the previous version of your project (given you have run a report on it)
 
 The configuration arguments you pass via command line or build instructions (see: [Script Configuration Args](#Script-Configuration-Args)) are also accessible:
   * `method` - the comparison method to be used
@@ -450,60 +455,47 @@ The configuration arguments you pass via command line or build instructions (see
   * `deviationsAllowed` - used with `SD` `method` of comparison, amount of deviations allowed from the mean to pass/fail the test
   * `compareVersion` - used when scope is `BETWEEN`, the version to compare to
 
-#### Example Script
-The example script below is our "Delta-BetweenVersions-PercentChange" script. You are encouraged to use this script, or any of the others in `~/scripts` on its own or as a template. This specific script can be found [here](https://github.com/K2NIO/gocypher-cybench-java/blob/ConfigAndVersionControl/gocypher-cybench-client/gocypher-cybench-comparator/scripts/Delta-BetweenVersions-PercentChange.js).
+### Example Script
+  
 ```javascript
 // EXAMPLE ARGS PASSED VIA COMMAND LINE
-// -F -S scripts/Delta-BetweenVersions-PercentChange.js -T ws_0a1evpqm-scv3-g43c-h3x2-f0pqm79f2d39_query -R reports/ -s BETWEEN -v PREVIOUS -r ALL -m DELTA -t PERCENT_CHANGE -p 10 
+// -F -S scripts/myScript.js -T ws_0a1evpqm-scv3-g43c-h3x2-f0pqm79f2d39_query -R reports/ -s WITHIN -r ALL -m DELTA -t GREATER 
 
+// loop through the my benchmarks
+forEach.call(myBenchmarks, function (benchmark) {
+    // var benchmark represents a ComparedBenchmark Model
 
-// loop through the fingerprints in my report
-forEach.call(myFingerprints, function (fingerprint) {
-    var currentVersion = getCurrentVersion(fingerprint);
-    var benchmarkName = fingerprintsToNames.get(fingerprint);
-    var benchmarkedModes = getRecentlyBenchmarkedModes(fingerprint, currentVersion);
+    // returns a list of benchmarks previously tested (with the same fingerprint and mode)
+    benchmarksToCompareAgainst = getBenchmarksToCompareAgainst(benchmark);
 
-    // loop through the modes tested within the current version of the fingerprint (current version = version benchmarked with)
-    forEach.call(benchmarkedModes, function (mode) {
-        currentVersionScores = getBenchmarksByMode(fingerprint, currentVersion, mode);
-        compareVersionScores = getBenchmarksByMode(fingerprint, compareVersion, mode);
+    // represents an ENUM (PASS, FAIL, SKIP) - SKIP means this benchmark was not previously tested
+    compareState = runComparison(benchmark, benchmarksToCompareAgainst);
 
-        var percentChange = compareScores(benchmarkName, currentVersion, mode, currentVersionScores, compareVersionScores);
-    });
+    // after running a comparison, benchmark object will have contain properties that represent comparison statistics
+    comparedAgainstMean = benchmark.getCompareMean();
+    comapredAgainstStandardDeviation = benchmark.getCompareSD();
+
+    score = benchmark.getScore();
+    delta = benchmark.getDelta();
+    percentChange = benchmark.getPercentChange();
+    deviationsFromMean = benchmark.getDeviationsFromMean();
 });
 ```
-Detailed below is a walkthrough of the script above, explaining what each line of code means, and what is happening in the background as you execute the script.
 
-#### Template Walkthrough
-            
-* First, we loop through the fingerprints for each report
-    * `getCurrentVersion(fingerprint)` is called first to establish the current version and set it to a
-      variable `currentVersion`. The variable `fingerprint` is automatically set for you in the background.
-    * The next line sets `benchmarkName` to the method name corresponding to the given fingerprint, it reads from
-      the `fingerprintsToNames` HashMap.
-    * After that, we call a function `getRecentlyBenchmarkedModes` that grabs an ArrayList `benchmarkedModes`, which contains the modes benchmarked by the specific fingerprint in the recent report.
-    * **NOTE:** `myBenchmarks` is automatically defined for you, you do not have to set it
-      manually.
-* After these variables are set, another loop is ran that cycles through the modes tested within the current version
-    * Two `List<Double>` objects are created, `currentVersionScores` and `compareVersionScores`. These lists of scores
-      get populated via multiple calls of `getBenchmarksByMode(fingerprint, currentVersion/compareVersion, mode)`
-    * **NOTE:** While `currentVersion` is set within the script, `compareVersion` has to be passed via arguments. The
-      default compare version is the previous version of `currentVersion`. You can pass the compare version with the (
-      -v) flag.
-* Next come the comparisons and assertions
-    * `var percentChange = compareScores(benchmarkName, currentVersion, mode, currentVersionScores, compareVersionScores);`
-      calls a generalized compare method that has been defined by [exposed methods](#exposed-methods-for-use) mentioned
-      below
-        * It compares the current version scores under a specific mode to the previous version scores under the same
-          mode. (`currentVersionScores`, `compareVersionScores`)
-        * Method, threshold, and range are all gathered from the flags you passed via the command line (for this generalized compare method)
-        * Method (`method`) is passed via the (-m) flag. In this example, method was set to `DELTA` which will allow the DELTA comparison to run.
-        * Threshold ('threshold') is passed via the (-t)
-          flag. In this example, threshold was set to `PERCENT_CHANGE` which will allow the test to pass even if it
-          performs slower, as long as it is within a given `percentChangeAllowed` (-p)
-        * Range (`range`) is passed via the (-r) flag.
-          The range is `1` which means in this example, we are looking at the last (most recent) value
-          of `currentVersionScores` and comparing it to the most recent score in `compareVersionScores`
+Detailed below is a walkthrough of the script above, explaining what each line of code means, and what is happening in
+the background as you execute the script.
+
+
+### Template Walkthrough
+
+* In order to compare the benchmarks, we loop through `myBenchmarks` which is retrieved from your report
+    * Each of these benchmarks are `ComparedBenchmark` objects (details of the object can be found [here](src/main/java/com/gocypher/cybench/model/ComparedBenchmark.java)
+* The method `getBenchmarksToCompareAgainst(benchmark)` is a required method you must call in order to execute a fetch and grab the benchmarks to compare against
+    * This method allows you to pass a different version to compare to and a different range than specified via command args (read the exposed methods section for more info)
+    * It returns a list of ComparedBenchmarks
+* Next we run the comparison using `runComparison(benchmark, benchmarksToCompareAgainst)`. This will return either `PASS`, `FAIL`, or `SKIP`.
+* Finally, after runnning the comparison, all of the benchmark properties (score, mode, comparison values) are stored within `benchmark`. The methods you can call are
+  found within the `ComparedBenchmark` model. You can print any of these for viewing with `print(score)` for example.
 * **NOTE:** As a reminder, a table of [passable arguments](#configuration-args)
   and [exposed methods](#exposed-methods-for-use) can be found below in their corresponding sections.
 
