@@ -26,7 +26,7 @@ After locally cloning this respository, navigate to ```~\gocypher-cybench-java\g
  * Comparator (Runnable `.jar`):
    * ```Batchfile
       mvn clean package assembly:single
-   * After successful build, `gocypher-cybench-comparator-1.0.0-SNAPSHOT.jar` will be produced in the `~/target/`folder
+   * After successful build, `gocypher-cybench-comparator-1.3.1.jar` will be produced in the `~/target/`folder
  * Other CyBench dependencies (Runner, Core, etc.)
    * These dependencies should be available remotely on the Maven snapshot repository, but if they aren't, or you wish to build them yourself, refer to each subproject's README.md for build instructions. The above command should work for them all, but some may have specific instructions.
 
@@ -51,8 +51,8 @@ configurations {
 // ...
 dependencies {
     // ...
-    cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT'
-    cybComparator 'com.gocypher.cybench.client:gocypher-cybench-comparator:1.0.0-SNAPSHOT'
+    cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.3.1'
+    cybComparator 'com.gocypher.cybench.client:gocypher-cybench-comparator:1.3.1'
 }
 // ...
 task compareBenchmarks(type: JavaExec) {
@@ -90,8 +90,8 @@ val t2bComparator by configurations.creating {
 // ...
 dependencies {
     // ...
-    cybench("com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT")
-    cybComparator("com.gocypher.cybench.client:gocypher-cybench-comparator:1.0.0-SNAPSHOT")
+    cybench("com.gocypher.cybench.client:gocypher-cybench-runner:1.3.1")
+    cybComparator("com.gocypher.cybench.client:gocypher-cybench-comparator:1.3.1")
 }
 // ...
 val launcher = javaToolchains.launcherFor {
