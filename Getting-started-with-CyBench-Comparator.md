@@ -499,7 +499,7 @@ the background as you execute the script.
 * **NOTE:** As a reminder, a table of [passable arguments](#configuration-args)
   and [exposed methods](#exposed-methods-for-use) can be found below in their corresponding sections.
 
-#### Script Configuration Args
+### Script Configuration Args
 When opting for the scripting approach to configuration, you have the ability to directly pass configuration arguments. This is done in two ways: either through command line, or modifying your build instructions file (`pom.xml` or `build.gradle(.kts)`). Information for both methods of passing configuration arguments are detailed below the chart.
 
 | Argument Flag |  `.yaml` Equivalent | Valid Options | Description
@@ -523,7 +523,7 @@ When opting for the scripting approach to configuration, you have the ability to
 The Comparator can be ran as an executable `.jar` through the command line. When running the Comparator this way, you can configure the Comparator to your needs using the above commands. If you're not comfortable with passing all the configurations with flags in one line, you can simply use the `-C` flag to pass a `comparator.yaml` file that has the configurations you wish to use. Beyond that, every configurable for the Comparator can be passed along as arguments, even including your custom or our pre-built `JavaScript` scripts. Assuming you build the runnable `.jar` of Comparator according to this guide, you will have a `gocypher-cybench-comparator-1.3.1.jar`. You can rename this `.jar` file if you need. Below is an example of how to run this file:
 
 ```Batchfile
-java -jar gocypher-cybench-comparator-1.3.1.jar -S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -v PREVIOUS -t greater -r 5
+java -jar gocypher-cybench-comparator-1.3.1.jar -S myScript.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -v PREVIOUS -t greater -r 5
 ```
 While it may seem a bit daunting, each part of the command can be broken down very easily according to the chart above. The most important/necessary flags are the capitalized ones, i.e. the script (-S), your CyBench workspace's query token (-T), and location of local CyBench reports (-R). **NOTE:** while not used in this context, the (-C) flag to point to a `comparator.yaml` is just as important, and if your `comparator.yaml` is filled in correctly, token and reports (along with all other configurables) will be taken from there. Below is an example of running the Comparator `.jar` file with just a filled in `comparator.yaml`
 
@@ -531,10 +531,10 @@ While it may seem a bit daunting, each part of the command can be broken down ve
 java -jar gocypher-cybench-comparator-1.3.1.jar -C config/comparator.yaml
 ``` 
 
-##### Passing arguments through your build file
+#### Passing arguments through your build file
 These same argument flags can also be passed along through your project's `pom.xml` or `build.gradle` file. The general idea for this method of passing arguments is the same as the previous, though you define the arguments in the build file as opposed to through the command line.
 
-###### Gradle Projects
+##### Gradle Projects
 Assuming you've followed this page and have added a `compareBenchmarks` task (or something similar), you'll already have a `args = []` section at the bottom of the task, below where the main class is defined. It is inside this `args = []` section you can pass along your configuration values. Let's start with the simplest one; having a filled out `comparator.yaml` and only passing that:
 ```Batchfile
 args = [ '-C config/comparator.yaml' ]
@@ -560,7 +560,7 @@ Setting `args` like this in your `build.gradle` is the exact same as the previou
 
 ```groovy
 args = [
-        '-S Delta-BetweenVersions.js',
+        '-S myScript.js',
         '-T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query',
         '-R reports/',
         '-m DELTA',
@@ -583,7 +583,7 @@ task compareBenchmarks(type: JavaExec) {
     )
     main = 'com.gocypher.cybench.CompareBenchmarks'
 	args = [
-        '-S Delta-BetweenVersions.js',
+        '-S myScript.js',
         '-T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query',
         '-R reports/',
         '-m DELTA',
@@ -594,50 +594,44 @@ task compareBenchmarks(type: JavaExec) {
       ]
 }
 ```
-###### Maven projects
-The process for Maven projects is very similar to Gradle, though instead of altering the `args = []` section of your `compareBenchmarks` task, you're instead going to change the `<com.class.args>` section of the `compareBenchmarks` profile in your `pom.xml`. If you've been following this page or the Comparator README, you can find `<com.class.args>` inside the `<properties>` tag, after the `<depenencies>` tag and before the `<build>` tag. Below is an example of the `<comp.class.args>` that passes the `comparator.yaml` configuration file as an argument:
+##### Maven projects
+The process for Maven projects is very similar to Gradle, though instead of altering the `args = []` section of your `compareBenchmarks` task, you're instead going to change the `<comp.class.args>` section of the `compareBenchmarks` profile in your `pom.xml`. If you've been following this page or the Comparator README, you can find `<comp.class.args>` inside the `<properties>` tag, after the `<dependencies>` tag and before the `<build>` tag. Below is an example of the `<comp.class.args>` that passes the `comparator.yaml` configuration file as an argument:
 
 ```xml
 <comp.class.args>-C config/comparator.yaml</comp.class.args>
 ```
 Very similar to the previous command (and the `build.gradle` commands), you can pass all the other configuration flags in this style:
 ```xml
-<comp.class.args>-S Delta-BetweenVersions.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -t greater -r 5</comp.class.args>
+<comp.class.args>-S myScript.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -t greater -r 5</comp.class.args>
 ```
-#### Exposed methods for scripting
+### Exposed methods for scripting
 The list of exposed methods lives inside [ComparatorScriptBindings.js](https://github.com/K2NIO/gocypher-cybench-java/blob/ConfigAndVersionControl/gocypher-cybench-client/gocypher-cybench-comparator/src/main/resources/ComparatorScriptBindings.js). This `JavaScript` file binds methods that you call to internal Comparator methods. The script itself has comments for each method, detailing their purpose. A brief overview is also given below, taken from the Comparator's README:
-##### Accessing benchmarks stored in `JavaMaps`
+##### Accessing benchmarks
 These methods are used to access and fetch benchmark reports + their scores.
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `getAllBenchmarks()` | N/A | `Map<String, Map<String, Map<String, List<Double>>>>` | Returns a map in the following format: ` <Benchmark Fingerprint : <Version : <Mode : <List of Scores in Test Order>>>>` |
-| `getBenchmarksByFingerPrint(benchmarkFingerprint)` | `{String}` | `Map<String, Map<String, List<Double>>>` | Returns a map in the following format, given the fingerprint passed: `<Version : <Mode : <List of Scores in Test Order>>>` |
-| `getBenchmarksByVersion(benchmarkFingerprint, version)` | `{String, String}` | `Map<String, List<Double>>` | Returns a map in the following format, given the fingerprint and version passed : `<Mode : <List of Scores in Test Order>>` |
-| `getBenchmarksByMode(benchmarkFingerprint, version, mode)` | `{String, String, String}` | `List<Double>` | Returns a list of scores in test order, given the fingerprint, version, and mode passed |
-| `getRecentlyBenchmarkedModes(benchmarkFingerprint, currentVersion)` | `{String, String}` | `List<String>` | Returns all the recently benchmarked modes within the current report by the passed fingerprint |
-| `getCurrentVersion(fingerprint)` | `String` | `String` | Returns the current benchmarked version given the fingerprint passed | 
-| `getPreviousVersion(fingerprint)` | `String` | `String` | Returns the previous benchmarked version of the given fingerprint passed |
-##### Compare methods
-These two methods are used to make comparisons between lists of scores
+| `getBenchmarksToCompareAgainst(benchmarkToCompare, compareVersion, range)` | `{ComparedBenchmark, String (optional), String (optional)}` | `List<ComparedBenchmark>` | Returns a list of `ComparedBenchmark` which is a model encapsulating useful properties of a benchmark pre and post comparison. Model information can be found [here](https://github.com/K2NIO/gocypher-cybench-java/tree/master/gocypher-cybench-client/gocypher-cybench-comparator/src/main/java/com/gocypher/cybench/model/ComparedBenchmark.java) |
+| `getBenchmarkScores(benchmarks)` | `{List<ComparedBenchmark>}` | `List<Double>` | Returns a list of `Double` values in case you wanted to easily extract a list of scores from your List of `ComparedBenchmark` |
+
+#### Compare methods
+This method is used to run a comparison
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `compareScores(benchmarkName, benchmarkVersion, benchmarkMode, currentVersionScores, compareVersionScores)` | `String, String, String, List<Double>, List<Double> (optional)` | `Double` | Generalized compare method (grabs data from passed command line args to determine what to do). Depending on compare method set (DELTA / SD), returns (change in value within/between versions OR deviations from mean within/between versions) |
-| `compareDelta(benchmarkName, benchmarkVersion, benchmarkMode, range, currentVersionScores, compareVersionScores)` | `String, String, String, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the change in value within/between versions |
-| `compareDeltaPercentChange(benchmarkName, benchmarkVersion, benchmarkMode, range, percentChangeAllowed, currentVersionScores, compareVersionScores)` | `String, String, String, String, Double, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the percent change in value within/between versions |
-| `compareSD(benchmarkName, benchmarkVersion, benchmarkMode, range, currentVersionScores, compareVersionScores)` | `String, String, String, String, List<Double>, List<Double> (optional)` | `Double` | Specific compare method, returns the deviations from the mean of previous scores, within or between versions |
-##### Arithmetic methods
+| `runComparison(benchmarkToCompare, benchmarksToCompareAgainst)` | `{ComparedBenchmark, List<ComparedBenchmark>}` | `CompareState` | To run a comparison, you pass a `ComparedBenchmark` and a List of `ComparedBenchmark` to compare against. You can get this list by calling the `getBenchmarksToCompareAgainst(benchmarkToCompare)` method. This returns a `CompareState` ENUM, which if printed in the script using `print(compareState)' will print either `PASS`, `FAIL`, or `SKIP` |
+
+#### Arithmetic methods
 The following functions perform basic arithmetic for your comparisons/logging
 | Method Name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `calculateDelta(newScore, compareValue)` | `Double, Double` | `Double` | Returns the change in value between two scores |
 | `calculateMean(scores)` | `List<Double>` | `Double` | Returns the average score given a list of scores |
-| `calculateSD(scores)` | `List<Double>` | `Double` | Returns the standard deviation of a list of scores | 
+| `calculateSD(scores)` | `List<Double>` | `Double` | Returns the standard deviation of a list of scores |
+| `calculateDeviationsFromMean(score, compareMean, compareStandardDeviation)` | `{Double, Double, Double}` | `Double` | Returns the amount of deviations the score deviates from the `compareMean` using the `compareStandardDeviation` |
 | `calculatePercentChange(newScore, compareScore)` | `Double, Double` | `Double` | Returns the percent change from one score to another |
+
 ##### Assertion methods
 The following assertion methods can be used to pass/fail your tests/build depending on certain factors
 | Method name | Parameter Types | Return Type | Description |
 | --- | --- | --- | --- |
-| `passAssertion(val)` | `Double` | `boolean` | General assertion (grabs data from passed command line args to determine what to do). Depending on deviationsAllowed test, percentChangeAllowed test, or GREATER test, returns boolean representing a passed test |
 | `passAssertionDeviation(deviationsFromMean, deviationsAllowed)` | `Double, Double` | `boolean` | Specific assertion, returns true (pass) if your scores deviations from the mean is within the given deviations allowed, otherwise returns false (fail) |
 | `passAssertionPercentage(percentChange, percentageAllowed)` | `Double, Double` | `boolean` | Specific assertion, returns true (pass) if your scores change in percentage is within the given percentage allowed, otherwise returns false (fail) | 
 | `passAssertionPositive(val)` | `Double` | `boolean` | Specific assertion, returns true (pass) if the given value is greather than 0, otherwise returns false (fail) |
