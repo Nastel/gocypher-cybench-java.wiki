@@ -7,8 +7,8 @@ The Comparator helps developers with continuous performance regression testing -
      * If your project has JUnit tests and you'd like to benchmark and compare those, refer to the [Test2Benchmark (T2B) Agent.](https://github.com/K2NIO/gocypher-cybench-junit)
      * CyBench benchmarks can also be written manually, or generated within [Eclipse](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Maven-project) or [Intellij](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Intellij-Java-project), see specific pages in this wiki depending on the build nature of your project (Java, Gradle, Maven)
   * Latest build of necessary dependencies
-     * CyBench Comparator: ```com.gocypher.cybench.client:gocypher-cybench-comparator:1.0.0-SNAPSHOT```
-     * CyBench Runner: ```com.gocypher.cybench.client:gocypher-cybench-runner:1.2-SNAPSHOT```
+     * CyBench Comparator: ```com.gocypher.cybench.client:gocypher-cybench-comparator:1.3.1```
+     * CyBench Runner: ```com.gocypher.cybench.client:gocypher-cybench-runner:1.3.1```
      * Both of these dependencies should be found on the Maven [snapshot repository](https://s01.oss.sonatype.org/content/repositories/snapshots), build instructions are also included below
 * **(Recommended)** GitHub account
   * The [CyBench website](https://app.cybench.io/cybench/) uses GitHub for authentication, and allows you to save private reports to the CyBench database. You're also granted a private workspace where your reports will be uploaded to, with the option of making reports public. Essentially, your GitHub account also becomes your CyBench account. 
