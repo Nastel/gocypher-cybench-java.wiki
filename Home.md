@@ -48,7 +48,7 @@ By default all benchmark submissions are stored in a public workspace, visible t
 
 ### Performance Benchmarks & Regression Testing Tutorials
 
-* [Code benchmarks for JUnit](https://github.com/K2NIO/gocypher-cybench-junit/wiki)
+* [Code benchmarks for JUnit](https://github.com/K2NIO/gocypher-cybench-java/wiki/Run-your-project-unit-tests-as-benchmarks)
 * [Code benchmarks in Eclipse and Maven](https://github.com/K2NIO/gocypher-cybench-java/wiki/Code-benchmarks-with-Eclipse-and-Maven)
 
 ## Performance Benchmark Case Studies
