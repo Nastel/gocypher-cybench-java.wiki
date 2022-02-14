@@ -5,7 +5,7 @@
 Must download and install:
 
 * JDK (**version 1.8 or above**).
-* Intellij (Community or Ultimate edition) **version 2020.1.4 or above**.
+* Intellij (Community or Ultimate edition) **lowest supported version: 2018.1.x, highest supported version: 2020.3.x**.
 * [CyBench Intellij plugin](https://github.com/K2NIO/gocypher-cybench-intellij/releases) (must restart Intellij after plugin installation).
 
 ## Create Gradle project and benchmark your code
