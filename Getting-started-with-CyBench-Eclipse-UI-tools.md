@@ -3,100 +3,122 @@
 ## Prerequisites
 Must download and install:
 * JDK (**version 1.8 or above**).
-* Eclipse (for Java, JEE developers) **version 2020-09 or above**.
-* CyBench Eclipse plugin via https://github.com/K2NIO/gocypher-cybench-eclipse/releases (must restart Eclipse after plugin installation).
+* IDE (either Eclipse or Mars)
+   * Eclipse: **version 2020-09 or above**
+   * Mars: **version 4.5.2, build 20160218-0600 (last release)**
+* CyBench Eclipse or Mars plugin
+   * Can be installed via https://github.com/K2NIO/gocypher-cybench-eclipse/releases (must restart Eclipse after plugin installation).
 * Create Maven or Java project using Eclipse and prepare it for usage with CyBench (i.e. generate and launch benchmark tests), 
 	* [Eclipse Java project tutorial](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Java-project)
 	* [Eclipse Maven project tutorial](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Maven-project)
 
+## Run Benchmarks with Quick Launch
+
+For the sake of simplicity we assume that an Eclipse Maven project is created and benchmarks have been generated. See [Eclipse Java project tutorial](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Java-project) for instructions on generating CyBench stubs for your project.
+
+Once these stubs have been generated, you'll have a new class in your project (located in `src/test/java`) containing the benchmarks. These benchmarks can be executed with default settings (forks, iterations, time per iteration, etc.) and whichever metadata you have annotated with the `@BenchmarkMetadata` tag (see [CyBench Annotations](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-CyBench-annotations) for more information on annotated metadata). You can right click the newly created class to see a `Run on Cybench` option under `Run as` in the context menu. This is known as 'quick launching' CyBench, and as previously stated, default benchmark settings will be used, and only the metadata that is annotated will be parsed and displayed in the report and on [CyBench](https://app.cybench.io/cybench/).
+
+![Quick Launch for CyBench](https://i.ibb.co/pxykVYK/quick-Launch.png)
+
 ## Run Benchmarks using "Run Configuration"
 
-For the sake of simplicity we assume that Eclipse Maven project is created and benchmarks are generated. 
-During the first benchmark run "Quick launch" is used which launches benchmarks with default settings or settings defined in annotations over the benchmark implementation class or method.
+For the sake of simplicity we assume that an Eclipse Maven project is created and benchmarks have been generated. See [Eclipse Java project tutorial](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Java-project) for instructions on generating CyBench stubs for your project.
 
-Another way to launch benchmarks is to define "Run Configuration":
+You also have the ability (and are encouraged) to use Run Configurations for CyBench. This will allow you to have more control over your benchmark run.
 
-* Select the menu item _"Run" -> "Run Configuration..."_.
+* Right click your benchmark class
+* Select the menu item _"Run As" -> "Run Configuration..."_.
 * Dialog window opens.
-* Select left side navigation item _"Cybench"_ and click toolbar button _"New launch configuration"_.
+![Creating a new Run Configuration](https://i.ibb.co/nn75Zjg/run-Configs.png)
+* Select left side navigation item _"CyBench"_ and click toolbar button _"New launch configuration"_.
+  * Can also right click _"CyBench"_ and click context option _"New configuration"_.
 * Panel with benchmark launch configuration opens
-* Define benchmark run settings under section "Benchmark settings": 
-	* **Use CyBecnh Benchmark Settings** - if unchecked then defaults are used.
-	* **Forks** - defines amount of forks (physical JVMs) created during benchmark execution (placed above class or method).
-	* **Threads** - defines amount of threads created in the JVM during benchmark execution (placed above class or method).
-	* **Warmup iterations** - number of times benchmark is launched during warmup phase.
-	* **Warmup time** - duration in seconds of continuous calls to benchmark methods during warmup phase.
-	* **Measurement iterations** - number of times benchmark is launched during measurement phase.
-	* **Measurement time** - duration in seconds of continuous calls to benchmark methods during measurement phase.
-* Define other configuration options in section "Configuration":
-	* **Name** - name of configuration.
-	* **Report Name** - report title, if no value is set then report name is constructed using "group id", "artifact id" and "version" if these are missing then "project name" is used.
-	* **Run Project** - project which benchmarks shall be launched.
-	* **Execute** - possibility to add particular classes (comma separated) which contains benchmark implementation and run only them, class name must be fully qualified i.e. shall consist of package name and class name. If field is empty then all benchmarks are launched which found under "Run Project".
-	* **Report Upload Status** - flag which marks report as public or private.
-	* **Reports Folder** - the folder where reports shall be stored in a file system.
-	* **JVM Properties** - extra properties for JVM which shall be used during benchmark process for example `-Xmx512m -Xms512m`. **Note**: classpath settings are not accepted, the line is passed to JVM in the shape it is written.
-	* **Send Report To CyBench** - if the flag is checked then report will be sent to CyBench external repository. Such reports are available for analysis in the website "https://app.cybench.io".
-	* **Include Hardware Properties** - if the flag is checked then benchmark launch environment properties will be collected (CPU, Disks, JVM and etc.).
+* First Tab (CyBench Configuration)
+  * **Send Report to CyBench** - If this flag is checked, the benchmark report will be uploaded to CyBench. If no **Bench Access Token** is provided, the benchmark report will be sent to CyBench's public repository
+  * **Include Hardware Properties** - If this flag is checked, the benchmark report will contain the machine's specs (CPU, RAM, etc.). When sending reports to CyBench, this option is required and enabled automatically. If you are just running benchmarks locally without sending the report to CyBench, you can omit including hardware properties.
+  * **Run Project** - Dropdown menu consisting of all projects in current workspace. Make sure to select the project you're testing.
+  * **Reports Folder** - Should autofill once your project is selected, directs to _"reports"_ folder in your project's root directory
+  * **Report Name** - Edit the name of the generated report, report name is not changeable once benchmarks are ran/report is uploaded.
+  * **Bench Access Token** - Set this to your CyBench workspace's `_bench` token. You can find this token on CyBench's website, under workspace admin settings once you're logged in. (Click your username when logged in on [CyBench](https://app.cybench.io/))
+![Grabbing benchmark token](https://i.ibb.co/27bQZTx/getting-Token.png)
+  * **Email Address** - Set this to the e-mail you use to log-in to CyBench (GitHub e-mail). Used so uploaded reports can be associated with your user, and so you can earn rewards.
+  * **Benchmarks Class Available/Selected** - This box will populate when you select a project (**Run Project** dropdown menu) that contains valid benchmark classes. Make sure to select the right one(s) or all of them. 
+    * **Example filled out CyBench Configuration tab**
+![Filled out CyBench Configuration](https://i.ibb.co/d4fS3tg/filled-Config.png)
 
-![Example CyBench run configuration window](images/cybench_eclipse_ui/cybench_ui_run_cfg_window.PNG)
+* Second Tab (Execution Settings)
+	* **Use CyBench Benchmark Settings** - If this field is checked, CyBench will use the settings on this page/configuration. Otherwise, CyBench will use settings defined in the benchmark class per each method (i.e., will read from `@Measurement(...)` and `@Warmup(...)`. If these values are also missing, CyBench will resort to default settings.                     
+	* **Forks** - Defines amount of forks (physical JVMs) created during benchmark execution (placed above class or method) (Default: 1).
+	* **Threads** - Defines amount of threads created in the JVM during benchmark execution (placed above class or method) (Default: 1).
+	* **Warmup iterations** - Number of times benchmark is launched during warmup phase (Default: 1).
+	* **Warmup time** - Duration in seconds of continuous calls to benchmark methods during warmup phase (Default: 10s).
+	* **Measurement iterations** - Number of times benchmark is launched during measurement phase (Default: 5).
+	* **Measurement time** - Duration in seconds of continuous calls to benchmark methods during measurement phase (Default: 10s).
+     * **Classpath arguments** - Extra properties/arguments for your classpath. In most cases, this can be left blank. 
+	* **JVM Properties** - Extra properties for the JVM which will be used during benchmark process. For example `-Xmx512m -Xms512m`. This box will already have content in it when you create a Run Configuration (`-Dlog4j.logs.root.path=...\cybenchLogs`). The purpose of this is to direct CyBench logs into a `logs` folder in your home directory. You can change this filepath before running if you'd like logs written elsewhere. You can add additional JVM properties to this field, separated by a space (e.g. `-Dlog4j.logs.root.path=C:\logs\cybenchLogs -Xmx512m -Xms512m`)
+      * **Example filled out CyBench Execution tab**
+![Filled out CyBench Execution Settings](https://i.ibb.co/jk2Zn49/filled-Execution-Configs.png)
 
 ## Explore benchmarks using "CyBench Explorer"
 
 Open "CyBench Explorer" widget using menu "Window"->"Show View"->"Other"-> Expand "CyBench Tools" -> Select "CyBench Explorer".
 
-Widget opens either at the right side or at the bottom of the screen, but you can drag it to any location.
+![Enabling CyBench Explorer in Eclipse](https://i.ibb.co/xHrWndJ/both-Views.png)
+
+CyBench Explorer Widget opens either at the right side, or at the bottom of the screen. It can then be dragged to any other location.
 
 ### Explorer benchmark reports stored in the workspace
 
-* "CyBench Explorer" scans all projects in the workspace and displays expand icon near each folder which contains "CyBench" report. If benchmark report name contains report metadata according to convention then each "CyBench Explorer" report record contains report name, score and execution timestamp.
+* "CyBench Explorer" scans all projects in the workspace and displays an "expand" icon near each folder/project that contains "CyBench" report(s). Reports generated via CyBench have an important syntax to their filename. The Eclipse plugin is able to read each report's filename and determine the name of the report, the overall score, and the timestamp of execution. If the benchmark report filename was generated without errors, this metadata (name, score, timestamp) will be displayed in the CyBench Explorer window.
 
-* If benchmarks are launched using CyBench plugin then "CyBench Explorer" is reloaded automatically after benchmark process is finished.
-* There is possibility to reload either workspace or selected file system by clicking on "Refresh" button which is located at the toolbar of "Cybench Explorer".
+![CyBench Explorer example](https://i.ibb.co/SvLghfc/cyb-Explorer-Window.png)
 
-![CyBench Explorer widget](images/cybench_eclipse_ui/cybench_explorer.png)
+* If benchmarks are launched via CyBench Eclipse plugin, then the "CyBench Explorer" window is reloaded automatically once the benchmark process is finished.
+
+* You are able to manually reload either your workspace or selected file system for reports by clicking on the "Refresh" button which is located on the toolbar for "Cybench Explorer". It is denoted by the two stacked arrows pointing different ways.
+
+![CyBench Explorer Refresh](https://i.ibb.co/FzG9Y51/cyb-Explorer-Refresh.png)
+
+
 
 ### Explore benchmark reports stored outside workspace
 
-* Select "Open (open folder icon)" button in the toolbar of the "CyBench Explorer" widget.
-* File system browse dialog window opens.
-* Navigate to the folder where reports are stored and select it.
+* Select "Open (open folder icon)" button in the toolbar of the "CyBench Explorer" widget, it is to the left of the "Refresh" button.
+* File system explorer will pop-up, expecting a folder containing CyBench reports.
+* Navigate to a folder where reports are stored and select it.
 * "Cybench Explorer" panel loads reports found in the selected folder.
-* To switch back to the workspace view click on a drop down button at the "CyBench Explorer" toolbar and select either "Open Workspace" or "Open File System" option.
+* To switch back to the workspace view, click on the drop down button on the "CyBench Explorer" toolbar (3 circles stacked, to the right of the "Refresh" button) and select either "Open Workspace" or "Open File System" option. You can swap between the two. 
 
 
 ## Analyze benchmark report using "Cybench Reports" widget
 
-CyBench report is opened automatically after benchmark execution or can be opened manually by double clicking on the report entry in "CyBench Explorer" widget.
+CyBench report is opened automatically after benchmark execution. Previous reports can be opened manually by double clicking on the report entry in "CyBench Explorer" widget.
 
-"CyBench Reports" widget opens at the bottom of the screen. Each report is opened in a separate "CyBench Reports" widget, if the same report is already opened then widget is activated (focused).
+"CyBench Reports" widget opens at the bottom of the screen. Each report is opened in a separate "CyBench Reports" widget, if the same report is already opened, then widget is activated (focused).
 
-It consists of two main sections:
+This view consists of two main sections:
 
-* **Available benchmarks** - displays a list of available benchmarks (entry contains benchmark name and score)
-* **Details** - displays details of selected benchmark (by default the first benchmark is selected). Details section consists of :
-	* **Summary** - displays common benchmark attributes.
-	* **Benchmark Details** - display benchmark specific attributes.
-	* **JVM Properties** - displays JVM settings and attributes under which benchmark was launched.
-	* **HW Properties** - displays hardware and OS attributes under which benchmark was launched.
+* **Available benchmarks** - Displays a list of available benchmarks (entry contains benchmark name and score). In a scenario where you have multiple methods being benchmarked in the same report, they will all be listed here. You can click each Available Benchmark/method to view the specific details of that test.
+* **Details** - Ddisplays details of selected benchmark (by default the first benchmark is selected). Details section consists of the following:
+	* **Summary** - Displays common benchmark attributes with some brief information (report name, timestamp, total score)
+	* **Benchmark Details** - Displays benchmark specific attributes, includes valuable metadata used by CyBench.
+	* **JVM Properties** - Displays JVM settings and attributes under which the benchmark was launched.
+	* **HW Properties** - Displays hardware and OS attributes under which the benchmark was launched.
 
-To navigate between each benchmark details double click on the selected entry in the "Available Benchmarks" section.
+To navigate between different benchmark's details, double click on different entries in the "Available Benchmarks" section.
 
 ### Open report for analysis in CyBench Website
 
-If report is stored in the CyBench repository then there is possibility to open it via CyBench Web application for more detailed analysis and comparison with other reports.
+If you opted to send the report to CyBench, you have the ability to view it on [CyBench's website](https://app.cybench.io/cybench/). If you omitted a bench access token, the report will live on the public repository, available for all to see. It is highly suggested to create a private workspace, and use the bench access token associated with it, so you can store reports in a private workspace. Whether your report is publicly or privately available, you will be able to view the report in more detail, as well as make comparisons against other reports.
 
-Attribute "Report URL" indicates if report is stored in CyBench repository (if attribute contains URL then it is available in CyBench Web application).
+The attribute "Report URL" indicates if the report was stored in CyBench's repository. If the field is blank, the report wasn't uploaded automatically, but can still be uploaded manually. If not blank, it will contain the URL where your report lives. If the report was uploaded, you are able to click the mini "Google Chrome" logo in the report window's toolbar. This will direct your browser to CyBench's website, specifically to your report. 
 
-In the "CyBench Report" widget toolbar click button marked with "Google Chrome" icon, the Web browser opens and navigate to the selected report record.
+![Open report on CyBench's website](https://i.ibb.co/gyBKHTx/report-Window-Google-Chrome.png)
 
-Another way to open report is:
+Another way to open your report is:
 * Right click mouse button on the "Report URL" row.
 * Select "Copy Selected Row"
 * Open any Web Browser, paste URL into address field and hit Enter.
-
-
-![CyBench Reports widget](images/cybench_eclipse_ui/cybench_ui_report_details_widget.PNG)
 
 
 
