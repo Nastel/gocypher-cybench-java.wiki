@@ -13,18 +13,18 @@ Metadata defined in the CyBench is displayed in the report details UI:
 
 * Download CyBench Maven plugin package and extract it to any directory (see https://github.com/K2NIO/gocypher-cybench-maven).
 * For Maven and Gradle projects:
-	* Install CyBench annotations library `gocypher-cybench-annotations-1.3.2.jar` to local Maven repository (see section ["Start using CyBench Maven plugin"](https://github.com/K2NIO/gocypher-cybench-maven) for installation details)
+	* Install CyBench annotations library `gocypher-cybench-annotations-1.3.3.jar` to local Maven repository (see section ["Start using CyBench Maven plugin"](https://github.com/K2NIO/gocypher-cybench-maven) for installation details)
 	* Add dependency to CyBench Annotation library in `pom.xml` file
 ```xml
 <dependency>
     <groupId>com.gocypher.cybench.client</groupId>
     <artifactId>gocypher-cybench-annotations</artifactId>
-    <version>1.3.2</version>
+    <version>1.3.3</version>
 </dependency>
 ```
 	
 * For JAVA projects:
-	* Add CyBench annotations library `gocypher-cybench-annotations-1.3.2.jar` to project build path.
+	* Add CyBench annotations library `gocypher-cybench-annotations-1.3.3.jar` to project build path.
 
 
 ## CyBench Annotations
@@ -45,7 +45,7 @@ There are pre-defined default keys set. If those keys are used then such data is
 * **domain** - domain of the benchmark, higher abstraction layer which helps to classify benchmarks according their nature, required execution environment etc.; for example: `JAVA`, `Ethereum`, `C#`, `Database` or etc.
 * **context** - context (or category) which is represented by benchmark implementation; context represents generic area or scope to which benchmarks belongs, for example:  `JSON Parsers`, `IO`, etc.
 * **api** - benchmarked implementation (or library) for selected context, for example: `MappedByteBuffer` ( is implementation of IO), `Jackson` (is implementation of JSON Parsers) or artifact id defined in `pom.xml` file.
-* **version** - version of the benchmark implementation for example: `1.3.2`.
+* **version** - version of the benchmark implementation for example: `1.3.3`.
 * **title** - title of the benchmark operation, for example: `File copy`.
 * **description** - description of the benchmark implementation including some details what it does.
 * **isLibraryBenchmark** - flag which defines if it is a library/framework  benchmark or just any other functionality benchmark.
@@ -101,7 +101,7 @@ import org.openjdk.jmh.infra.Blackhole;
 @BenchmarkMetaData(key="isLibraryBenchmark", value="true")
 @BenchmarkMetaData(key="context", value="JSON_parsers")
 @BenchmarkMetaData(key="domain", value="java")
-@BenchmarkMetaData(key="version", value="1.3.2")
+@BenchmarkMetaData(key="version", value="1.3.3")
 @BenchmarkMetaData(key="description", value="Serialization/deserialization of object/JSON (in memory)")
 
 public class JsonLibraryBenchmark {
