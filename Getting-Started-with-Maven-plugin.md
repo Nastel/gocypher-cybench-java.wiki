@@ -278,7 +278,7 @@ Maven Project object model (file _"pom.xml"_ locate in the project root folder):
       <plugin>
         <groupId>com.gocypher.cybench.launcher.plugin</groupId>
         <artifactId>gocypher-cybench-launch-maven-plugin</artifactId>
-        <version>1.0.0</version>
+        <version>1.0.4</version>
         <executions>
             <execution>
                 <phase>integration-test</phase>
