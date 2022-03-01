@@ -1,7 +1,7 @@
 # Welcome to the CyBench wiki!
 
 ### Required Skills
-* Java Developers
+* Java Developers, DevOps, CI/CD
 * Familiarity with Java Micro-benchmarking Harness [JMH](https://github.com/openjdk/jmh).
 
 Video Tutorials:
