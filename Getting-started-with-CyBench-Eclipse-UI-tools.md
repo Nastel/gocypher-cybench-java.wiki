@@ -1,5 +1,6 @@
 # Quick start with usage of CyBench Eclipse UI Tools
-
+## Video Tutorial
+This tutorial also includes a video version, which can be found [here](https://vimeo.com/684702023).
 ## Prerequisites
 Must download and install:
 * JDK (**version 1.8 or above**).
