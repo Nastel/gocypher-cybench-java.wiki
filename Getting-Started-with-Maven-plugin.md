@@ -1,6 +1,7 @@
 # Code benchmarks with Eclipse and Maven
  * In this quick tutorial, we will be creating a Maven project inside Eclipse. We will then use the CyBench Eclipse plugin to add the required dependencies and generate benchmark stubs. Once prepared, we will then use the CyBench Maven plugin to actually execute our benchmarks. Please note, while the Eclipse CyBench plugin is used in this tutorial, it is not strictly necessary, but is instead used to aid the set-up process (dependencies, file/folder structure, generating method stubs). By using the Maven plugin for execution, you're able to have benchmarks become a step in your project's build process, useful for CI/CD environments.
- 
+## Video Tutorial
+This page also has a video tutorial, which can be found [here](https://vimeo.com/684696816).
 ## Prerequisites
 Must download and install:
 * JDK (**version 1.8 or above**).
