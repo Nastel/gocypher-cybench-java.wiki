@@ -7,7 +7,7 @@
 Video Tutorials:
 * [Getting Started - Overview](https://vimeo.com/518634063)
 * [Getting Started - Creating your Account](https://vimeo.com/681476714)
-* [Getting Started - Performance Regression Testing for your CI/CD](https://vimeo.com/681476714)
+* [Getting Started - Performance Regression Testing for your CI/CD](https://vimeo.com/683010289)
 
 ## Introduction
 CyBench is a code benchmark platform to help developers, performance engineers with continuous performance regression testing. 
