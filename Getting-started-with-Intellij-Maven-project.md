@@ -1,5 +1,6 @@
 # Quick start with Intellij Maven Project
-
+## Video Tutorial
+This tutorial also has a video version, which can be found [here](https://vimeo.com/684696816).
 ## Prerequisites
 
 Must download and install:
