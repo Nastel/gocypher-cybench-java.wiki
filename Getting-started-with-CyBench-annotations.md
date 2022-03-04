@@ -110,13 +110,12 @@ public class JsonLibraryBenchmark {
     @BenchmarkTag(tag = "813b142a-e8c9-4e6e-b3fb-ad3512517e7b")
     @BenchmarkMetaData(key="api", value="jackson")
     @BenchmarkMetaData(key="libVendor", value="com.fasterxml.jackson")
+    @BenchmarkMetaData(key="libSymbolicName", value="com.fasterxml.jackson.core.jackson")
     @BenchmarkMetaData(key="libUrl", value="https://github.com/FasterXML/jackson")
     @BenchmarkMetaData(key="libVersion", value="2.11.2")
     @BenchmarkMetaData(key="libDescription", value="Core Jackson processing abstractions (aka Streaming API), implementation for JSON")
     @BenchmarkMetaData(key="dataSize", value="440203")
     @BenchmarkMetaData(key="actionName", value="deserialize")
-    @BenchmarkMetaData(key="libSymbolicName", value="com.fasterxml.jackson.core.jackson")
-    @BenchmarkMetaData(key="libDescription", value="Jackson is most popular java based library to serialize or map java objects to JSON and vice versa.")
     @BenchmarkMetaData(key="title", value="Deserialization of JSON")
     public Object jacksonWithBigJSON(BigJson json, JacksonDeserialize impl, Blackhole bh) {
         //JSON deserialization using Jackson
