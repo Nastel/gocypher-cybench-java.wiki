@@ -7,6 +7,11 @@
 Video Tutorials:
 * [Getting Started - Overview](https://vimeo.com/518634063)
 * [Getting Started - Creating your Account](https://vimeo.com/681476714)
+* [Getting Started - Maven Plugin](https://vimeo.com/684696816)
+* [Getting Started - Gradle Plugin](https://vimeo.com/684687134)
+* [Getting Started - Eclipse Plugin](https://vimeo.com/684702023)
+* [Getting Started - IntelliJ Plugin](https://vimeo.com/684718048)
+* [Getting Started - Comparing Benchmarks using the CyBench UI](https://vimeo.com/684691842)
 * [Getting Started - Performance Regression Testing for your CI/CD](https://vimeo.com/683010289)
 
 ## Introduction
