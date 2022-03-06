@@ -4,7 +4,7 @@
 * Java Developers, DevOps, CI/CD
 * Familiarity with Java Micro-benchmarking Harness [JMH](https://github.com/openjdk/jmh).
 
-Video Tutorials:
+Video Tutorials [video library](https://vimeo.com/channels/1773538):
 * [Getting Started - Overview](https://vimeo.com/518634063)
 * [Getting Started - Creating your Account](https://vimeo.com/681476714)
 * [Getting Started - Maven Plugin](https://vimeo.com/684696816)
