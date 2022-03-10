@@ -41,6 +41,7 @@ You also have the ability (and are encouraged) to use Run Configurations for CyB
   * **Reports Folder** - Should autofill once your project is selected, directs to _"reports"_ folder in your project's root directory
   * **Report Name** - Edit the name of the generated report, report name is not changeable once benchmarks are ran/report is uploaded.
   * **Bench Access Token** - Set this to your CyBench workspace's `_bench` token. You can find this token on CyBench's website, under workspace admin settings once you're logged in. (Click your username when logged in on [CyBench](https://app.cybench.io/))
+  * **Bench Query Token** - Set this to your CyBench workspace's `_query` token. You can find this token on CyBench's website, under workspace admin settings once you're logged in. (Click your username when logged in on [CyBench](https://app.cybench.io/))
 ![Grabbing benchmark token](https://i.ibb.co/27bQZTx/getting-Token.png)
   * **Email Address** - Set this to the e-mail you use to log-in to CyBench (GitHub e-mail). Used so uploaded reports can be associated with your user, and so you can earn rewards.
   * **Benchmarks Class Available/Selected** - This box will populate when you select a project (**Run Project** dropdown menu) that contains valid benchmark classes. Make sure to select the right one(s) or all of them. 
@@ -111,6 +112,8 @@ To navigate between different benchmark's details, double click on different ent
 ### Open report for analysis in CyBench Website
 
 If you opted to send the report to CyBench, you have the ability to view it on [CyBench's website](https://app.cybench.io/cybench/). If you omitted a bench access token, the report will live on the public repository, available for all to see. It is highly suggested to create a private workspace, and use the bench access token associated with it, so you can store reports in a private workspace. Whether your report is publicly or privately available, you will be able to view the report in more detail, as well as make comparisons against other reports.
+
+If you choose to send your report to a private workspace, adding your bench query token will allow you to get even more use out of CyBench. With the query token, CyBench will run automated benchmark comparisons for you to show how your new code is keeping up to standard. All of this information will then be available for viewing on your UI in your private workspace.
 
 The attribute "Report URL" indicates if the report was stored in CyBench's repository. If the field is blank, the report wasn't uploaded automatically, but can still be uploaded manually. If not blank, it will contain the URL where your report lives. If the report was uploaded, you are able to click the mini "Google Chrome" logo in the report window's toolbar. This will direct your browser to CyBench's website, specifically to your report. 
 
