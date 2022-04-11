@@ -308,6 +308,9 @@ Maven Project object model (file _"pom.xml"_ locate in the project root folder):
 ## Adding a Custom Configuration for Automated Performance Regression Testing
 
 Along with the configurations you can specify for the CyBench launcher, you can add more properties under the `<configuration>` xml tag.
+  
+**NOTE** In order to run automated comparisons, you must add the **benchQueryToken** to the configuration.
+
 
 | Property name        | Description           | Options  |
 | ------------- |-------------| -----:|
