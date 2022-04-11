@@ -13,6 +13,7 @@ Video Tutorials [video library](https://vimeo.com/channels/1773538):
 * [Getting Started - IntelliJ Plugin](https://vimeo.com/684718048)
 * [Getting Started - Comparing Benchmarks using the CyBench UI](https://vimeo.com/684691842)
 * [Getting Started - Performance Regression Testing for your CI/CD](https://vimeo.com/683010289)
+* [Getting Started - Automated Performance Regression Testing](https://vimeo.com/697429788)
 
 ## Introduction
 CyBench is a code benchmark platform to help developers, performance engineers with continuous performance regression testing. 
