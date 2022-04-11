@@ -305,6 +305,32 @@ Maven Project object model (file _"pom.xml"_ locate in the project root folder):
 
 ```
 
+## Additional Configuration
+
+Plugin is configurable inside plugin configuration tags. Properties available for plugin behaviour configuration:
+
+| Property name        | Description           | Default value  |
+| ------------- |-------------| -----:|
+| **forks**      | Number of forks for benchmark execution. |1 |
+| **threads**      | Number of threads for each benchmark test.      |  1 |
+| **measurementIterations**| Number of iterations for each benchmark.      |    5 |
+| **measurementTime**| Time (in seconds) used for measurement execution (applies only for benchmarks where mode is throughput).     |    10 |
+| **warmUpIterations**| Number of iterations for each benchmark warm-up.      |    3 |
+| **warmUpTime**| Time (in seconds) used for warm-up execution (applies only for benchmarks where mode is throughput).     |    5 |
+| **expectedScore**| Threshold for a total score. If report total score is lower then build fails.  |    -1 |
+| **shouldSendReportToCyBench**| A boolean flag which indicates if the benchmark report should be sent to CyBench.  |    false |
+| **shouldStoreReportToFileSystem** | A boolean flag which indicates if the benchmark report should be saved to file system | true |
+| **reportsFolder**| Location in a local file system where reports shall be stored.  |    Current execution directory. |
+| **reportUploadStatus**| Parameter which indicates if the report is public or private. Possible values: `public`, `private`  |   public  |
+| **reportName**| Name of the benchmark report. |   CyBench Report  |
+| **customBenchmarkMetadata**| A property which adds extra properties to the benchmarks report such as category or version or context. Configuration pattern is `<fully qualified benchmark class name>=<key1>:<value1>;<key2>:<value2>`. Example which adds category for class CollectionsBenchmarks: `com.gocypher.benchmarks.client.CollectionsBenchmarks=category:Collections;`   |   -  |
+| **userProperties**| User defined properties which will be added to benchmarks report section `environmentSettings->userDefinedProperties` as key/value strings. Configuration pattern:`<key1>:<value1>;<key2>:<value2>`. Example which adds a library name:`library=My Library;` |   -  |
+| **skip**| A flag which allows to skip benchmarks execution during build process. Benchmarks execution also can be skipped via JVM system property `-DskipCybench`. |   false  |
+| **benchAccessToken** | By providing the "bench" token that you get after creating a workspace in CyBench UI, you can send reports to your private directory, which will be visible only to the users that you authorize. | - |
+| **benchQueryToken** | By providing the "query" token that you get after creating a workspace in CyBench UI, you can run and send automated comparisons within your project to your private directory, which will be visible only to the users that you authorize. | - |
+| **email** | Email property is used to identify report sender while sending reports to both private and public repositories | - |
+| **shouldFailBuildOnReportDeliveryFailure**| A flag which triggers build failure if the benchmark report was configured to be sent to CyBench but its delivery failed. |   false |
+
 ## Adding a Custom Configuration for Automated Performance Regression Testing
 
 Along with the configurations you can specify for the CyBench launcher, you can add more properties under the `<configuration>` xml tag.
