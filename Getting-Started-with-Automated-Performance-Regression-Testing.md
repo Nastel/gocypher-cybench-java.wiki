@@ -51,6 +51,8 @@ Along with whatever configurations you define for your project, CyBench will alw
 
 You have the option to place a property file directly in a folder "config" to specify your automated performance regression testing configuration. This is similar to the [cybench-launcher.properties](https://github.com/K2NIO/gocypher-cybench-java/blob/master/gocypher-cybench-client/gocypher-cybench-runner/src/main/resources/cybench-launcher.properties) file that sits in the config folder.
 
+**NOTE** In order to run automated comparisons, you must add the **benchQueryToken** to the launcher configuration. Your bench query token can be found on your workspace admin page within the CyBench website while logged in.
+
 The file is called [cybench-automation.properties](https://github.com/K2NIO/gocypher-cybench-java/blob/master/gocypher-cybench-client/gocypher-cybench-runner/src/main/resources/cybench-automation.properties). Below is an example of what the file might look like once filled out. The rules for the property file follow the same rules as specified above in [Comparisons Explained](#comparisons-explained).
 
 ![automatedWiki3](https://user-images.githubusercontent.com/53101920/163265298-bea2c5c7-8769-4b53-a587-8b601178e0c1.JPG)
@@ -67,6 +69,73 @@ At the top right, there is a button titled "Automated Comparison." Click this to
 
 ## Configuration with CyBench Maven Plugin
 
+In order to add a automated performance regression testing configuration to the CyBench Maven Plugin, all you have to do is add in properties right next to where you configure the launcher. The launcher configuration is captured in the configuration tag in the root:
+```xml
+<build>
+  <plugins>
+     <plugin>
+        <configuration>
+           <!-- configuration here -->
+        </configuration>
+     </plugin>
+  </plugins>
+</build>
+```
+Here is an example of a Maven CyBench Plugin configuration including both launcher configurations as well as performance regression configurations.
+```xml
+<build>
+        <plugins>
+            <plugin>
+                <groupId>com.gocypher.cybench.launcher.plugin</groupId>
+                <artifactId>cybench-launcher-maven-plugin</artifactId>
+                <version>1.1-SNAPSHOT</version>
+                <executions>
+                    <execution>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>cybench</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <forks>1</forks>
+                    <threads>1</threads>
+                    <measurementIterations>3</measurementIterations>
+                    <measurementTime>5</measurementTime>
+                    <warmUpIterations>1</warmUpIterations>
+                    <warmUpTime>5</warmUpTime>
+                    <shouldSendReportToCyBench>true</shouldSendReportToCyBench>
+                    <reportsFolder>./reports/</reportsFolder>
+                    <reportName>My Report</reportName>
+                    <benchAccessToken>ws_fccof2xp-x2f6-471c-c99d-6c3f20fds964_bench</benchAccessToken>
+                    <benchQueryToken>ws_0pecmskc-pe02-qpc2-mfoP-ea8a9d9n7598_query</benchQueryToken>
+                    <email>my_email@gmail.com</email>
+
+                    <automationScope>within</automationScope>
+                    <automationNumLatestReports>1</automationNumLatestReports>
+                    <automationAnomaliesAllowed>1</automationAnomaliesAllowed>
+                    <automationMethod>delta</automationMethod>
+                    <automationThreshold>greater</automationThreshold>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+```
+
+**NOTE** In order to run automated comparisons, you must add the **benchQueryToken** to the launcher configuration. Your bench query token can be found on your workspace admin page within the CyBench website while logged in.
+
+The property keys are listed below:
+
+| Property name | Key to use in Maven Plugin Configuration |
+| ------------- |-------------:|
+| Scope | **automationScope** |
+| Compare Version | **automationCompareVersion** |
+| Number of Latest Reports | **automationNumLatestReports** |
+| Number of Allowed Anomalies | **automationAnomaliesAllowed** | 
+| Comparison Method | **automationMethod** | 
+| Comparison Threshold | **automationThreshold** | 
+| Percent Change Allowed | **automationPercentChangeAllowed** | 
+| Deviations Allowed | **automationDeviationsAllowed** | 
 
 ## Configuration with CyBench Gradle Plugin
 
