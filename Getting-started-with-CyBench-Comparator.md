@@ -1,14 +1,14 @@
 # Introduction to Comparator (Continuous Performance Regression Testing)
 The Comparator helps developers with continuous performance regression testing -- run and compare code performance benchmarks across  tests, builds, releases. The Comparator supports passing/failing test builds depending on a variety of options you choose, suitable and intended for the CI/CD pipeline. Some of these options include: overall score's change in delta not within a given range, score's standard deviation straying from the mean, average of scores etc. All these values and options can be compared against your most recent benchmark score. Benchmark scores are categorized a few ways, including benchmark mode (throughput or single-shot) and version of your build. This ensures all scores, comparisons, and calculations are done accurately. While the comparator is optional, it's an extremely useful and lightweight tool for any developer who is interested in benchmarking their work. The Comparator can be tacked on to any Maven or Gradle project that contains CyBench benchmarks, or can be ran standalone.
 
-## Pre-requisites
+## Prerequisites
  * A Maven/Gradle project
    * CyBench/JMH benchmarks within your project
      * If your project has JUnit tests and you'd like to benchmark and compare those, refer to the [Test2Benchmark (T2B) Agent.](https://github.com/K2NIO/gocypher-cybench-junit)
      * CyBench benchmarks can also be written manually, or generated within [Eclipse](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Eclipse-Maven-project) or [Intellij](https://github.com/K2NIO/gocypher-cybench-java/wiki/Getting-started-with-Intellij-Java-project), see specific pages in this wiki depending on the build nature of your project (Java, Gradle, Maven)
   * Latest build of necessary dependencies
-     * CyBench Comparator: ```com.gocypher.cybench.client:gocypher-cybench-comparator:1.3.3```
-     * CyBench Runner: ```com.gocypher.cybench.client:gocypher-cybench-runner:1.3.3```
+     * CyBench Comparator: ```com.gocypher.cybench.client:gocypher-cybench-comparator:1.3.4```
+     * CyBench Runner: ```com.gocypher.cybench.client:gocypher-cybench-runner:1.3.4```
      * Both of these dependencies should be found on the Maven [snapshot repository](https://s01.oss.sonatype.org/content/repositories/snapshots), build instructions are also included below
 * **(Recommended)** GitHub account
   * The [CyBench website](https://app.cybench.io/cybench/) uses GitHub for authentication, and allows you to save private reports to the CyBench database. You're also granted a private workspace where your reports will be uploaded to, with the option of making reports public. Essentially, your GitHub account also becomes your CyBench account. 
@@ -26,7 +26,7 @@ After locally cloning this respository, navigate to ```~\gocypher-cybench-java\g
  * Comparator (Runnable `.jar`):
    * ```Batchfile
       mvn clean package assembly:single
-   * After successful build, `gocypher-cybench-comparator-1.3.3.jar` will be produced in the `~/target/`folder
+   * After successful build, `gocypher-cybench-comparator-1.3.4.jar` will be produced in the `~/target/`folder
  * Other CyBench dependencies (Runner, Core, etc.)
    * These dependencies should be available remotely on the Maven snapshot repository, but if they aren't, or you wish to build them yourself, refer to each subproject's README.md for build instructions. The above command should work for them all, but some may have specific instructions.
 
@@ -51,8 +51,8 @@ configurations {
 // ...
 dependencies {
     // ...
-    cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.3.3'
-    cybComparator 'com.gocypher.cybench.client:gocypher-cybench-comparator:1.3.3'
+    cybench 'com.gocypher.cybench.client:gocypher-cybench-runner:1.3.4'
+    cybComparator 'com.gocypher.cybench.client:gocypher-cybench-comparator:1.3.4'
 }
 // ...
 task compareBenchmarks(type: JavaExec) {
@@ -90,8 +90,8 @@ val t2bComparator by configurations.creating {
 // ...
 dependencies {
     // ...
-    cybench("com.gocypher.cybench.client:gocypher-cybench-runner:1.3.3")
-    cybComparator("com.gocypher.cybench.client:gocypher-cybench-comparator:1.3.3")
+    cybench("com.gocypher.cybench.client:gocypher-cybench-runner:1.3.4")
+    cybComparator("com.gocypher.cybench.client:gocypher-cybench-comparator:1.3.4")
 }
 // ...
 val launcher = javaToolchains.launcherFor {
@@ -136,7 +136,7 @@ The Comparator can also be added to your Maven project by modifying your `pom.xm
 <dependency>
 	<groupId>com.gocypher.cybench.client</groupId>
 	<artifactId>gocypher-cybench-comparator</artifactId>
-	<version>1.3.3</version>
+	<version>1.3.4</version>
 	<scope>test</scope>
 </dependency>
 ```
@@ -165,7 +165,7 @@ Similar to Gradle's `task`, you will need to add a `<profile>` to use the Compar
 				<dependency>
 					<groupId>com.gocypher.cybench.client</groupId>
 					<artifactId>gocypher-cybench-comparator</artifactId>
-					<version>1.3.3</version>
+					<version>1.3.4</version>
 					<scope>test</scope>
 				</dependency>
 			</dependencies>
@@ -260,7 +260,7 @@ mvn clean verify -f pom.xml -P compareBenchmarks
 Refer to [command line args](#script-configuration-args) for more specifics on the types of arguments you can pass to Comparator.   
 ***Note***: most arguments are only passed if you are using custom JavaScripts for comparison configuration. Otherwise, most arguments are supplied within your YAML configuration file (with the exception of the -C flag that points to the file itself). Example below. See [comparator configuration](#configuring-the-comparator) for more inforamtion.
 ```Batchfile
-java -jar gocypher-cybench-comparator-1.3.3.jar -C config/comparator.yaml
+java -jar gocypher-cybench-comparator-1.3.4.jar -C config/comparator.yaml
 ``` 
 
 ## Adding Comparator to Jenkins
@@ -517,15 +517,15 @@ When opting for the scripting approach to configuration, you have the ability to
  
 
 ##### Passing arguments through the command line
-The Comparator can be ran as an executable `.jar` through the command line. When running the Comparator this way, you can configure the Comparator to your needs using the above commands. If you're not comfortable with passing all the configurations with flags in one line, you can simply use the `-C` flag to pass a `comparator.yaml` file that has the configurations you wish to use. Beyond that, every configurable for the Comparator can be passed along as arguments, even including your custom or our pre-built `JavaScript` scripts. Assuming you build the runnable `.jar` of Comparator according to this guide, you will have a `gocypher-cybench-comparator-1.3.3.jar`. You can rename this `.jar` file if you need. Below is an example of how to run this file:
+The Comparator can be ran as an executable `.jar` through the command line. When running the Comparator this way, you can configure the Comparator to your needs using the above commands. If you're not comfortable with passing all the configurations with flags in one line, you can simply use the `-C` flag to pass a `comparator.yaml` file that has the configurations you wish to use. Beyond that, every configurable for the Comparator can be passed along as arguments, even including your custom or our pre-built `JavaScript` scripts. Assuming you build the runnable `.jar` of Comparator according to this guide, you will have a `gocypher-cybench-comparator-1.3.4.jar`. You can rename this `.jar` file if you need. Below is an example of how to run this file:
 
 ```Batchfile
-java -jar gocypher-cybench-comparator-1.3.3.jar -S myScript.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -v PREVIOUS -t greater -r 5
+java -jar gocypher-cybench-comparator-1.3.4.jar -S myScript.js -T ws_b3a34a76-8kkc-4912-z8q8-f09b3b44fbf1_query -R reports/ -m DELTA -s BETWEEN -v PREVIOUS -t greater -r 5
 ```
 While it may seem a bit daunting, each part of the command can be broken down very easily according to the chart above. The most important/necessary flags are the capitalized ones, i.e. the script (-S), your CyBench workspace's query token (-T), and location of local CyBench reports (-R). **NOTE:** while not used in this context, the (-C) flag to point to a `comparator.yaml` is just as important, and if your `comparator.yaml` is filled in correctly, token and reports (along with all other configurables) will be taken from there. Below is an example of running the Comparator `.jar` file with just a filled in `comparator.yaml`
 
 ```Batchfile
-java -jar gocypher-cybench-comparator-1.3.3.jar -C config/comparator.yaml
+java -jar gocypher-cybench-comparator-1.3.4.jar -C config/comparator.yaml
 ``` 
 
 #### Passing arguments through your build file
