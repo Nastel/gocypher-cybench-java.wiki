@@ -42,6 +42,11 @@ Comparisons work by analyzing each benchmark in a report and comparing them to t
 
 ### Automated Comparisons That Run Without User Defined Configurations
 
+Along with whatever configurations you define for your project, CyBench will always run two individual tests within your project. The first test is a WITHIN version test, and the second one is a BETWEEN versions test.
+
+* The within version test will check your current project version, and see if there was a report already submitted within that version. If so, it will compare all the recent scores to the scores in that most recent, previous report. The comparison method is DELTA and the threshold is GREATER.
+* The between versions test will check your current project version, and check to see if there have been any other versions tested. It will alphabetically find the most previous version to the currently tested version, and grab the most recent report within that version and compare the scores between the two reports. The comparison method is DELTA and the threshold is GREATER.
+
 ## Configuration from within UI
 
 ## Configuration with CyBench Runner (Using Property File)
