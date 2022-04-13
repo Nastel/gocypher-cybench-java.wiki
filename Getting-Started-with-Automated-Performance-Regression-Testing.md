@@ -11,6 +11,10 @@ In this case, you are integrating CyBench into your CI/CD pipeline. You can spec
 
 ## Setting Up Email Notifications
 
+In order to set up email notification, sign into [CyBench](https://app.cybench.io/cybench/) and then click on your username at the top right. This will bring you to the workspace admin page. At the top left, you will see a green highlighted box titled "Email for Notifications." Enter your email here, and click verify. You will get an email and will be asked to verify that email address.
+
+Once verified, you will receive email notifications for failures in performance regression testing that you configure! Emails will point you to the details of the test that was ran and will provide bits of information regarding the failures.
+
 ## Comparisons Explained
 
 ### Automated Comparisons That Run Without User Defined Configurations
