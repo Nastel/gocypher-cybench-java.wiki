@@ -47,11 +47,20 @@ Along with whatever configurations you define for your project, CyBench will alw
 * The within version test will check your current project version, and see if there was a report already submitted within that version. If so, it will compare all the recent scores to the scores in that most recent, previous report. The comparison method is DELTA and the threshold is GREATER.
 * The between versions test will check your current project version, and check to see if there have been any other versions tested. It will alphabetically find the most previous version to the currently tested version, and grab the most recent report within that version and compare the scores between the two reports. The comparison method is DELTA and the threshold is GREATER.
 
-## Configuration from within UI
-
 ## Configuration with CyBench Runner (Using Property File)
 
+## Configuration from within UI
+
+CyBench allows you to build a configuration for your project directly in the UI. To do this, navigate to your private workspace and to your project summary page. Both of these can be accessed from the CyBench header on the [website](https://app.cybench.io/cybench/). Below is an example of the project summary page for a project titled "NastelTest" hosted in a private workspace "testWS."
+
+![automatedWiki](https://user-images.githubusercontent.com/53101920/163262394-6f3ade47-d36f-4911-95ed-83058ee79b65.JPG)
+
+At the top right, there is a button titled "Automated Comparison." Click this to access the configuration UI. Below is an example of a filled out configuration. Make sure to click "Save Configuration" in order to properly save your performance regression configuration! Once saved, this configuration will run with every single benchmark sent to the project "NastelTest."
+
+![automatedWiki2](https://user-images.githubusercontent.com/53101920/163262677-6b230f19-db75-45cb-87db-2eb7ef9a4dc1.JPG)
+
 ## Configuration with CyBench Maven Plugin
+
 
 ## Configuration with CyBench Gradle Plugin
 
