@@ -17,6 +17,29 @@ Once verified, you will receive email notifications for failures in performance 
 
 ## Comparisons Explained
 
+CyBench comparisons are done within a project and between specific benchmark reports. These comparisons can be configured based on eight defining properties.
+
+| Property name        | Description           | Options  |
+| ------------- |-------------| -----:|
+| **Scope** | Choose between comparing within current project version, or against a different project version. When using `BETWEEN`, a specific version must be specified with the property `Compare Version`. | `WITHIN` or `BETWEEN` |
+| **Compare Version** | Used for `BETWEEN` version comparisons. | Any project version you have previously tested |
+| **Number of Latest Reports** | How many reports do you want to compare against? 1 will compare this report against the most recent report in the version you are comparing against. # > 1 will compare this report against the average of the scores of the most recent # reports in the version you are comparing against. | Number >= 1 |
+| **Number of Allowed Anomalies** | How many anomalies do you want to allow? If the number of benchmark anomalies surpasses your specified number, CyBench benchmark runner will fail... triggering your CI/CD pipeline to halt. | Number >= 0 |
+| **Comparison Method** | Decide which method of comparison to use. `DELTA` will compare difference in score, and requires an additional property, `Comparison Threshold`. `SD` will do comparisons regarding standard deviation. `SD` requires an additional property as well, `Deviations Allowed`. | `DELTA` or `SD` |
+| **Comparison Threshold** | Only used with the `DELTA` method. `GREATER` will compare raw scores, `PERCENT_CHANGE` is used to measure the percent change of the score in comparison to previous scores. `PERCENT_CHANGE` requires an additional property: `Percent Change Allowed`. | `GREATER` or `PERCENT_CHANGE` |
+| **Percent Change Allowed** | This argument is used when running assertions, makes sure your new score is within X percent of the previous scores you're comparing to. | Any Double value. |
+| **Deviations Allowed** | Used with assertions to check that the new score is within the given amount of deviations from the mean. (mean being calculated from the scores being compared to). | Any Double value. |
+
+Comparisons work by analyzing each benchmark in a report and comparing them to their previous scores in whatever report(s) they are being compared against. 
+  * The `Scope` and `Compare Version` fields represent where to find the reports you want to compare against. If the scope is `WITHIN`, then comparisons will be ran within whatever project version the recent benchmark report was testing. If the scope is `BETWEEN`, then a `Compare Version` must be specified which will inform CyBench to look for the version you specified, and compare against reports in that version.
+  * The `Number of Latest Reports` value represents the amount of latest reports your comparison will be run against. 
+     * Assume you choose to run a `BETWEEN` comparison between a `Compare Version` of version 1.2, and specify a `Number of Latest Reports` as 2. CyBench will take the 2 latest reports recorded in version 1.2 and find all the similar benchmarks between them. Assume each of these reports have two benchmarks, benchmarking a Calculator class with methods "sum" and "difference." CyBench will take the average of the "sum" benchmarks from both reports and the average of the "difference" benchmarks from both reports, and use those values in comparisons against the recent scores recorded for "sum" and "difference" methods.
+  * The comparison method is what distinguishes how to find benchmark anomalies. The `DELTA` test will check the score difference in the recent report and compare it to the previous score(s). 
+     * If `DELTA` is chosen, a `threshold` must be clarified. The `threshold` can be either `GREATER` which checks solely whether or not a score is greater than its counterpart, or `PERCENT_CHANGE` which will check whether or not the score is outside of the `Percent Change Allowed` that you specify. If it is outside, the benchmark is considered an anomaly.
+     * If `SD` is chosen, CyBench will find the mean and standard deviation of the benchmark scores you are comparing against. For this reason, you need to specify at least 2 `Number of Latest Reports` to compare against (if there is only one score (report) to compare against, no standard deviation can be calculated). Then, CyBench will take your recent score, and find the number deviations from the average of the scores it is compared against. If it is outside of the `Deviations Allowed` that you specify, the benchmark is considered an anomaly.
+  * The `Number of Allowed Anomalies` is what will tell CyBench when to flag a report. If the amount of anomalies found in your recent report surpasses the `Number of Allowed Anomalies` that you specify, a few things will happen. Firstly, the benchmark runner will halt. What this means is that if your benchmarks are running from within a CI/CD pipeline, your pipeline will not make it past the benchmarking phase! Additionally, if your email is verified on the CyBench UI, you will get an email notification with test results and details regarding the specific anomalies that were flagged so that you can take the appropriate steps to fix your code.
+
+
 ### Automated Comparisons That Run Without User Defined Configurations
 
 ## Configuration from within UI
