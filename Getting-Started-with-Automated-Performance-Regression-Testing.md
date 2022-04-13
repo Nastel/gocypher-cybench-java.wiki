@@ -49,6 +49,12 @@ Along with whatever configurations you define for your project, CyBench will alw
 
 ## Configuration with CyBench Runner (Using Property File)
 
+You have the option to place a property file directly in a folder "config" to specify your automated performance regression testing configuration. This is similar to the [cybench-launcher.properties](https://github.com/K2NIO/gocypher-cybench-java/blob/master/gocypher-cybench-client/gocypher-cybench-runner/src/main/resources/cybench-launcher.properties) file that sits in the config folder.
+
+The file is called [cybench-automation.properties](https://github.com/K2NIO/gocypher-cybench-java/blob/master/gocypher-cybench-client/gocypher-cybench-runner/src/main/resources/cybench-automation.properties). Below is an example of what the file might look like once filled out. The rules for the property file follow the same rules as specified above in [Comparisons Explained](#comparisons-explained).
+
+![automatedWiki3](https://user-images.githubusercontent.com/53101920/163265298-bea2c5c7-8769-4b53-a587-8b601178e0c1.JPG)
+
 ## Configuration from within UI
 
 CyBench allows you to build a configuration for your project directly in the UI. To do this, navigate to your private workspace and to your project summary page. Both of these can be accessed from the CyBench header on the [website](https://app.cybench.io/cybench/). Below is an example of the project summary page for a project titled "NastelTest" hosted in a private workspace "testWS."
