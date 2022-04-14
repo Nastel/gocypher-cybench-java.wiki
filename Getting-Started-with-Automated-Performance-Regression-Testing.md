@@ -126,6 +126,8 @@ Here is an example of a Maven CyBench Plugin configuration including both launch
     </build>
 ```
 
+### Maven Plugin Property Keys
+
 **NOTE** In order to run automated comparisons, you must add the **benchQueryToken** to the launcher configuration. Your bench query token can be found on your workspace admin page within the CyBench website while logged in.
 
 The property keys are listed below:
@@ -236,6 +238,8 @@ ant.propertyfile(file: "${projectDir}/config/project.properties") {
     entry(key: "PROJECT_GROUP", value: project.group)
 }
 ```
+
+### Gradle Plugin Property Keys
 
 **NOTE** In order to run automated comparisons, you must add the **benchQueryToken** to the launcher configuration. Your bench query token can be found on your workspace admin page within the CyBench website while logged in.
 
