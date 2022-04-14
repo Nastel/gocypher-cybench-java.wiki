@@ -65,6 +65,8 @@ CyBench allows you to build a configuration for your project directly in the UI.
 
 At the top right, there is a button titled "Automated Comparison." Click this to access the configuration UI. Below is an example of a filled out configuration. Make sure to click "Save Configuration" in order to properly save your performance regression configuration! Once saved, this configuration will run with every single benchmark sent to the project "NastelTest."
 
+**NOTE** If you setup a configuration using any of the other plugins on top of the configuration you set up in the UI, both configurations will be run. Therefore, if one configuration has an `anomaliesAllowed` marked at 2 and the other marked at 4, all CyBench benchmark runs will fail if it finds more than 2 anomalies.
+
 ![automatedWiki2](https://user-images.githubusercontent.com/53101920/163262677-6b230f19-db75-45cb-87db-2eb7ef9a4dc1.JPG)
 
 ## Configuration with CyBench Maven Plugin
@@ -262,14 +264,32 @@ When using the Eclipse (or Mars) plugin (v0.3+) to run benchmarks, you also have
 
 The Automatic Comparison tab (within your run configuration, adjacent to the `Execution Settings` and `Common` tabs) contains a nearly identical layout of configurable options that are found on the CyBench UI. 
 
-**NOTE:** Setting an automatic comparison on the UI will not impact the auto comparison configured and requested by the Eclipse plugin, that is, they are independent of each other, and both will run if set.
+**NOTE** Setting an automatic comparison on the UI will not impact the auto comparison configured and requested by the Eclipse plugin, that is, they are independent of each other, and both will run if set.
 
 Below the configurable settings exists brief, yet informative notes for each field. Certain (irrelevant) fields will be disabled depending on your selections (e.g., selecting the `SD` method will disable the `Threshold` and `Percent Change` fields as they are not required when making Standard Deviation comparisons, on the other hand, the `# of Deviations Allowed` field will enable, and is required).
 
 A sample configuration is show below. In this example, the automatic comparison has been configured to check the last two reports within the same project version. It will compare the average scores of the last two reports to the score of the impending run. Since `DELTA` and `PERCENT_CHANGE` are selected, with a `Percent Change Allowed` value of `12.25`, there is a leeway of 12.25% change in score (in either direction), any score beyond this value will result in an anomaly. Since `# of Anomalies Allowed` has been set to `0`, any benchmark scores that go beyond the 12.25% change will fail a CI/CD pipeline, if applicable. Note that the report, scores, and comparisons will still be made and saved in this event, and if you've verified your e-mail on the CyBench UI, you will receive an e-mail detailing the comparison and anomalies. 
 
-**NOTE:** Regarding 'quick launching' CyBench (`Run As -> Run on CyBench`, as opposed to creating a Run Configuration), no automatic comparison is made, even if you have one configured in Eclipse. However, if you have an automatic comparison configured on the CyBench UI, that comparison will be made automatically, even if you 'quick launch' CyBench.
+**NOTE** Regarding 'quick launching' CyBench (`Run As -> Run on CyBench`, as opposed to creating a Run Configuration), no automatic comparison is made, even if you have one configured in Eclipse. However, if you have an automatic comparison configured on the CyBench UI, that comparison will be made automatically, even if you 'quick launch' CyBench.
+
+**NOTE** In order to run automated comparisons, you must add the **benchQueryToken** to the launcher configuration. The configuration box can be found in the `CyBench Configuration` tab. Your bench query token can be found on your workspace admin page within the CyBench website while logged in.
 
 <img width="916" alt="eclipseRunConfigAuto" src="https://user-images.githubusercontent.com/85178707/163397195-a9288cb5-db3f-4c32-919a-5119fb5a03c1.PNG">
 
 ## Configuration with CyBench IntelliJ Plugin
+
+### Supported IntelliJ IDEA versions
+
+* Lowest:  `2018.1.x`
+* Highest: `2020.3.x`
+
+### Configuration
+
+The CyBench IntelliJ plugin allows you to easily add a performance regression configuration to your runs. In order to do so, you must first integrate the IntelliJ plugin into your project following the steps on the [ReadME](https://github.com/K2NIO/gocypher-cybench-intellij/blob/main/README.md). The plugin allows you to create run configurations for CyBench. The configuration includes launcher configurations that tell CyBench how to run the benchmarks and whether or not to send them to CyBench, and also the performance regression configurations. 
+
+In order to access this, first familiarize yourself with how to create a CyBench Run Configuration if you aren't already familiarized (info on ReadME). Go to "Run/Debug Configurations" in IntelliJ in order to access the UI where you can easily enter your configurations. The plugin also allows you to check a box to signify whether or not you wish any performance regression tests to be run. Below is an example of what a full configuration may look like.
+
+**NOTE** In order to run automated comparisons, you must add the **benchQueryToken** to the launcher configuration. Your bench query token can be found on your workspace admin page within the CyBench website while logged in.
+
+![automatedWiki4](https://user-images.githubusercontent.com/53101920/163406475-c94abc3a-456a-4b77-a29d-899de3f6653d.JPG)
+
