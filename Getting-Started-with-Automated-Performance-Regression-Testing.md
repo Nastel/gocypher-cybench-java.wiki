@@ -70,6 +70,7 @@ At the top right, there is a button titled "Automated Comparison." Click this to
 ## Configuration with CyBench Maven Plugin
 
 In order to add a automated performance regression testing configuration to the CyBench Maven Plugin, all you have to do is add in properties right next to where you configure the launcher. The launcher configuration is captured in the configuration tag in the root:
+
 ```xml
 <build>
   <plugins>
@@ -81,7 +82,9 @@ In order to add a automated performance regression testing configuration to the 
   </plugins>
 </build>
 ```
+
 Here is an example of a Maven CyBench Plugin configuration including both launcher configurations as well as performance regression configurations.
+
 ```xml
 <build>
         <plugins>
@@ -138,6 +141,113 @@ The property keys are listed below:
 | Deviations Allowed | **automationDeviationsAllowed** | 
 
 ## Configuration with CyBench Gradle Plugin
+
+To configure automated performance regression testing using the CyBench Gradle plugin, all you have to do is add a configuration section to your build.gradle file titled `cybenchAutomation`. An example of what this might look like is below:
+
+```groovy
+cybenchAutomation {
+    scope = "BETWEEN"
+    compareVersion = "2.0"
+    numLatestReports = 3
+    anomaliesAllowed = 5
+    method = "SD"
+    deviationsAllowed = 2
+}
+```
+
+Here is what a full build.gradle file may look like with the plugin and everything it requires to be there:
+
+```groovy
+/* At the top of the build.gradle file */
+buildscript {
+    repositories {
+        maven {
+            url "https://repo1.maven.org/maven2"
+        }
+    }
+    dependencies {
+        classpath "com.gocypher.cybench.launcher.plugin:cybench-launcher-gradle-plugin:1.0.3"
+    }
+}
+
+plugins {
+    id 'java'
+}
+
+group 'org.example'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    implementation 'com.gocypher.cybench.client:gocypher-cybench-annotations:1.3.4'
+    annotationProcessor 'com.gocypher.cybench.client:gocypher-cybench-annotations:1.3.4'
+    // if benchmarks are in test directory
+    testAnnotationProcessor 'com.gocypher.cybench.client:gocypher-cybench-annotations:1.3.4'
+
+    implementation 'org.openjdk.jmh:jmh-core:1.34'
+    annotationProcessor 'org.openjdk.jmh:jmh-generator-annprocess:1.34'
+    // if benchmarks are in test directory
+    testAnnotationProcessor 'org.openjdk.jmh:jmh-generator-annprocess:1.34'
+}
+
+/* below the dependencies tag inside the build.gradle */
+apply plugin: 'cybench-launcher-gradle-plugin'
+
+/* Configuration properties that could be provided to the plugin */
+cybenchJMH {
+    forks = 1
+    threads = 1
+    measurementIterations = 5
+    measurementSeconds = 5
+    warmUpIterations = 1
+    warmUpSeconds = 5
+    shouldSendReportToCyBench = true
+    benchAccessToken = "ws_fccof2xp-x2f6-471c-c99d-6c3f20fds964_bench"
+    benchQueryToken = "ws_0pecmskc-pe02-qpc2-mfoP-ea8a9d9n7598_query"
+    email = "myemail@gmail.com"
+    reportsFolder = "./reports/"
+    reportName = "My Report"
+    userProperties = "library=My Library;"
+}
+
+cybenchAutomation {
+    scope = "BETWEEN"
+    compareVersion = "2.0"
+    numLatestReports = 1
+    anomaliesAllowed = 1
+    method = "SD"
+    deviationsAllowed = 2
+}
+
+ant.mkdir(dir: "${projectDir}/config/")
+ant.propertyfile(file: "${projectDir}/config/project.properties") {
+    entry(key: "PROJECT_ARTIFACT", value: project.name)
+    entry(key: "PROJECT_ROOT", value: project.rootProject)
+    entry(key: "PROJECT_VERSION", value: project.version)
+    entry(key: "PROJECT_PARENT", value: project.parent)
+    entry(key: "PROJECT_BUILD_DATE", value: new Date())
+    entry(key: "PROJECT_GROUP", value: project.group)
+}
+```
+
+**NOTE** In order to run automated comparisons, you must add the **benchQueryToken** to the launcher configuration. Your bench query token can be found on your workspace admin page within the CyBench website while logged in.
+
+The property keys are listed below:
+
+| Property name | Key to use in Maven Plugin Configuration |
+| ------------- |-------------:|
+| Scope | **scope** |
+| Compare Version | **compareVersion** |
+| Number of Latest Reports | **numLatestReports** |
+| Number of Allowed Anomalies | **anomaliesAllowed** | 
+| Comparison Method | **method** | 
+| Comparison Threshold | **threshold** | 
+| Percent Change Allowed | **percentChangeAllowed** | 
+| Deviations Allowed | **deviationsAllowed** | 
 
 ## Configuration with CyBench Eclipse Plugin
 
