@@ -19,7 +19,7 @@ Metadata defined in the CyBench is displayed in the report details UI:
 <dependency>
     <groupId>com.gocypher.cybench.client</groupId>
     <artifactId>gocypher-cybench-annotations</artifactId>
-    <version>1.3.3</version>
+    <version>1.3.5</version>
 </dependency>
 ```
 	
