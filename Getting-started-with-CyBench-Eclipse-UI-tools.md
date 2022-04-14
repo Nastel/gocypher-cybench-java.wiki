@@ -3,7 +3,9 @@
 This tutorial also includes a video version, which can be found [here](https://vimeo.com/684702023).
 ## Prerequisites
 Must download and install:
-* JDK (**version 1.8 or above**).
+* JDK
+   * Eclipse: Java 11+
+   * Mars: Java 8
 * IDE (either Eclipse or Mars)
    * Eclipse: **version 2020-09 or above**
    * Mars: **version 4.5.2, build 20160218-0600 (last release)**
@@ -123,18 +125,3 @@ Another way to open your report is:
 * Right click mouse button on the "Report URL" row.
 * Select "Copy Selected Row"
 * Open any Web Browser, paste URL into address field and hit Enter.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
