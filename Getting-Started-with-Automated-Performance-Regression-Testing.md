@@ -141,4 +141,18 @@ The property keys are listed below:
 
 ## Configuration with CyBench Eclipse Plugin
 
+When using the Eclipse (or Mars) plugin (v0.3+) to run benchmarks, you also have the option to configure an automatic comparison to be made on the CyBench UI after the benchmark run. Configuring the automatic comparison for Eclipse is done within the Run Configuration, i.e. the same location you set other important data for CyBench (such as access/query tokens, additional JVM settings, etc.).
+
+The Automatic Comparison tab (within your run configuration, adjacent to the `Execution Settings` and `Common` tabs) contains a nearly identical layout of configurable options that are found on the CyBench UI. 
+
+**NOTE:** Setting an automatic comparison on the UI will not impact the auto comparison configured and requested by the Eclipse plugin, that is, they are independent of each other, and both will run if set.
+
+Below the configurable settings exists brief, yet informative notes for each field. Certain (irrelevant) fields will be disabled depending on your selections (e.g., selecting the `SD` method will disable the `Threshold` and `Percent Change` fields as they are not required when making Standard Deviation comparisons, on the other hand, the `# of Deviations Allowed` field will enable, and is required).
+
+A sample configuration is show below. In this example, the automatic comparison has been configured to check the last two reports within the same project version. It will compare the average scores of the last two reports to the score of the impending run. Since `DELTA` and `PERCENT_CHANGE` are selected, with a `Percent Change Allowed` value of `12.25`, there is a leeway of 12.25% change in score (in either direction), any score beyond this value will result in an anomaly. Since `# of Anomalies Allowed` has been set to `0`, any benchmark scores that go beyond the 12.25% change will fail a CI/CD pipeline, if applicable. Note that the report, scores, and comparisons will still be made and saved in this event, and if you've verified your e-mail on the CyBench UI, you will receive an e-mail detailing the comparison and anomalies. 
+
+**NOTE:** Regarding 'quick launching' CyBench (`Run As -> Run on CyBench`, as opposed to creating a Run Configuration), no automatic comparison is made, even if you have one configured in Eclipse. However, if you have an automatic comparison configured on the CyBench UI, that comparison will be made automatically, even if you 'quick launch' CyBench.
+
+<img width="916" alt="eclipseRunConfigAuto" src="https://user-images.githubusercontent.com/85178707/163397195-a9288cb5-db3f-4c32-919a-5119fb5a03c1.PNG">
+
 ## Configuration with CyBench IntelliJ Plugin
