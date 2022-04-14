@@ -173,7 +173,7 @@ buildscript {
         }
     }
     dependencies {
-        classpath "com.gocypher.cybench.launcher.plugin:cybench-launcher-gradle-plugin:1.0.3"
+        classpath "com.gocypher.cybench.launcher.plugin:cybench-launcher-gradle-plugin:1.0.4"
     }
 }
 
@@ -190,10 +190,10 @@ repositories {
 
 dependencies {
     testImplementation 'junit:junit:4.13.2'
-    implementation 'com.gocypher.cybench.client:gocypher-cybench-annotations:1.3.4'
-    annotationProcessor 'com.gocypher.cybench.client:gocypher-cybench-annotations:1.3.4'
+    implementation 'com.gocypher.cybench.client:gocypher-cybench-annotations:1.3.5'
+    annotationProcessor 'com.gocypher.cybench.client:gocypher-cybench-annotations:1.3.5'
     // if benchmarks are in test directory
-    testAnnotationProcessor 'com.gocypher.cybench.client:gocypher-cybench-annotations:1.3.4'
+    testAnnotationProcessor 'com.gocypher.cybench.client:gocypher-cybench-annotations:1.3.5'
 
     implementation 'org.openjdk.jmh:jmh-core:1.34'
     annotationProcessor 'org.openjdk.jmh:jmh-generator-annprocess:1.34'
