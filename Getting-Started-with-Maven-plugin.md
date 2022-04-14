@@ -109,7 +109,7 @@ and save the file.
 <plugin>
         <groupId>com.gocypher.cybench.launcher.plugin</groupId>
         <artifactId>gocypher-cybench-launch-maven-plugin</artifactId>
-        <version>1.0.4</version>
+        <version>1.0.5</version>
         <executions>
             <execution>
                 <phase>test</phase>
@@ -279,7 +279,7 @@ Maven Project object model (file _"pom.xml"_ locate in the project root folder):
       <plugin>
         <groupId>com.gocypher.cybench.launcher.plugin</groupId>
         <artifactId>gocypher-cybench-launch-maven-plugin</artifactId>
-        <version>1.0.4</version>
+        <version>1.0.5</version>
         <executions>
             <execution>
                 <phase>integration-test</phase>
@@ -355,7 +355,7 @@ Along with the configurations you can specify for the CyBench launcher, you can 
 <plugin>
     <groupId>com.gocypher.cybench.launcher.plugin</groupId>
     <artifactId>cybench-launcher-maven-plugin</artifactId>
-    <version>1.0.4</version>
+    <version>1.0.5</version>
     <executions>
         <execution>
             <phase>test</phase>
