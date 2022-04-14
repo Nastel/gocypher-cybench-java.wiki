@@ -82,6 +82,7 @@ In order to add a automated performance regression testing configuration to the 
   </plugins>
 </build>
 ```
+### Example of full CyBench Maven Plugin Configuration
 
 Here is an example of a Maven CyBench Plugin configuration including both launcher configurations as well as performance regression configurations.
 
@@ -154,6 +155,8 @@ cybenchAutomation {
     deviationsAllowed = 2
 }
 ```
+
+### Example of full CyBench Gradle Plugin Configuration
 
 Here is what a full build.gradle file may look like with the plugin and everything it requires to be there:
 
