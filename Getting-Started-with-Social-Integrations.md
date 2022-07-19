@@ -19,10 +19,12 @@ CyBench offers the ability to integrate webhook endpoints from various communica
 * Begin by navigating to the **_Incoming Webhook_** Bot on Zoom's App Marketplace, which can be found [here](https://marketplace.zoom.us/apps/eH_dLuquRd-VYcOsNGy-hQ).
 * Take note of the blue **Add** button, and click to add the bot
    * **NOTE:** If you lack the required privileges, you will instead only have the option to **Request to Add**, coordinate with your Zoom admin for this.
+
 <img src='https://i.ibb.co/dMrpF8T/add-To-Zoom.png' width='640'>
 
 ### Obtaining the Endpoint and Auth Token
 Once you've successfully added the **_Incoming Webhook_** Bot via Zoom's App Marketplace, you will now see the bot in the **Chat** sidebar, within the **BOTS** collapsible
+
 <img src='https://i.ibb.co/BKdmqyk/bot-Added-To-Zoom.png' width='640'>
 
 * Decide which chat channel you'd like the Zoom bot to relay messages to
