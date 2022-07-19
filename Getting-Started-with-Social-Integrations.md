@@ -71,4 +71,4 @@ Once integrated, the options to **Test** and **Unlink** become available
 
 Example of comparison results message
 
-<img src='https://i.ibb.co/4d9Vj26/bots-Webhook-Result.png' width=356>
+<img src='https://i.ibb.co/58bMkdj/bots-Webhook-Result.png' width=356>
