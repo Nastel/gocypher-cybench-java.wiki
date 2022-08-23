@@ -123,3 +123,78 @@ Integrating the CyBench Notifications bot to your workspace is done with a simpl
   * Comparisons with 0 anomalies **_will not_** post.
 
 <img src='https://i.ibb.co/wKBkfXg/slack-Webhook-Result.png' width=650>
+
+## Telegram Integration
+### Requirements
+* CyBench Account (log-in via GitHub)
+* Telegram account
+ * Access to create a bot, via the [BotFather](https://t.me/botfather)
+ * Ability to add your created bot to a channel or group
+* Telegram Bot's Unique UserName (created during this guide)
+* Telegram Bot's Unique Auth Token (created during this guide)
+
+### Preparation
+* The first step to setting up Telegram's integration with Cybench is to message the [BotFather](https://t.me/botfather) to create a new bot.
+  * With a chat open with _BotFather_, either type _**/newbot**_, or select the _**/newbot**_ option from the blue 'Menu' button.
+  * _BotFather_ then prompts you for the name of your bot. This is a _**non-unique**_ name and _**can**_ be changed later on.
+  * _BotFather_ will then prompt you to choose the **username** of your bot.
+    * This username _**must**_ be unique.
+    * This username can only be changed by messaging Telegram's Bot Support.
+    * The username you choose**must** end in _bot_, e.g. _my\_test\_bot_ or _NotificationTestBot_
+    * After creating the bot, take note of _BotFather's_ response, which contains an Auth Token (redacted in example).
+       * You will need this auth token, as well as the unique username of your bot for CyBench integration.
+    * At this point, you have the ability to customize any feature of your bot, description, name, picture, etc.
+
+**Example of creating a bot**
+
+<img src='https://i.ibb.co/W2fHgSg/telegram-Bot-Setup2.png' width=675>
+
+### Integrating with CyBench
+
+After taking note of your bot's unique username, as well as the generated Auth Token provided by _BotFather_, navigate to the Workspace-Admin page on CyBench, by logging into CyBench (via github), and clicking your name in the top right of the page (where the log-in button was previously), you will be redirected to the **My Profile** tab.
+
+* Within this tab, you will see the _Email/Notifications_ section, containing an **Integrations** subsection
+  * Click the Telegram icon (resembling a dark-blue paper airplane) to open the Telegram Integration settings pop-up
+
+<img src='https://i.ibb.co/BP6NgrH/enter-Telegram-Integration.png' width=750>
+
+* A prompt will open, requesting the **username** you chose and **Auth Token** you generated before.
+* Enter the requested information in the designated boxes, and click **Apply**.
+* After a moment, a success message will appear underneath the **Wiki** and **Apply** buttons.
+  * The pop-up will then close automatically, and the page will refresh.
+* Re-open the Telegram Integration settings, and you'll see the webhook has been set, but some set-up is still required.
+  * At this point, your bot's information is stored into XRAY, and a unique Webhook URL was generated and set with Telegram's backend.
+  * **In order to start receiving notifications, you must now add your Bot to a group/channel.**
+
+**Example of Webhook set, but bot isn't added to any channels or groups.**
+
+<img src='https://i.ibb.co/1zy2ZTz/telegram-Chat-Not-Set.png' width=750>
+
+* Add your bot to a designated channel or group, depending on your environment
+  * You may need Admin/Owner privileges to add group members
+  * When adding your bot, you can search by either it's display name, or unique username
+
+**Adding the _CyBNotificationBot_ to a group _CyBenchGroup_**
+
+<img src='https://i.ibb.co/dDZqK3d/telegram-Adding-Bot.png' width=750>
+
+* After adding the bot to a group or channel, refresh the Workspace-Admin page, and re-enter the Telegram Integration settings menu.
+  * You will now see the Channel/Group name the bot is currently in
+  * You will also see the Chat ID of the channel/group
+  * You have the ability to send a test message, to confirm integration.
+    * Sending a test message should result in a 'Telegram Response OK!' message on CyBench
+    * Your bot will post a message saying "Telegram Webhook Test Message"
+
+**Example of Telegram Integration fully set-up, with Test message success**
+
+<img src='https://i.ibb.co/1Zq7rQK/telegram-Test-Message.png' width=750>
+
+At this point, you will now receive notifications of comparisons made (both automatic and manual) into the Group/Channel where your bot was added to. The bot is only able to post into **one group/channel** at a time, but **can be removed/added freely**, integration with CyBench will update automatically (i.e., you don't need to unlink/relink the bot every time you move the bot to a different group/channel). 
+
+**Example of Telegram Integration comparison notification, along with test message**
+
+<img src='https://i.ibb.co/pK3cC30/telegram-Example-Notification.png' width=750>
+
+
+
+
