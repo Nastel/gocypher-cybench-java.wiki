@@ -176,7 +176,7 @@ After taking note of your bot's unique username, as well as the generated Auth T
 
 **Adding the _CyBNotificationBot_ to a group _CyBenchGroup_**
 
-<img src='https://i.ibb.co/dDZqK3d/telegram-Adding-Bot.png' width=750>
+<img src='https://i.ibb.co/k38yFd0/telegram-Add-Bot2.png' width=675>
 
 * After adding the bot to a group or channel, refresh the Workspace-Admin page, and re-enter the Telegram Integration settings menu.
   * You will now see the Channel/Group name the bot is currently in
