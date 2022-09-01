@@ -195,6 +195,60 @@ At this point, you will now receive notifications of comparisons made (both auto
 
 <img src='https://i.ibb.co/pK3cC30/telegram-Example-Notification.png' width=750>
 
+## Teams Integration
+### Requirements
+ * CyBench Account (log-in via GitHub)
+ * Microsoft Teams account
+   * Part of a Team with a Channel
+   * Must have ability to add/modify Connectors in Channel
+ * Unique Webhook link (generated during this guide)
+
+### Preparation
+Assuming your Microsoft account is already set up with Teams, as well as being part of a Team, and having access to a channel (or multiple channels) to post to, the first step is to generate your unique webhook link. Begin by accessing the **Connectors** menu to configure the **_Incoming Webhook_** connector. To access the **Connectors** menu, select the team and channel you'd like, click the three dots (**More options**) button, adjacent to the **Channel Info** button in the top right. This will open a context menu, and if you have permissions, the **Connectors** option will be visible. Click on the **Connectors** option.
+
+<img src='https://i.ibb.co/VSbG9gD/teams-Connector-Menu.png' width=625>
 
 
+Once in the **Connectors** menu, search for the _**Incoming Webhook**_ connector, and click add/configure
 
+
+<img src='https://i.ibb.co/0hLJT4m/teams-Connector-Configur2.png' width=625>
+
+Once in the configuration screen for **_Incoming Webhook_**, there will be two configurable options. The first configuration is the name for your Incoming Webhook, this field is required, and will be the name of the "user" that posts CyBench notifications/messages. The second configuration is optional, and allows you to change the default image/avatar of the "user" that posts CyBench notifications/messages.
+
+After choosing a name, and optionally changing the image, click "Create". Within a few moments, the configuration screen will update, and you will be provided with a unique, generated webhook URL, which should include the name of your team as a subdomain (e.g. https://myteamsname.webhook.office.com/...). You will need the **full** URL for CyBench. Click "Copy-to-Clipboard", and then click "Done". That is all the set-up required on the Teams application.
+
+**Example of configured Incoming Webhook connector**
+
+<img src='https://i.ibb.co/5sngmwh/teams-Connector-Configured-URL.png' width=625>
+
+### Integrating with CyBench
+After taking note of the unique, generated webhook URL, navigate to the Workspace-Admin page on CyBench, done by logging into CyBench (via GitHub), and clicking your name in the rop right of the page (where the log-in button was previously), you will be redirected to the **My Profile** tab.
+
+* Within this tab, you will see the Email/Notifications section, containing an Integrations subsection
+  * Click the Teams icon (resembling a purple trio) to open the MS Teams Integration settings pop-up
+
+<img src='https://i.ibb.co/z66ZP59/teams-Enter-Integration.png' width=625>
+
+* The Teams Integration Settings pop-up will open, requesting just one field, the generated webhook URL you received from setting up the **_Incoming Webhook_** connector
+* Enter the generated webhook URL, in full, into the "Webhook Link" field, any click **Apply**
+* After a few moments, a success message will appear underneath the **Wiki** and **Apply** buttons
+  * The pop-up will then close automatically after a few seconds, and the page will refresh.
+* Re-open the Teams Integration Settings
+  * Your unique URL will now encoded and displayed
+  * You will now have the option to send a test message, via the green **Test** button
+* At the point, Teams integration with CyBench is complete
+  * Any comparison you run containing anomalies will be reported to the Team and Channel you set the connector in.
+  * At this time, only one Connector per CyBench account is allowed.
+
+**Example of set Teams Integration**
+
+<img src='https://i.ibb.co/pQqpw9W/teams-Integration-Set.png' width=625>
+
+**Example of Teams Test Message**
+
+<img src='https://i.ibb.co/rZYbvkT/teams-Test-Message.png' width=625>
+
+**Example of Comparison Notification on Teams**
+
+<img src='https://i.ibb.co/cNFDqzN/teams-Payload-Message.png' width=625>
