@@ -288,6 +288,7 @@ stage('Compare Benchmarks') {
 ## Configuring the Comparator
 To adjust the Comparator to your needs, you are encouraged to tweak and modify the configurations. Without setting up one of these configurations, all your comparisons will be ran at default values. It's important to understand what these configurations mean (how to change them, what you can change them to, etc.) to get the most out of Comparator, and thus your project as a whole. As of now, there are two different ways to configure the Comparator:
  * Manually creating/editing the template `comparator.yaml` [(found here)](https://github.com/K2NIO/gocypher-cybench-java/blob/f2b6d97f5e170afa9b8467ccabee3eb2e527733e/gocypher-cybench-client/gocypher-cybench-comparator/config/comparator.yaml)
+ * Using Cybench Config Generator script to generate valid configurations, via prompts [(found Here)](https://github.com/Nastel/gocypher-cybench-java/blob/master/gocypher-cybench-client/gocypher-cybench-runner/src/main/resources/CyBench_Config_Generator.bat)
  * Feeding the Comparator `JavaScript` code
    * Sample scripts and template found [here](https://github.com/K2NIO/gocypher-cybench-java/tree/master/gocypher-cybench-client/gocypher-cybench-comparator/scripts)
 ### Deciding Configuration Method
